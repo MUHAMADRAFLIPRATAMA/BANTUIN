@@ -100,11 +100,21 @@ final class Settings
             return $value;
         }
 
-        return match (strtolower($value)) {
+        $trimmed = trim($value);
+
+        if (str_starts_with($trimmed, '[') || str_starts_with($trimmed, '{')) {
+            $decoded = json_decode($trimmed, true);
+
+            if (json_last_error() === JSON_ERROR_NONE) {
+                return $decoded;
+            }
+        }
+
+        return match (strtolower($trimmed)) {
             'true' => true,
             'false' => false,
             'null' => null,
-            default => is_numeric($value) ? $value + 0 : $value,
+            default => is_numeric($trimmed) ? $trimmed + 0 : $value,
         };
     }
 }

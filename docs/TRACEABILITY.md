@@ -11,10 +11,10 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 164 |
-| Status sebagian | 21 |
-| Status belum | 41 |
-| Status ditunda | 0 |
+| Status selesai | 188 |
+| Status sebagian | 18 |
+| Status belum | 17 |
+| Status ditunda | 3 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
 
@@ -24,7 +24,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 |---|---|---|---|---|---|
 
 | FR-A01 | W | Registrasi akun dengan nama, email, nomor WhatsApp, dan kata sandi, dilanjutkan verifikasi kode OTP enam digit yang berlaku 5 menit. User, Jasa | selesai | `app/Services/AuthService.php`<br>`app/Services/OtpService.php` | `tests/Feature/Auth/RegistrationTest.php` |
-| FR-A02 | B | Login dengan akun Google sebagai alternatif registrasi manual. User, Jasa | belum | - | - |
+| FR-A02 | B | Login dengan akun Google sebagai alternatif registrasi manual. User, Jasa | ditunda | `app/Services/AuthService.php` | - |
 | FR-A03 | W | Login dan logout dengan sesi yang berakhir otomatis setelah 30 menit tidak aktif. Semua | selesai | `app/Services/TokenService.php`<br>`app/Http/Middleware/EnforceIdleTimeout.php` | `tests/Feature/Auth/IdleTimeoutTest.php` |
 | FR-A04 | W | Pemulihan kata sandi lewat tautan email atau OTP WhatsApp, tautan berlaku 30 menit dan hanya bisa dipakai sekali. Semua | selesai | `app/Services/PasswordResetService.php` | `tests/Feature/Auth/PasswordResetTest.php` |
 | FR-A05 | W | Satu akun dapat mengaktifkan peran penyedia jasa tanpa membuat akun baru, dengan status peran yang tampil di profil. User | selesai | `app/Services/AuthService.php` | `tests/Feature/Auth/LoginTest.php` |
@@ -42,14 +42,14 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-B07 | S | Riwayat perubahan status akun, termasuk alasan dan admin yang memutuskan, dapat dilihat di panel admin. Admin | selesai | `app/Models/RiwayatStatusAkun.php` | `tests/Feature/Admin/UserModerationTest.php` |
 | FR-B08 | W | Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem | belum | - | - |
 | FR-B09 | W | Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin | selesai | `app/Services/IdentityMatcher.php` | `tests/Feature/Verification/BankAccountTest.php` |
-| FR-B10 | S | Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem | belum | - | - |
+| FR-B10 | S | Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem | selesai | `app/Services/ReliabilityService.php` | `tests/Feature/Order/SupportFeaturesTest.php` |
 | FR-C01 | W | Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
 | FR-C02 | S | Menambahkan opsi biaya tambahan pada jasa, misalnya biaya transportasi atau biaya bahan, dengan nominal terpisah. Jasa | selesai | `app/Models/JasaOpsi.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
 | FR-C03 | W | Mengatur area layanan dengan memilih zona dan titik temu yang dilayani. Jasa | selesai | `app/Models/JasaArea.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
 | FR-C04 | W | Mengatur jadwal ketersediaan mingguan berisi hari, jam mulai, jam selesai, dan kuota pesanan per hari. Jasa | selesai | `app/Models/JadwalJasa.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
 | FR-C05 | W | Mengaktifkan mode libur atau sibuk yang menyembunyikan jasa dari hasil pencarian tanpa menghapus data. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
 | FR-C06 | S | Mengunggah portofolio hasil pekerjaan berupa foto dan deskripsi singkat, maksimal 12 item. Jasa | selesai | `app/Models/Portofolio.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
-| FR-C07 | S | Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa | sebagian | `app/Http/Controllers/Api/ProviderServiceController.php` | - |
+| FR-C07 | S | Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa | selesai | `app/Http/Controllers/Api/ProviderServiceController.php` | - |
 | FR-C08 | S | Halaman statistik jasa berisi jumlah dilihat, jumlah dipesan, tingkat penyelesaian, dan rating rata-rata. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
 | FR-C09 | W | Menonaktifkan atau mengarsipkan jasa tanpa menghapus riwayat pesanan yang terkait. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
 | FR-C10 | W | Validasi otomatis terhadap daftar layanan terlarang saat jasa dibuat, diubah, atau dipublikasikan. Sistem | selesai | `app/Services/ForbiddenContentChecker.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
@@ -76,7 +76,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-F02 | W | Validasi bentrok jadwal dan kuota harian penyedia sebelum pesanan disimpan. Sistem | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | FR-F03 | W | Penyedia menerima atau menolak pesanan dalam 15 menit. Lewat batas waktu, pesanan otomatis ditolak dan user diberi tahu. Jasa | selesai | `app/Jobs/AutoRejectUnconfirmedOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | FR-F04 | W | Pembatalan pesanan oleh user atau penyedia dengan alasan wajib, mengikuti matriks pembatalan pada Bab 7.6. User, Jasa | selesai | `app/Services/Orders/CancellationPolicy.php` | `tests/Feature/Order/OrderFlowTest.php` |
-| FR-F05 | S | Pengajuan perubahan jadwal yang harus disetujui kedua pihak sebelum berlaku. User, Jasa | belum | - | - |
+| FR-F05 | S | Pengajuan perubahan jadwal yang harus disetujui kedua pihak sebelum berlaku. User, Jasa | selesai | `app/Services/RescheduleService.php` | `tests/Feature/Order/SupportFeaturesTest.php` |
 | FR-F06 | W | Status pesanan berurutan: MENUNGGU_KONFIRMASI, MENUNGGU_BAYAR, DIPROSES, DIKERJAKAN, SELESAI, DITUTUP, ditambah DIBATALKAN, SENGKETA, dan DIBEKUKAN. Sistem | selesai | `app/Services/Orders/OrderStateMachine.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | FR-F07 | W | Riwayat pesanan dengan penyaringan status, peran, dan rentang tanggal. User, Jasa | selesai | `app/Http/Controllers/Api/OrderController.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | FR-F08 | W | Detail pesanan memuat linimasa status, transaksi pembayaran, percakapan, dan tombol aksi sesuai status berjalan. Semua | selesai | `app/Http/Resources/PesananDetailResource.php` | `tests/Feature/Order/OrderFlowTest.php` |
@@ -86,7 +86,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-F12 | S | Pengingat otomatis H-1 dan 2 jam sebelum jadwal dikirim ke kedua pihak. Sistem | selesai | `app/Jobs/SendScheduleReminders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | FR-F13 | W | Pembatalan otomatis bila pembayaran tidak berhasil dalam 60 menit setelah pesanan diterima penyedia. Sistem | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | FR-F14 | S | Pemblokiran pembuatan pesanan baru bagi akun yang memiliki lebih dari dua pesanan tertunggak belum dibayar. Sistem | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
-| FR-G01 | W | Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem | sebagian | `app/Contracts/PaymentGatewayInterface.php` | - |
+| FR-G01 | W | Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem | selesai | `app/Contracts/PaymentGatewayInterface.php`<br>`app/Services/Payment/PaymentService.php` | `tests/Feature/Admin/OperationsTest.php` |
 | FR-G02 | W | Membuat transaksi pembayaran melalui lapisan abstraksi gateway dengan idempotency key per pesanan, sehingga klik ulang tidak membuat transaksi ganda. Sistem | selesai | `app/Services/Payment/PaymentService.php`<br>`app/Http/Middleware/Idempotency.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | FR-G03 | W | Mengarahkan pembeli ke halaman pembayaran milik gateway (hosted page atau embedded), tanpa menyimpan data kartu di server platform. Sistem | selesai | `app/Services/Payment/Adapters/SandboxGatewayAdapter.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | FR-G04 | W | Menetapkan batas waktu pembayaran sesuai metode, misalnya 60 menit untuk virtual account dan QRIS, lalu membatalkan pesanan otomatis setelah kedaluwarsa. Sistem | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
@@ -111,7 +111,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-H05 | W | Notifikasi email untuk perubahan status pesanan, status pembayaran, hasil verifikasi akun, dan keputusan sengketa. Sistem | selesai | `app/Services/NotificationService.php` | `tests/Feature/Notification/NotificationTest.php` |
 | FR-H06 | S | Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem | sebagian | `app/Services/NotificationService.php` | - |
 | FR-H07 | B | Preferensi notifikasi per kanal dan per jenis kejadian. Semua | selesai | `app/Services/NotificationService.php` | `tests/Feature/Notification/NotificationTest.php` |
-| FR-H08 | S | Pelaporan percakapan yang mengandung spam atau pelecehan langsung ke antrean admin. User, Jasa | belum | - | - |
+| FR-H08 | S | Pelaporan percakapan yang mengandung spam atau pelecehan langsung ke antrean admin. User, Jasa | selesai | `app/Services/Chat/ChatService.php` | `tests/Feature/Support/ProviderSupportTest.php` |
 | FR-H09 | W | Deteksi nomor rekening, nomor telepon, atau ajakan bertransaksi di luar platform pada percakapan, disertai peringatan otomatis dan pencatatan pelanggaran. Sistem | selesai | `app/Services/Chat/ViolationService.php` | `tests/Feature/Chat/ChatTest.php` |
 | FR-I01 | W | Memberi rating 1 sampai 5 beserta ulasan tertulis setelah pesanan berstatus DITUTUP. User | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
 | FR-I02 | S | Ulasan dapat dilengkapi foto hasil pekerjaan dan tag penilaian seperti tepat waktu, rapi, dan ramah. User | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
@@ -130,28 +130,28 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-J07 | W | Batas pengajuan sengketa 3x24 jam setelah pesanan berstatus SELESAI. Sistem | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | FR-J08 | S | Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem | sebagian | `app/Services/Payment/RefundService.php` | - |
 | FR-J09 | S | Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
-| FR-K01 | W | Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin | belum | - | - |
+| FR-K01 | W | Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin | selesai | `app/Services/ReportService.php` | `tests/Feature/Admin/OperationsTest.php` |
 | FR-K02 | W | Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin | belum | - | - |
 | FR-K03 | W | Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin | selesai | `app/Http/Controllers/Api/Admin/ServiceModerationController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
 | FR-K04 | W | Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin | selesai | `app/Http/Controllers/Api/Admin/CategoryController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
 | FR-K05 | W | Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin | selesai | `app/Http/Controllers/Api/Admin/ZoneController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
-| FR-K06 | W | Pengelolaan pengguna: pencarian, riwayat transaksi, riwayat pelanggaran, penangguhan, dan pengaktifan kembali. Admin | belum | - | - |
-| FR-K07 | W | Pemantauan transaksi gateway: daftar transaksi, status webhook terakhir, transaksi gagal berulang, dan daftar selisih rekonsiliasi. Admin | belum | - | - |
-| FR-K08 | W | Persetujuan pencairan saldo penyedia beserta pemeriksaan kecocokan nama rekening. Admin | belum | - | - |
-| FR-K09 | W | Pengelolaan sengketa dan pengembalian dana beserta catatan keputusan. Admin | belum | - | - |
-| FR-K10 | S | Pengaturan komisi, batas pencairan minimal, kebijakan penanggung biaya MDR, dan voucher platform. Admin | belum | - | - |
-| FR-K11 | W | Laporan pesanan, pendapatan komisi, biaya gateway, penyedia teratas, dan tingkat sengketa, dapat diekspor ke CSV dan PDF. Admin | belum | - | - |
-| FR-K12 | W | Jejak audit aksi admin memuat siapa, kapan, dan perubahan apa yang dilakukan, termasuk aktivasi mode darurat. Sistem | belum | - | - |
-| FR-K13 | S | Pengiriman pengumuman ke segmen pengguna tertentu, misalnya seluruh penyedia atau pengguna dengan pesanan aktif. Admin | belum | - | - |
-| FR-K14 | S | Pengelolaan konten statis: FAQ, ringkasan S&K, kebijakan privasi, dan kebijakan pengembalian dana. Admin | belum | - | - |
-| FR-K15 | S | Penandaan pesanan dengan lokasi di luar zona atau pola transaksi mencurigakan untuk ditinjau admin. Sistem | belum | - | - |
+| FR-K06 | W | Pengelolaan pengguna: pencarian, riwayat transaksi, riwayat pelanggaran, penangguhan, dan pengaktifan kembali. Admin | selesai | `app/Http/Controllers/Api/Admin/UserModerationController.php` | `tests/Feature/Admin/UserModerationTest.php` |
+| FR-K07 | W | Pemantauan transaksi gateway: daftar transaksi, status webhook terakhir, transaksi gagal berulang, dan daftar selisih rekonsiliasi. Admin | selesai | `app/Http/Controllers/Api/Admin/PaymentAdminController.php` | `tests/Feature/Payment/ReconciliationTest.php` |
+| FR-K08 | W | Persetujuan pencairan saldo penyedia beserta pemeriksaan kecocokan nama rekening. Admin | selesai | `app/Http/Controllers/Api/Admin/PayoutController.php` | `tests/Feature/Payment/PayoutTest.php` |
+| FR-K09 | W | Pengelolaan sengketa dan pengembalian dana beserta catatan keputusan. Admin | selesai | `app/Http/Controllers/Api/Admin/DisputeController.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-K10 | S | Pengaturan komisi, batas pencairan minimal, kebijakan penanggung biaya MDR, dan voucher platform. Admin | selesai | `app/Http/Controllers/Api/Admin/OperationsController.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-K11 | W | Laporan pesanan, pendapatan komisi, biaya gateway, penyedia teratas, dan tingkat sengketa, dapat diekspor ke CSV dan PDF. Admin | selesai | `app/Services/ReportService.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-K12 | W | Jejak audit aksi admin memuat siapa, kapan, dan perubahan apa yang dilakukan, termasuk aktivasi mode darurat. Sistem | selesai | `app/Http/Controllers/Api/Admin/OperationsController.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-K13 | S | Pengiriman pengumuman ke segmen pengguna tertentu, misalnya seluruh penyedia atau pengguna dengan pesanan aktif. Admin | selesai | `app/Jobs/SendAnnouncementNotifications.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-K14 | S | Pengelolaan konten statis: FAQ, ringkasan S&K, kebijakan privasi, dan kebijakan pengembalian dana. Admin | selesai | `app/Http/Controllers/Api/PublicInfoController.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-K15 | S | Penandaan pesanan dengan lokasi di luar zona atau pola transaksi mencurigakan untuk ditinjau admin. Sistem | selesai | `app/Http/Controllers/Api/Admin/OperationsController.php` | `tests/Feature/Admin/OperationsTest.php` |
 | FR-K16 | W | Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin | sebagian | `app/Http/Controllers/Api/Admin/ViolationController.php` | - |
-| FR-L01 | S | Voucher diskon berupa nominal atau persentase dengan kuota pemakaian dan masa berlaku. User, Admin | belum | - | - |
-| FR-L02 | B | PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua | belum | - | - |
-| FR-L03 | W | Halaman bantuan berisi FAQ dan formulir kontak ke admin. Semua | belum | - | - |
-| FR-L04 | S | Ekspor riwayat transaksi penyedia ke CSV untuk pembukuan sederhana. Jasa | belum | - | - |
-| FR-L05 | B | Poin loyalitas yang dapat ditukar voucher setelah sejumlah pesanan selesai. User | belum | - | - |
-| FR-L06 | S | Halaman status layanan yang menampilkan kondisi gateway dan gangguan yang sedang berlangsung. Semua | belum | - | - |
+| FR-L01 | S | Voucher diskon berupa nominal atau persentase dengan kuota pemakaian dan masa berlaku. User, Admin | selesai | `app/Services/VoucherService.php` | `tests/Feature/Support/VoucherTest.php` |
+| FR-L02 | B | PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua | ditunda | - | - |
+| FR-L03 | W | Halaman bantuan berisi FAQ dan formulir kontak ke admin. Semua | selesai | `app/Http/Controllers/Api/PublicInfoController.php` | - |
+| FR-L04 | S | Ekspor riwayat transaksi penyedia ke CSV untuk pembukuan sederhana. Jasa | selesai | `app/Http/Controllers/Api/ProviderExportController.php` | `tests/Feature/Support/ProviderSupportTest.php` |
+| FR-L05 | B | Poin loyalitas yang dapat ditukar voucher setelah sejumlah pesanan selesai. User | ditunda | - | - |
+| FR-L06 | S | Halaman status layanan yang menampilkan kondisi gateway dan gangguan yang sedang berlangsung. Semua | selesai | `app/Http/Controllers/Api/PublicInfoController.php` | `tests/Feature/Support/ProviderSupportTest.php` |
 | FR-M01 | W | S&K disimpan sebagai versi bernomor, masing-masing dengan tanggal berlaku dan ringkasan perubahan. Admin | selesai | `app/Models/TermsVersion.php` | `tests/Feature/Terms/TermsTest.php` |
 | FR-M02 | W | Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa | selesai | `app/Http/Middleware/EnsureTermsAccepted.php` | `tests/Feature/Auth/RegistrationTest.php` |
 | FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | sebagian | `app/Services/TermsService.php` | - |
@@ -162,9 +162,9 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-M08 | S | Banding atas sanksi dalam 7 hari, diperiksa oleh admin berbeda dari yang menjatuhkan sanksi. User, Jasa | selesai | `app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
 | FR-M09 | W | Pencatatan pelanggaran transaksi di luar platform dari percakapan, permintaan jasa, atau laporan, sebagai dasar sanksi. Sistem | selesai | `app/Services/Chat/ViolationService.php` | `tests/Feature/Chat/ChatTest.php` |
 | FR-M10 | W | Pernyataan wajib bagi penyedia saat publikasi jasa: bukan layanan terlarang, memiliki keahlian, dan bersedia diverifikasi. Jasa | selesai | `app/Http/Requests/Provider/PublishServiceRequest.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
-| FR-M11 | W | Pemberitahuan perubahan S&K melalui email dan banner dalam aplikasi minimal 7 hari sebelum berlaku. Sistem | belum | - | - |
-| FR-M12 | S | Ekspor bukti persetujuan S&K per pengguna dan per versi untuk keperluan sengketa atau permintaan otoritas. Admin | belum | - | - |
-| FR-M13 | W | Penutupan akun karena pelanggaran berat disertai penahanan saldo sampai kewajiban terhadap pembeli diselesaikan. Admin | belum | - | - |
+| FR-M11 | W | Pemberitahuan perubahan S&K melalui email dan banner dalam aplikasi minimal 7 hari sebelum berlaku. Sistem | selesai | `app/Jobs/SendTermsChangeNotifications.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-M12 | S | Ekspor bukti persetujuan S&K per pengguna dan per versi untuk keperluan sengketa atau permintaan otoritas. Admin | selesai | `app/Http/Controllers/Api/Admin/OperationsController.php` | `tests/Feature/Admin/OperationsTest.php` |
+| FR-M13 | W | Penutupan akun karena pelanggaran berat disertai penahanan saldo sampai kewajiban terhadap pembeli diselesaikan. Admin | selesai | `app/Http/Controllers/Api/Admin/OperationsController.php` | `tests/Feature/Admin/OperationsTest.php` |
 | FR-N01 | W | Widget Asisten KampusJasa tampil pada halaman publik dan area pengguna, dengan sapaan awal dan empat tombol topik cepat: cara pesan, pembayaran, pesanan saya, dan pengembalian dana. User, Jasa | selesai | `app/Http/Controllers/Api/AiChatController.php` | `tests/Feature/Ai/AiChatTest.php` |
 | FR-N02 | W | Menjawab pertanyaan dalam bahasa Indonesia dengan nada sopan dan panjang maksimal 120 kata per balasan. Sistem | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiChatTest.php` |
 | FR-N03 | W | Mengenali maksud pertanyaan dan memetakannya ke kategori: pemesanan, pembayaran, pembatalan, pengembalian dana, kendala pesanan, verifikasi penyedia, S&K, dan akun. Sistem | selesai | `app/Services/Ai/IntentClassifier.php` | `tests/Feature/Ai/AiEvaluationTest.php` |
@@ -247,7 +247,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-20 | Keandalan data Pencatatan pembayaran, escrow, dan saldo bersifat | atomik. Tidak boleh ada saldo yang berubah sebagian ketika satu langkah gagal. Uji transaksi gagal di tengah proses dan pemeriksaan konsistensi saldo. | selesai | `app/Services/Escrow/LedgerService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | NFR-21 | Keandalan data Rekonsiliasi harian menghasilkan selisih nol pada kondisi | normal, dan setiap selisih memiliki penanda serta catatan penyelesaian. Uji rekonsiliasi dengan data settlement tiruan. | selesai | `app/Services/Payment/ReconciliationService.php` | `tests/Feature/Payment/ReconciliationTest.php` |
 | NFR-22 | Ketergantungan Lapisan abstraksi gateway memungkinkan penggantian | vendor tanpa mengubah tabel pesanan, escrow, dan saldo. Tinjauan kode dan uji dengan adapter tiruan kedua. | selesai | `app/Services/Payment/Adapters/MockGatewayAdapter.php` | `tests/Feature/Payment/AdapterSwapTest.php` |
-| NFR-23 | Keterpeliharaan Struktur kode MVC dengan pemisahan lapisan tampilan, | logika, dan data, serta dokumentasi API OpenAPI. Tinjauan kode dan pemeriksaan berkas OpenAPI. | sebagian | `app/Support/ApiResponse.php` | - |
+| NFR-23 | Keterpeliharaan Struktur kode MVC dengan pemisahan lapisan tampilan, | logika, dan data, serta dokumentasi API OpenAPI. Tinjauan kode dan pemeriksaan berkas OpenAPI. | selesai | `app/Support/ApiResponse.php` | - |
 | NFR-24 | Keterpeliharaan Cakupan pengujian otomatis minimal 60 persen pada | modul pemesanan, pembayaran, escrow, dan refund. Laporan cakupan pengujian. | sebagian | - | `tests/Unit/OrderStatusTest.php` |
 | NFR-25 | Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan | S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur. | sebagian | `app/Models/AuditLog.php`<br>`app/Services/AuditLogger.php` | `tests/Feature/AuditLogTest.php` |
 | NFR-26 | Kepatuhan Naskah S&K yang berlaku dapat ditampilkan ulang | persis seperti saat disetujui pengguna. Uji tampilan versi lama S&K. | belum | - | - |

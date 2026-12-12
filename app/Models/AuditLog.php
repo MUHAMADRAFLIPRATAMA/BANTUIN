@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use LogicException;
 
@@ -46,6 +47,14 @@ class AuditLog extends Model
             'data_sesudah' => 'array',
             'created_at' => 'datetime',
         ];
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function aktor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'aktor_id');
     }
 
     protected static function booted(): void

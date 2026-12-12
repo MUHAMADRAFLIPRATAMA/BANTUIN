@@ -9,14 +9,18 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Order\CancelOrderRequest;
 use App\Http\Requests\Order\FinishOrderRequest;
 use App\Http\Requests\Order\RejectOrderRequest;
+use App\Http\Requests\Order\RescheduleRequest;
 use App\Http\Requests\Order\StoreOrderRequest;
+use App\Http\Resources\PerubahanJadwalResource;
 use App\Http\Resources\PesananDetailResource;
 use App\Http\Resources\PesananResource;
 use App\Models\Jasa;
+use App\Models\PerubahanJadwal;
 use App\Models\Pesanan;
 use App\Models\User;
 use App\Services\Orders\OrderService;
 use App\Services\Payment\ReceiptService;
+use App\Services\RescheduleService;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -89,6 +93,7 @@ class OrderController extends Controller
             'titik_temu_id' => (string) $request->string('titik_temu_id'),
             'opsi_ids' => array_map('intval', (array) $request->input('opsi_ids', [])),
             'catatan' => $request->input('catatan'),
+            'voucher_code' => $request->input('voucher_code'),
             'alamat' => $request->input('alamat'),
         ], $request->file('foto', []));
 
@@ -180,6 +185,66 @@ class OrderController extends Controller
         $this->authorize('view', $pesanan);
 
         return $receipts->render($pesanan);
+    }
+
+    public function reschedule(RescheduleRequest $request, Pesanan $pesanan, RescheduleService $reschedule): JsonResponse
+    {
+        $this->authorize('act', $pesanan);
+
+        /** @var User $user */
+        $user = $request->user();
+
+        $perubahan = $reschedule->propose(
+            $pesanan,
+            $user,
+            (string) $request->string('jadwal_baru'),
+            (string) $request->string('alasan'),
+        );
+
+        return ApiResponse::created(
+            (new PerubahanJadwalResource($perubahan))->resolve(),
+            'Pengajuan perubahan jadwal dikirim dan menunggu persetujuan pihak lain.',
+        );
+    }
+
+    public function approveReschedule(
+        Request $request,
+        Pesanan $pesanan,
+        PerubahanJadwal $perubahan,
+        RescheduleService $reschedule,
+    ): JsonResponse {
+        $this->authorize('act', $pesanan);
+
+        /** @var User $user */
+        $user = $request->user();
+
+        $perubahan = $reschedule->approve($pesanan, $perubahan, $user);
+
+        return ApiResponse::success(
+            (new PerubahanJadwalResource($perubahan))->resolve(),
+            $perubahan->status === 'disetujui'
+                ? 'Perubahan jadwal disetujui kedua pihak dan berlaku.'
+                : 'Persetujuan Anda tercatat.',
+        );
+    }
+
+    public function rejectReschedule(
+        Request $request,
+        Pesanan $pesanan,
+        PerubahanJadwal $perubahan,
+        RescheduleService $reschedule,
+    ): JsonResponse {
+        $this->authorize('act', $pesanan);
+
+        /** @var User $user */
+        $user = $request->user();
+
+        $perubahan = $reschedule->reject($pesanan, $perubahan, $user);
+
+        return ApiResponse::success(
+            (new PerubahanJadwalResource($perubahan))->resolve(),
+            'Pengajuan perubahan jadwal ditolak.',
+        );
     }
 
     private function detailResponse(Pesanan $pesanan, string $message): JsonResponse

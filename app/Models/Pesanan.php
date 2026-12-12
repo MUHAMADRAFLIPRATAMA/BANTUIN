@@ -89,6 +89,8 @@ class Pesanan extends Model
         'kompensasi_penyedia',
         'reminder_h1_pada',
         'reminder_h2_pada',
+        'ditandai_mencurigakan',
+        'alasan_mencurigakan',
     ];
 
     protected function casts(): array
@@ -113,6 +115,7 @@ class Pesanan extends Model
             'dibatalkan_pada' => 'datetime',
             'refund_diminta' => 'integer',
             'kompensasi_penyedia' => 'integer',
+            'ditandai_mencurigakan' => 'boolean',
         ];
     }
 

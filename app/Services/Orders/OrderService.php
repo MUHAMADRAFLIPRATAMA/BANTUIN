@@ -27,6 +27,7 @@ use App\Services\Escrow\EscrowService;
 use App\Services\FileStorageService;
 use App\Services\Payment\RefundService;
 use App\Services\TermsService;
+use App\Services\VoucherService;
 use App\Support\Geo;
 use App\Support\Settings;
 use App\Support\Time;
@@ -50,6 +51,7 @@ final class OrderService
         private readonly AuditLogger $audit,
         private readonly EscrowService $escrow,
         private readonly RefundService $refunds,
+        private readonly VoucherService $vouchers,
     ) {}
 
     /**
@@ -70,7 +72,16 @@ final class OrderService
 
         $pricing = $this->pricing->calculate($jasa, array_map('intval', $data['opsi_ids'] ?? []));
 
-        return DB::transaction(function () use ($user, $jasa, $data, $photos, $scheduleAt, $titik, $pricing): Pesanan {
+        $voucherResult = $this->vouchers->validate(
+            isset($data['voucher_code']) ? (string) $data['voucher_code'] : null,
+            $pricing['harga_jasa'],
+            $pricing['total'],
+        );
+
+        $pricing['diskon'] = $voucherResult['diskon'];
+        $pricing['total'] = $pricing['harga_jasa'] + $pricing['biaya_tambahan'] + $pricing['biaya_layanan'] - $pricing['diskon'];
+
+        return DB::transaction(function () use ($user, $jasa, $data, $photos, $scheduleAt, $titik, $pricing, $voucherResult): Pesanan {
             $pesanan = Pesanan::create([
                 'kode' => $this->codes->generate(),
                 'user_id' => $user->id,
@@ -115,7 +126,26 @@ final class OrderService
 
             $this->state->recordInitial($pesanan, $user, 'user', 'Pesanan dibuat.');
 
+            if ($voucherResult['voucher'] !== null) {
+                $this->vouchers->use($voucherResult['voucher'], $user, $pesanan, $voucherResult['diskon']);
+            }
+
             Jasa::query()->whereKey($jasa->id)->increment('jumlah_dipesan');
+
+            $threshold = (int) Settings::get('platform.suspicious_amount', 1000000);
+            $recentOrders = Pesanan::query()
+                ->where('user_id', $user->id)
+                ->where('created_at', '>=', now()->subHour())
+                ->count();
+
+            if ($pesanan->total >= $threshold || $recentOrders >= 3) {
+                $pesanan->forceFill([
+                    'ditandai_mencurigakan' => true,
+                    'alasan_mencurigakan' => $pesanan->total >= $threshold
+                        ? 'Nilai pesanan melebihi ambang pemantauan.'
+                        : 'Frekuensi pesanan tinggi dalam satu jam.',
+                ])->save();
+            }
 
             $this->audit->log('pesanan.buat', 'pesanan', $pesanan->id, null, ['total' => $pesanan->total], $user);
 
@@ -310,6 +340,10 @@ final class OrderService
         };
 
         return DB::transaction(function () use ($pesanan, $actor, $actorRole, $reason, $policy): Pesanan {
+            if (in_array($pesanan->status, [OrderStatus::MenungguKonfirmasi, OrderStatus::MenungguBayar], true)) {
+                $this->vouchers->release($pesanan);
+            }
+
             $pesanan = $this->state->transition(
                 $pesanan,
                 OrderStatus::Dibatalkan,

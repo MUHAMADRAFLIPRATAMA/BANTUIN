@@ -6,6 +6,7 @@ namespace App\Services\Chat;
 
 use App\Enums\ConversationStatus;
 use App\Exceptions\BusinessException;
+use App\Models\Pelanggaran;
 use App\Models\Percakapan;
 use App\Models\Pesan;
 use App\Models\Pesanan;
@@ -118,6 +119,29 @@ final class ChatService
             ->when($afterId !== null, fn ($query) => $query->where('id', '>', $afterId))
             ->orderBy('id')
             ->get();
+    }
+
+    public function report(Pesanan $pesanan, User $user, string $kategori, string $uraian): Pelanggaran
+    {
+        $this->assertParticipant($pesanan, $user);
+
+        $other = $pesanan->user_id === $user->id ? $pesanan->penyedia : $pesanan->user;
+
+        $pelanggaran = Pelanggaran::create([
+            'user_id' => $other->id,
+            'jenis' => $kategori,
+            'tingkat' => 'sedang',
+            'bukti' => 'Laporan percakapan oleh '.$user->nama.': '.$uraian,
+            'sumber' => 'laporan',
+            'status' => 'menunggu',
+        ]);
+
+        $this->audit->log('percakapan.lapor', 'pelanggaran', $pelanggaran->id, null, [
+            'pesanan_id' => $pesanan->id,
+            'kategori' => $kategori,
+        ], $user);
+
+        return $pelanggaran;
     }
 
     public function unreadCount(Pesanan $pesanan, User $user): int

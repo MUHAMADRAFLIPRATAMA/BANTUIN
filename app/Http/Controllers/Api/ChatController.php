@@ -18,6 +18,31 @@ class ChatController extends Controller
 {
     public function __construct(private readonly ChatService $chat) {}
 
+    public function report(Request $request, Pesanan $pesanan): JsonResponse
+    {
+        $this->authorize('view', $pesanan);
+
+        $validated = $request->validate([
+            'kategori' => ['required', 'string', 'max:60'],
+            'uraian' => ['required', 'string', 'min:20', 'max:2000'],
+        ]);
+
+        /** @var User $user */
+        $user = $request->user();
+
+        $pelanggaran = $this->chat->report(
+            $pesanan,
+            $user,
+            (string) $validated['kategori'],
+            (string) $validated['uraian'],
+        );
+
+        return ApiResponse::created(
+            ['id' => $pelanggaran->public_id, 'status' => $pelanggaran->status],
+            'Laporan diteruskan ke antrean admin.',
+        );
+    }
+
     public function conversation(Request $request, Pesanan $pesanan): JsonResponse
     {
         $this->authorize('view', $pesanan);

@@ -18,6 +18,7 @@ use App\Services\Escrow\EscrowService;
 use App\Services\Escrow\LedgerService;
 use App\Services\NotificationService;
 use App\Services\Orders\OrderStateMachine;
+use App\Support\Settings;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -41,7 +42,25 @@ final class PaymentService
      */
     public function methods(): array
     {
-        return $this->gateways->default()->availableMethods();
+        return $this->enabledMethods();
+    }
+
+    /**
+     * @return array<int, PaymentMethod>
+     */
+    private function enabledMethods(): array
+    {
+        $methods = $this->gateways->default()->availableMethods();
+        $enabled = Settings::get('payments.enabled_methods');
+
+        if (is_array($enabled) && $enabled !== []) {
+            $methods = array_values(array_filter(
+                $methods,
+                static fn (PaymentMethod $method): bool => in_array($method->value, $enabled, true),
+            ));
+        }
+
+        return $methods;
     }
 
     public function createForOrder(Pesanan $pesanan, User $user, PaymentMethod $method): TransaksiPembayaran
@@ -62,7 +81,7 @@ final class PaymentService
 
         $gateway = $this->gateways->default();
 
-        if (! in_array($method, $gateway->availableMethods(), true)) {
+        if (! in_array($method, $this->enabledMethods(), true)) {
             throw new BusinessException('Metode pembayaran tidak tersedia.', 'PAYMENT_METHOD_UNAVAILABLE', 422);
         }
 

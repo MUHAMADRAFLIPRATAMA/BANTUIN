@@ -20,8 +20,10 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "Login dengan akun Google sebagai alternatif registrasi manual. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "app/Services/AuthService.php"
+        ],
         "tes": []
     },
     {
@@ -263,9 +265,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReliabilityService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/SupportFeaturesTest.php"
+        ]
     },
     {
         "id": "FR-C01",
@@ -357,7 +363,7 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Http/Controllers/Api/ProviderServiceController.php"
         ],
@@ -731,9 +737,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pengajuan perubahan jadwal yang harus disetujui kedua pihak sebelum berlaku. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/RescheduleService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/SupportFeaturesTest.php"
+        ]
     },
     {
         "id": "FR-F06",
@@ -867,11 +877,14 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Contracts/PaymentGatewayInterface.php"
+            "app/Contracts/PaymentGatewayInterface.php",
+            "app/Services/Payment/PaymentService.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-G02",
@@ -1208,9 +1221,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pelaporan percakapan yang mengandung spam atau pelecehan langsung ke antrean admin. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Chat/ChatService.php"
+        ],
+        "tes": [
+            "tests/Feature/Support/ProviderSupportTest.php"
+        ]
     },
     {
         "id": "FR-H09",
@@ -1464,9 +1481,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReportService.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K02",
@@ -1526,9 +1547,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengelolaan pengguna: pencarian, riwayat transaksi, riwayat pelanggaran, penangguhan, dan pengaktifan kembali. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/UserModerationController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/UserModerationTest.php"
+        ]
     },
     {
         "id": "FR-K07",
@@ -1536,9 +1561,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pemantauan transaksi gateway: daftar transaksi, status webhook terakhir, transaksi gagal berulang, dan daftar selisih rekonsiliasi. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/PaymentAdminController.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/ReconciliationTest.php"
+        ]
     },
     {
         "id": "FR-K08",
@@ -1546,9 +1575,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Persetujuan pencairan saldo penyedia beserta pemeriksaan kecocokan nama rekening. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/PayoutController.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PayoutTest.php"
+        ]
     },
     {
         "id": "FR-K09",
@@ -1556,9 +1589,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengelolaan sengketa dan pengembalian dana beserta catatan keputusan. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/DisputeController.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-K10",
@@ -1566,9 +1603,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pengaturan komisi, batas pencairan minimal, kebijakan penanggung biaya MDR, dan voucher platform. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/OperationsController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K11",
@@ -1576,9 +1617,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Laporan pesanan, pendapatan komisi, biaya gateway, penyedia teratas, dan tingkat sengketa, dapat diekspor ke CSV dan PDF. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReportService.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K12",
@@ -1586,9 +1631,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Jejak audit aksi admin memuat siapa, kapan, dan perubahan apa yang dilakukan, termasuk aktivasi mode darurat. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/OperationsController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K13",
@@ -1596,9 +1645,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pengiriman pengumuman ke segmen pengguna tertentu, misalnya seluruh penyedia atau pengguna dengan pesanan aktif. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/SendAnnouncementNotifications.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K14",
@@ -1606,9 +1659,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pengelolaan konten statis: FAQ, ringkasan S&K, kebijakan privasi, dan kebijakan pengembalian dana. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/PublicInfoController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K15",
@@ -1616,9 +1673,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Penandaan pesanan dengan lokasi di luar zona atau pola transaksi mencurigakan untuk ditinjau admin. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/OperationsController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-K16",
@@ -1638,9 +1699,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Voucher diskon berupa nominal atau persentase dengan kuota pemakaian dan masa berlaku. User, Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/VoucherService.php"
+        ],
+        "tes": [
+            "tests/Feature/Support/VoucherTest.php"
+        ]
     },
     {
         "id": "FR-L02",
@@ -1648,7 +1713,7 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua",
-        "status": "belum",
+        "status": "ditunda",
         "implementasi": [],
         "tes": []
     },
@@ -1658,8 +1723,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Halaman bantuan berisi FAQ dan formulir kontak ke admin. Semua",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/PublicInfoController.php"
+        ],
         "tes": []
     },
     {
@@ -1668,9 +1735,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Ekspor riwayat transaksi penyedia ke CSV untuk pembukuan sederhana. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/ProviderExportController.php"
+        ],
+        "tes": [
+            "tests/Feature/Support/ProviderSupportTest.php"
+        ]
     },
     {
         "id": "FR-L05",
@@ -1678,7 +1749,7 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "Poin loyalitas yang dapat ditukar voucher setelah sejumlah pesanan selesai. User",
-        "status": "belum",
+        "status": "ditunda",
         "implementasi": [],
         "tes": []
     },
@@ -1688,9 +1759,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Halaman status layanan yang menampilkan kondisi gateway dan gangguan yang sedang berlangsung. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/PublicInfoController.php"
+        ],
+        "tes": [
+            "tests/Feature/Support/ProviderSupportTest.php"
+        ]
     },
     {
         "id": "FR-M01",
@@ -1836,9 +1911,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pemberitahuan perubahan S&K melalui email dan banner dalam aplikasi minimal 7 hari sebelum berlaku. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/SendTermsChangeNotifications.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-M12",
@@ -1846,9 +1925,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Ekspor bukti persetujuan S&K per pengguna dan per versi untuk keperluan sengketa atau permintaan otoritas. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/OperationsController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-M13",
@@ -1856,9 +1939,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Penutupan akun karena pelanggaran berat disertai penahanan saldo sampai kewajiban terhadap pembeli diselesaikan. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/OperationsController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/OperationsTest.php"
+        ]
     },
     {
         "id": "FR-N01",
@@ -2783,7 +2870,7 @@
         "prioritas": null,
         "kategori": "Keterpeliharaan Struktur kode MVC dengan pemisahan lapisan tampilan,",
         "ringkasan": "logika, dan data, serta dokumentasi API OpenAPI. Tinjauan kode dan pemeriksaan berkas OpenAPI.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Support/ApiResponse.php"
         ],

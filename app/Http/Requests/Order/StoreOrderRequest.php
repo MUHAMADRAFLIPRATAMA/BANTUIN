@@ -25,6 +25,7 @@ class StoreOrderRequest extends FormRequest
             'opsi_ids' => ['nullable', 'array', 'max:20'],
             'opsi_ids.*' => ['integer', 'exists:jasa_opsi,id'],
             'catatan' => ['nullable', 'string', 'max:1000'],
+            'voucher_code' => ['nullable', 'string', 'max:40', 'exists:voucher,kode'],
             'alamat' => ['nullable', 'string', 'max:255'],
             'foto' => ['nullable', 'array', 'max:5'],
             'foto.*' => ['file', 'max:'.(int) config('kampusjasa.uploads.service_photo_max_kb', 5120)],

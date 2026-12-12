@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Admin\BankAccountController as AdminBankAccountCont
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\Admin\DisputeController as AdminDisputeController;
 use App\Http\Controllers\Api\Admin\ForbiddenRuleController;
+use App\Http\Controllers\Api\Admin\OperationsController as AdminOperationsController;
 use App\Http\Controllers\Api\Admin\PaymentAdminController;
 use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
 use App\Http\Controllers\Api\Admin\ReviewController as AdminReviewController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\Api\Admin\ServiceModerationController;
 use App\Http\Controllers\Api\Admin\UserModerationController;
 use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
 use App\Http\Controllers\Api\Admin\ViolationController as AdminViolationController;
+use App\Http\Controllers\Api\Admin\VoucherController as AdminVoucherController;
 use App\Http\Controllers\Api\Admin\ZoneController as AdminZoneController;
 use App\Http\Controllers\Api\AiChatController;
 use App\Http\Controllers\Api\AppealController;
@@ -34,9 +36,11 @@ use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PayoutController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ProviderExportController;
 use App\Http\Controllers\Api\ProviderOfferController;
 use App\Http\Controllers\Api\ProviderServiceController;
 use App\Http\Controllers\Api\PublicCatalogController;
+use App\Http\Controllers\Api\PublicInfoController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ServiceRequestController;
 use App\Http\Controllers\Api\TermsController;
@@ -84,6 +88,14 @@ Route::get('/services/{jasa}', [PublicCatalogController::class, 'show'])->name('
 Route::get('/services/{jasa}/availability', [PublicCatalogController::class, 'availability'])->name('api.services.availability');
 Route::get('/services/{jasa}/reviews', [ReviewController::class, 'forJasa'])->name('api.services.reviews');
 Route::get('/providers/{user}', [PublicCatalogController::class, 'provider'])->name('api.providers.show');
+
+// --- Publik: konten, pengumuman, status layanan, bantuan ---
+Route::get('/content/{kunci}', [PublicInfoController::class, 'content'])->name('api.content.show');
+Route::get('/announcements', [PublicInfoController::class, 'announcements'])->name('api.announcements');
+Route::get('/status', [PublicInfoController::class, 'status'])->name('api.status');
+Route::post('/help/contact', [PublicInfoController::class, 'helpContact'])
+    ->middleware('throttle:password-reset')
+    ->name('api.help.contact');
 
 // --- Webhook gateway (tanpa auth, throttle ketat, tervalidasi tanda tangan) ---
 Route::post('/webhooks/payments/{vendor}', [PaymentController::class, 'webhook'])
@@ -144,6 +156,10 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::post('/orders/{pesanan}/confirm', [OrderController::class, 'confirm'])->name('api.orders.confirm');
     Route::post('/orders/{pesanan}/cancel', [OrderController::class, 'cancel'])->name('api.orders.cancel');
     Route::get('/orders/{pesanan}/receipt', [OrderController::class, 'receipt'])->name('api.orders.receipt');
+    Route::post('/orders/{pesanan}/reschedule', [OrderController::class, 'reschedule'])->name('api.orders.reschedule');
+    Route::post('/orders/{pesanan}/reschedule/{perubahan}/approve', [OrderController::class, 'approveReschedule'])->name('api.orders.reschedule.approve');
+    Route::post('/orders/{pesanan}/reschedule/{perubahan}/reject', [OrderController::class, 'rejectReschedule'])->name('api.orders.reschedule.reject');
+    Route::post('/orders/{pesanan}/conversation/report', [ChatController::class, 'report'])->name('api.chat.report');
 
     // --- Pembayaran ---
     Route::get('/payments/methods', [PaymentController::class, 'methods'])->name('api.payments.methods');
@@ -240,6 +256,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         // Saldo & pencairan
         Route::get('/balance', [PayoutController::class, 'balance'])->name('balance');
         Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
+        Route::get('/orders/export', [ProviderExportController::class, 'transactions'])->name('orders.export');
         Route::post('/payouts', [PayoutController::class, 'store'])
             ->middleware(['idempotent', 'no.restriction'])
             ->name('payouts.store');
@@ -345,4 +362,30 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
         Route::get('/ai/escalations/{escalation}', [AdminAiController::class, 'showEscalation'])->name('ai.escalations.show');
         Route::post('/ai/escalations/{escalation}/status', [AdminAiController::class, 'updateEscalation'])->name('ai.escalations.status');
         Route::get('/ai/metrics', [AdminAiController::class, 'metrics'])->name('ai.metrics');
+
+        // --- Operasional & laporan ---
+        Route::get('/dashboard', [AdminOperationsController::class, 'dashboard'])->name('dashboard');
+        Route::get('/settings', [AdminOperationsController::class, 'settingsIndex'])->name('settings.index');
+        Route::put('/settings', [AdminOperationsController::class, 'settingsUpdate'])->name('settings.update');
+        Route::get('/audit-logs', [AdminOperationsController::class, 'auditLogs'])->name('audit-logs.index');
+        Route::get('/reports/summary', [AdminOperationsController::class, 'reportSummary'])->name('reports.summary');
+
+        Route::get('/announcements', [AdminOperationsController::class, 'announcements'])->name('announcements.index');
+        Route::post('/announcements', [AdminOperationsController::class, 'storeAnnouncement'])->name('announcements.store');
+
+        Route::get('/contents', [AdminOperationsController::class, 'contents'])->name('contents.index');
+        Route::post('/contents', [AdminOperationsController::class, 'upsertContent'])->name('contents.upsert');
+
+        Route::get('/orders/suspicious', [AdminOperationsController::class, 'suspiciousOrders'])->name('orders.suspicious');
+        Route::post('/orders/{pesanan}/suspicious', [AdminOperationsController::class, 'flagOrder'])->name('orders.suspicious.flag');
+
+        Route::get('/terms', [AdminOperationsController::class, 'terms'])->name('terms.index');
+        Route::post('/terms', [AdminOperationsController::class, 'storeTerms'])->name('terms.store');
+        Route::get('/terms/acceptances/export', [AdminOperationsController::class, 'exportAcceptances'])->name('terms.acceptances.export');
+        Route::post('/users/{user}/close-account', [AdminOperationsController::class, 'closeAccount'])->name('users.close-account');
+
+        Route::get('/vouchers', [AdminVoucherController::class, 'index'])->name('vouchers.index');
+        Route::post('/vouchers', [AdminVoucherController::class, 'store'])->name('vouchers.store');
+        Route::patch('/vouchers/{voucher}', [AdminVoucherController::class, 'update'])->name('vouchers.update');
+        Route::delete('/vouchers/{voucher}', [AdminVoucherController::class, 'destroy'])->name('vouchers.destroy');
     });
