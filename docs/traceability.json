@@ -1,0 +1,2287 @@
+[
+    {
+        "id": "FR-A01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Registrasi akun dengan nama, email, nomor WhatsApp, dan kata sandi, dilanjutkan verifikasi kode OTP enam digit yang berlaku 5 menit. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A02",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "Login dengan akun Google sebagai alternatif registrasi manual. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Login dan logout dengan sesi yang berakhir otomatis setelah 30 menit tidak aktif. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pemulihan kata sandi lewat tautan email atau OTP WhatsApp, tautan berlaku 30 menit dan hanya bisa dipakai sekali. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Satu akun dapat mengaktifkan peran penyedia jasa tanpa membuat akun baru, dengan status peran yang tampil di profil. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Ubah profil berupa nama, foto, bio singkat, dan nomor WhatsApp. Perubahan email harus lewat verifikasi ulang. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Ubah kata sandi dengan konfirmasi kata sandi lama dan penguncian sementara setelah 5 percobaan gagal. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A08",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Hapus akun dengan penonaktifan permanen. Riwayat transaksi tetap disimpan dalam bentuk anonim untuk keperluan audit dan kewajiban hukum. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A09",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "Daftar perangkat yang sedang aktif beserta tombol keluar dari semua perangkat. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-A10",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Verifikasi ulang identitas sebelum mengubah nomor rekening pencairan, berupa OTP ke nomor terdaftar dan konfirmasi admin. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Unggah foto KTM dan selfie untuk pengajuan verifikasi penyedia, dengan panduan pengambilan foto. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B02",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Validasi domain email kampus untuk memberi label Mahasiswa Terverifikasi pada akun. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin meninjau antrean verifikasi dan memberi keputusan setujui atau tolak dengan alasan wajib diisi. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Badge status verifikasi tampil pada profil penyedia dan kartu jasa di hasil pencarian. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin dapat menangguhkan atau memblokir akun dengan alasan, masa berlaku, dan nomor pelanggaran yang tercatat. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B07",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Riwayat perubahan status akun, termasuk alasan dan admin yang memutuskan, dapat dilihat di panel admin. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B08",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-B10",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C02",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Menambahkan opsi biaya tambahan pada jasa, misalnya biaya transportasi atau biaya bahan, dengan nominal terpisah. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengatur area layanan dengan memilih zona dan titik temu yang dilayani. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengatur jadwal ketersediaan mingguan berisi hari, jam mulai, jam selesai, dan kuota pesanan per hari. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengaktifkan mode libur atau sibuk yang menyembunyikan jasa dari hasil pencarian tanpa menghapus data. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C06",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Mengunggah portofolio hasil pekerjaan berupa foto dan deskripsi singkat, maksimal 12 item. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C07",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C08",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Halaman statistik jasa berisi jumlah dilihat, jumlah dipesan, tingkat penyelesaian, dan rating rata-rata. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menonaktifkan atau mengarsipkan jasa tanpa menghapus riwayat pesanan yang terkait. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-C10",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Validasi otomatis terhadap daftar layanan terlarang saat jasa dibuat, diubah, atau dipublikasikan. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pencarian kata kunci pada judul jasa, deskripsi, nama penyedia, dan nama kategori. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Penyaringan hasil berdasarkan kategori, rentang harga, rating minimum, jarak dari titik temu, ketersediaan hari ini, dan status terverifikasi. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengurutan hasil berdasarkan relevansi, harga terendah, rating tertinggi, jarak terdekat, dan paling banyak dipesan. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Halaman detail jasa berisi galeri foto, harga, opsi tambahan, jadwal, ulasan, profil penyedia, dan tombol pesan. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Daftar kategori satu tingkat dengan ikon dan jumlah jasa aktif di dalamnya. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D06",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Menyimpan jasa ke daftar favorit dan menampilkannya di halaman tersendiri. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D07",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Rekomendasi jasa terdekat berdasarkan titik temu yang dipilih pengguna. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D08",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "Saran kata kunci saat pengguna mengetik di kolom pencarian. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Halaman publik penyedia yang memuat profil, seluruh jasa aktif, portofolio, dan ulasan. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-D10",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Penanda jasa yang harganya sudah termasuk biaya layanan platform, sehingga harga yang tampil sama dengan total yang dibayar. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Membuat permintaan jasa berisi judul, deskripsi kebutuhan, perkiraan anggaran, tenggat, lokasi dalam zona, dan foto pendukung. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Permintaan tampil kepada penyedia terverifikasi pada kategori terkait di zona layanan yang sama. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Penyedia mengirim penawaran berisi harga, durasi pengerjaan, dan catatan, satu penawaran per penyedia per permintaan. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "User membandingkan penawaran yang masuk berdasarkan harga, rating, dan jumlah pesanan selesai, lalu menerima satu penawaran. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Penerimaan penawaran otomatis membuat pesanan dan menutup permintaan bagi penyedia lain. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Permintaan kedaluwarsa otomatis pada tenggat yang ditetapkan dan penawaran yang belum diterima dinyatakan gugur. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E07",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "User menutup permintaan tanpa memilih penyedia, dengan alasan opsional. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E08",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pembatasan maksimal 10 penawaran per permintaan untuk mencegah penawaran massal. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-E09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Validasi isi permintaan terhadap daftar layanan terlarang sebelum dipublikasikan ke penyedia. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Membuat pesanan dari halaman jasa dengan memilih tanggal, jam, titik temu atau alamat di dalam zona, catatan, dan foto referensi. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Validasi bentrok jadwal dan kuota harian penyedia sebelum pesanan disimpan. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Penyedia menerima atau menolak pesanan dalam 15 menit. Lewat batas waktu, pesanan otomatis ditolak dan user diberi tahu. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pembatalan pesanan oleh user atau penyedia dengan alasan wajib, mengikuti matriks pembatalan pada Bab 7.6. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F05",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pengajuan perubahan jadwal yang harus disetujui kedua pihak sebelum berlaku. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Status pesanan berurutan: MENUNGGU_KONFIRMASI, MENUNGGU_BAYAR, DIPROSES, DIKERJAKAN, SELESAI, DITUTUP, ditambah DIBATALKAN, SENGKETA, dan DIBEKUKAN. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Riwayat pesanan dengan penyaringan status, peran, dan rentang tanggal. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F08",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Detail pesanan memuat linimasa status, transaksi pembayaran, percakapan, dan tombol aksi sesuai status berjalan. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Kode pesanan enam karakter yang ditunjukkan user di titik temu untuk memulai pekerjaan. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F10",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Penyedia menandai pekerjaan dimulai dan selesai, dengan foto bukti wajib pada penandaan selesai. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F11",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "User mengonfirmasi selesai, atau sistem menutup pesanan otomatis 3x24 jam setelah penyedia menandai selesai tanpa sanggahan. User, Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F12",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pengingat otomatis H-1 dan 2 jam sebelum jadwal dikirim ke kedua pihak. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F13",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pembatalan otomatis bila pembayaran tidak berhasil dalam 60 menit setelah pesanan diterima penyedia. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-F14",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pemblokiran pembuatan pesanan baru bagi akun yang memiliki lebih dari dua pesanan tertunggak belum dibayar. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Membuat transaksi pembayaran melalui lapisan abstraksi gateway dengan idempotency key per pesanan, sehingga klik ulang tidak membuat transaksi ganda. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengarahkan pembeli ke halaman pembayaran milik gateway (hosted page atau embedded), tanpa menyimpan data kartu di server platform. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menetapkan batas waktu pembayaran sesuai metode, misalnya 60 menit untuk virtual account dan QRIS, lalu membatalkan pesanan otomatis setelah kedaluwarsa. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menerima webhook gateway, memverifikasi tanda tangan atau token, menolak muatan yang tidak sah, dan menyimpan muatan mentah ke tabel log callback. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Memproses webhook secara idempotent, sehingga kiriman ulang dengan referensi sama tidak mengubah saldo atau status dua kali. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Memetakan status gateway ke status internal MENUNGGU, BERHASIL, KEDALUWARSA, GAGAL, dan DIKEMBALIKAN, lalu memperbarui status pesanan otomatis. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G08",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menahan dana pada escrow setelah status settlement diterima, dan menampilkan saldo tertahan kepada penyedia. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengajukan pengembalian dana penuh atau sebagian melalui API refund gateway, dengan alasan, referensi pesanan, dan pelacakan status refund. Admin, Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G10",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mencairkan saldo penyedia melalui API disbursement gateway ke rekening atas nama penyedia, dengan antrean persetujuan admin. Admin, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G11",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Merekonsiliasi otomatis laporan settlement harian gateway dengan tabel pembayaran, menandai transaksi yang tidak cocok pada daftar selisih. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G12",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menangani chargeback dari bank penerbit: notifikasi admin, pembekuan saldo penyedia terkait, dan pengalihan pesanan ke alur sengketa. Sistem, Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G13",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mencatat biaya MDR per transaksi dan menerapkan kebijakan penanggung biaya yang diatur admin. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G14",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Memantau kesehatan gateway dan, bila transaksi gagal berulang, menampilkan metode alternatif serta menandai insiden pada dashboard admin. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G15",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Mode darurat transfer manual yang hanya dapat diaktifkan admin ketika gateway dinyatakan gangguan, lengkap dengan verifikasi manual, tenggat, dan jejak audit. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G16",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Menerbitkan kuitansi PDF per pesanan berisi nomor transaksi gateway, rincian biaya, dan komisi platform. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G17",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Halaman status pembayaran yang menampilkan menunggu, berhasil, gagal, atau kedaluwarsa, diperbarui melalui webhook dan pengambilan berkala sebagai cadangan. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-G18",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menolak pencairan ke rekening yang namanya tidak cocok dengan identitas penyedia, kecuali disetujui admin dengan catatan. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Percakapan per pesanan yang hanya aktif setelah pesanan dibuat, untuk mencegah transaksi di luar platform. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H02",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Mengirim gambar pada percakapan dengan ukuran maksimal 5 MB. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H03",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Percakapan ditutup 7 hari setelah pesanan ditutup, riwayatnya tetap dapat dibaca. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Notifikasi dalam aplikasi dengan penanda jumlah pesan belum dibaca. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Notifikasi email untuk perubahan status pesanan, status pembayaran, hasil verifikasi akun, dan keputusan sengketa. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H06",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H07",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "Preferensi notifikasi per kanal dan per jenis kejadian. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H08",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pelaporan percakapan yang mengandung spam atau pelecehan langsung ke antrean admin. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-H09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Deteksi nomor rekening, nomor telepon, atau ajakan bertransaksi di luar platform pada percakapan, disertai peringatan otomatis dan pencatatan pelanggaran. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Memberi rating 1 sampai 5 beserta ulasan tertulis setelah pesanan berstatus DITUTUP. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I02",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Ulasan dapat dilengkapi foto hasil pekerjaan dan tag penilaian seperti tepat waktu, rapi, dan ramah. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I03",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Penyedia dapat membalas setiap ulasan satu kali. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Rating rata-rata dan jumlah ulasan tampil pada kartu jasa, profil penyedia, dan halaman pencarian. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin dapat menyembunyikan ulasan yang melanggar ketentuan dengan alasan yang tercatat. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I06",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "Badge Penyedia Teratas untuk rating minimal 4,5 dengan sekurangnya 10 pesanan selesai. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Satu ulasan per pesanan, tidak dapat diubah setelah 24 jam sejak dikirim. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-I08",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Ulasan hanya dapat dibuat untuk pesanan yang pembayarannya berhasil melalui gateway, sehingga reputasi tidak bisa dipalsukan. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengajuan sengketa oleh user atau penyedia pada pesanan aktif, dengan alasan kategori dan unggahan bukti. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Sengketa membekukan dana escrow sampai ada keputusan admin. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin melihat kronologi pesanan, percakapan, bukti, dan status transaksi gateway, lalu memutuskan pengembalian dana penuh, sebagian, atau pekerjaan dilanjutkan. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Keputusan disertai alasan tertulis dan dikirim ke kedua pihak melalui notifikasi dan email. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengembalian dana dijalankan melalui API refund gateway dan statusnya dilacak sampai dana diterima pembeli. Admin, Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Sanksi bertingkat bagi penyedia dengan rasio sengketa tinggi, mengikuti tangga sanksi pada Bab 7.7. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Batas pengajuan sengketa 3x24 jam setelah pesanan berstatus SELESAI. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J08",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-J09",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengelolaan pengguna: pencarian, riwayat transaksi, riwayat pelanggaran, penangguhan, dan pengaktifan kembali. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pemantauan transaksi gateway: daftar transaksi, status webhook terakhir, transaksi gagal berulang, dan daftar selisih rekonsiliasi. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K08",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Persetujuan pencairan saldo penyedia beserta pemeriksaan kecocokan nama rekening. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengelolaan sengketa dan pengembalian dana beserta catatan keputusan. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K10",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pengaturan komisi, batas pencairan minimal, kebijakan penanggung biaya MDR, dan voucher platform. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K11",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Laporan pesanan, pendapatan komisi, biaya gateway, penyedia teratas, dan tingkat sengketa, dapat diekspor ke CSV dan PDF. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K12",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Jejak audit aksi admin memuat siapa, kapan, dan perubahan apa yang dilakukan, termasuk aktivasi mode darurat. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K13",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pengiriman pengumuman ke segmen pengguna tertentu, misalnya seluruh penyedia atau pengguna dengan pesanan aktif. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K14",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Pengelolaan konten statis: FAQ, ringkasan S&K, kebijakan privasi, dan kebijakan pengembalian dana. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K15",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Penandaan pesanan dengan lokasi di luar zona atau pola transaksi mencurigakan untuk ditinjau admin. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-K16",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-L01",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Voucher diskon berupa nominal atau persentase dengan kuota pemakaian dan masa berlaku. User, Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-L02",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-L03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Halaman bantuan berisi FAQ dan formulir kontak ke admin. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-L04",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Ekspor riwayat transaksi penyedia ke CSV untuk pembukuan sederhana. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-L05",
+        "tipe": "FR",
+        "prioritas": "B",
+        "kategori": null,
+        "ringkasan": "Poin loyalitas yang dapat ditukar voucher setelah sejumlah pesanan selesai. User",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-L06",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Halaman status layanan yang menampilkan kondisi gateway dan gangguan yang sedang berlangsung. Semua",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "S&K disimpan sebagai versi bernomor, masing-masing dengan tanggal berlaku dan ringkasan perubahan. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Sanksi bertingkat otomatis maupun manual: peringatan, pembatasan fitur, penangguhan sementara, dan blokir permanen, dengan masa berlaku dan alasan. Admin, Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M08",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Banding atas sanksi dalam 7 hari, diperiksa oleh admin berbeda dari yang menjatuhkan sanksi. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pencatatan pelanggaran transaksi di luar platform dari percakapan, permintaan jasa, atau laporan, sebagai dasar sanksi. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M10",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pernyataan wajib bagi penyedia saat publikasi jasa: bukan layanan terlarang, memiliki keahlian, dan bersedia diverifikasi. Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M11",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Pemberitahuan perubahan S&K melalui email dan banner dalam aplikasi minimal 7 hari sebelum berlaku. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M12",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Ekspor bukti persetujuan S&K per pengguna dan per versi untuk keperluan sengketa atau permintaan otoritas. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-M13",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Penutupan akun karena pelanggaran berat disertai penahanan saldo sampai kewajiban terhadap pembeli diselesaikan. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N01",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Widget Asisten KampusJasa tampil pada halaman publik dan area pengguna, dengan sapaan awal dan empat tombol topik cepat: cara pesan, pembayaran, pesanan saya, dan pengembalian dana. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N02",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menjawab pertanyaan dalam bahasa Indonesia dengan nada sopan dan panjang maksimal 120 kata per balasan. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N03",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengenali maksud pertanyaan dan memetakannya ke kategori: pemesanan, pembayaran, pembatalan, pengembalian dana, kendala pesanan, verifikasi penyedia, S&K, dan akun. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N04",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menyertakan rujukan artikel knowledge base pada jawaban yang bersumber dari artikel, berupa judul dan tautan baca selengkapnya. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N05",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mengambil konteks pesanan milik pengguna yang sedang masuk (status, jadwal, nominal) hanya bila pertanyaan menyangkut pesanannya, dan tidak pernah menampilkan data pengguna lain. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N06",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menolak pertanyaan di luar lingkup platform, misalnya politik, medis, hukum, atau tugas kuliah, dengan kalimat sopan dan arahan ke topik yang dilayani. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N07",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Guardrail wajib: tidak menjanjikan pengembalian dana, tidak menyebut nominal atau tanggal pasti hasil sengketa, dan tidak menyatakan keputusan seolah-olah sudah final. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N08",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menawarkan eskalasi ke admin setelah dua balasan yang tidak menyelesaikan masalah, atau segera ketika pengguna memintanya. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N09",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Membuat tiket eskalasi berisi ringkasan percakapan, kategori masalah, nomor pesanan terkait, dan tingkat urgensi. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N10",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menampilkan transkrip lengkap kepada admin pada tiket eskalasi, sehingga pengguna tidak perlu mengulang cerita. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N11",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menerima umpan balik jawaban berupa membantu atau tidak membantu beserta komentar opsional, disimpan per pesan. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N12",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin mengelola artikel knowledge base: judul, kategori, isi, versi, status draf atau terbit, dan riwayat perubahan. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N13",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Admin meninjau daftar percakapan AI dengan penyaring skor keyakinan rendah, kejadian guardrail, dan eskalasi, serta menandai jawaban yang salah. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N14",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Admin dapat menonaktifkan topik tertentu sehingga pertanyaan pada topik itu langsung dieskalasi tanpa dijawab asisten. Admin",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N15",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Membatasi kuota percakapan per pengguna per hari dan memotong konteks menjadi 20 pesan terakhir bila percakapan memanjang. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N16",
+        "tipe": "FR",
+        "prioritas": "S",
+        "kategori": null,
+        "ringkasan": "Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N17",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menampilkan pemberitahuan tetap pada widget bahwa pengguna berinteraksi dengan asisten AI, bukan manusia, beserta tombol Hubungi Admin. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N18",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Mencatat metrik percakapan: jumlah sesi, tingkat penyelesaian tanpa eskalasi, waktu tanggap, biaya token, dan jumlah jawaban ditandai salah. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N19",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Bila layanan model gagal atau waktu tanggap melebihi 8 detik, sistem menampilkan pesan gangguan, menawarkan eskalasi, dan mencatat insiden tanpa menampilkan galat mentah. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "FR-N20",
+        "tipe": "FR",
+        "prioritas": "W",
+        "kategori": null,
+        "ringkasan": "Menyamarkan data pribadi berupa nomor telepon, nomor rekening, dan nomor induk mahasiswa sebelum teks dikirim ke penyedia model. Sistem",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-01",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pesanan hanya sah bila koordinat lokasi berada di dalam zona layanan dan titik temu yang dipilih aktif.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-02",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pembayaran hanya diterima melalui payment gateway. Tidak ada pembayaran tunai atau transfer langsung ke rekening penyedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-03",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Komisi platform diambil dari nilai pesanan sebelum voucher, besaran diatur admin antara 5 dan 10 persen, dan dipotong pada saat pelepasan dana escrow.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-04",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Biaya MDR gateway dicatat terpisah dari komisi, dan penanggungnya mengikuti kebijakan admin: platform, penyedia, atau dibebankan ke pembeli sebagai biaya layanan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-05",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-06",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-07",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pesanan dibatalkan otomatis bila transaksi gateway tidak berstatus berhasil dalam 60 menit sejak pesanan diterima penyedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-08",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Dana escrow dilepas ke saldo penyedia 3x24 jam setelah penyedia menandai selesai, bila tidak ada sengketa dan user tidak mengonfirmasi lebih awal.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-09",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-10",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-11",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-12",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-13",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-14",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-15",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-16",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-17",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-18",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-19",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-20",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Tiga pelanggaran ringan dalam 90 hari dihitung sebagai satu pelanggaran sedang untuk keperluan sanksi.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-21",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Asisten AI tidak berwenang memutuskan pengembalian dana, sanksi, atau penutupan akun. Keputusan hanya dibuat admin.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-22",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Asisten AI tidak boleh menjanjikan nominal, tanggal pencairan, atau hasil akhir sengketa, sekalipun diminta berulang kali.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-23",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Percakapan dengan asisten tidak menggantikan kanal sengketa resmi. Pengajuan sengketa tetap melalui formulir pada detail pesanan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-24",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Pengguna wajib diberi tahu bahwa ia berinteraksi dengan asisten AI, dan tombol menghubungi admin harus selalu tersedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-25",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Artikel knowledge base hanya dipakai sebagai rujukan setelah berstatus terbit dan ditinjau admin.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-26",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Jawaban yang bersumber dari artikel wajib menyertakan tautan artikel, agar pengguna dapat memeriksa sendiri.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-27",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Transkrip percakapan AI hanya dipakai untuk perbaikan kualitas dalam bentuk anonim dan agregat, tidak untuk promosi.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "BR-28",
+        "tipe": "BR",
+        "prioritas": null,
+        "kategori": null,
+        "ringkasan": "Asisten AI menolak permintaan mengubah status pesanan, menghapus ulasan, membuka data pengguna lain, atau mengubah data rekening.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-01",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kinerja Halaman katalog tampil dalam Largest Contentful Paint",
+        "ringkasan": "di bawah 2,5 detik pada jaringan 4G. Pengukuran Lighthouse pada tiga halaman utama.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-02",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kinerja Respons API untuk pencarian dan pembuatan pesanan di",
+        "ringkasan": "bawah 500 ms pada persentil 95. Uji beban 100 pengguna bersamaan dengan k6.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-03",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kinerja Sistem menangani 100 pesanan per hari dan 1.000",
+        "ringkasan": "pengguna terdaftar tanpa perubahan arsitektur. Uji beban dan pemantauan dua minggu.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-04",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Ketersediaan Ketersediaan 99 persen pada jam operasional 07.00",
+        "ringkasan": "sampai 22.00 WIB. Log uptime bulanan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-05",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Ketersediaan Alur pembayaran tetap dapat dibuka saat gateway",
+        "ringkasan": "bermasalah, dengan pesan gangguan dan opsi mencoba lagi, tanpa menampilkan galat mentah. Simulasi kegagalan gateway pada lingkungan uji.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-06",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Kata sandi disimpan dengan algoritma hash Argon2id",
+        "ringkasan": "atau bcrypt cost minimal 12. Pemeriksaan skema basis data dan uji masuk.",
+        "status": "sebagian",
+        "implementasi": [
+            "app/Models/User.php",
+            "config/hashing.php"
+        ],
+        "tes": []
+    },
+    {
+        "id": "NFR-07",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Seluruh lalu lintas memakai HTTPS dengan TLS 1.2 ke",
+        "ringkasan": "atas dan pengalihan paksa dari HTTP. Pemeriksaan konfigurasi server dan pemindai TLS.",
+        "status": "sebagian",
+        "implementasi": [
+            "app/Http/Middleware/ForceHttps.php",
+            "app/Http/Middleware/SecurityHeaders.php"
+        ],
+        "tes": [
+            "tests/Feature/SecurityHeadersTest.php"
+        ]
+    },
+    {
+        "id": "NFR-08",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Kendali akses berbasis peran pada setiap endpoint, diuji",
+        "ringkasan": "dengan percobaan akses lintas peran. Uji otorisasi otomatis pada daftar endpoint.",
+        "status": "sebagian",
+        "implementasi": [
+            "app/Http/Middleware/EnsureRole.php",
+            "app/Http/Middleware/EnsureAccountActive.php"
+        ],
+        "tes": []
+    },
+    {
+        "id": "NFR-09",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Batas percobaan login 5 kali per 15 menit per akun dan",
+        "ringkasan": "per alamat IP. Uji coba berulang dan pemeriksaan log.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-10",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di",
+        "ringkasan": "luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-11",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Webhook gateway diverifikasi tanda tangannya, ditolak",
+        "ringkasan": "bila cap waktunya lebih dari 5 menit, dan diproses idempotent. Uji kirim ulang, uji tanda tangan palsu, uji cap waktu kedaluwarsa.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-12",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Server platform tidak menyimpan nomor kartu, CVV,",
+        "ringkasan": "atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-13",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keamanan Kunci API gateway disimpan pada variabel lingkungan",
+        "ringkasan": "atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi.",
+        "status": "sebagian",
+        "implementasi": [
+            ".env.example"
+        ],
+        "tes": []
+    },
+    {
+        "id": "NFR-14",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Privasi Data pribadi dikumpulkan seperlunya, disimpan",
+        "ringkasan": "maksimal 2 tahun setelah akun tidak aktif, dan dapat dihapus atas permintaan, kecuali data transaksi yang wajib disimpan. Kebijakan retensi dan uji permintaan hapus data.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-15",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Privasi Foto KTM hanya dapat dilihat admin verifikator,",
+        "ringkasan": "disamarkan pada tampilan umum. Uji akses per peran.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-16",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kegunaan Alur dari halaman beranda sampai pembayaran selesai",
+        "ringkasan": "ditempuh dalam maksimal 4 layar pada ponsel. Uji kegunaan dengan 5 pengguna, skor SUS minimal 70.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-17",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kegunaan Antarmuka responsif dari lebar 360 px sampai 1440 px",
+        "ringkasan": "tanpa gulir horizontal. Pemeriksaan pada 4 lebar layar.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-18",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Aksesibilitas Kontras teks minimal 4,5:1, navigasi papan tombol, dan",
+        "ringkasan": "label pada setiap kolom masukan sesuai WCAG 2.1 AA. Pemeriksaan axe dan uji papan tombol.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-19",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kompatibilitas Berjalan pada dua versi terakhir Chrome, Edge, Firefox,",
+        "ringkasan": "Safari, serta Android 8 dan iOS 14 ke atas. Uji lintas peramban pada matriks perangkat.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-20",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keandalan data Pencatatan pembayaran, escrow, dan saldo bersifat",
+        "ringkasan": "atomik. Tidak boleh ada saldo yang berubah sebagian ketika satu langkah gagal. Uji transaksi gagal di tengah proses dan pemeriksaan konsistensi saldo.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-21",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keandalan data Rekonsiliasi harian menghasilkan selisih nol pada kondisi",
+        "ringkasan": "normal, dan setiap selisih memiliki penanda serta catatan penyelesaian. Uji rekonsiliasi dengan data settlement tiruan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-22",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Ketergantungan Lapisan abstraksi gateway memungkinkan penggantian",
+        "ringkasan": "vendor tanpa mengubah tabel pesanan, escrow, dan saldo. Tinjauan kode dan uji dengan adapter tiruan kedua.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-23",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keterpeliharaan Struktur kode MVC dengan pemisahan lapisan tampilan,",
+        "ringkasan": "logika, dan data, serta dokumentasi API OpenAPI. Tinjauan kode dan pemeriksaan berkas OpenAPI.",
+        "status": "sebagian",
+        "implementasi": [
+            "app/Support/ApiResponse.php"
+        ],
+        "tes": []
+    },
+    {
+        "id": "NFR-24",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keterpeliharaan Cakupan pengujian otomatis minimal 60 persen pada",
+        "ringkasan": "modul pemesanan, pembayaran, escrow, dan refund. Laporan cakupan pengujian.",
+        "status": "sebagian",
+        "implementasi": [],
+        "tes": [
+            "tests/Unit/OrderStatusTest.php"
+        ]
+    },
+    {
+        "id": "NFR-25",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan",
+        "ringkasan": "S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur.",
+        "status": "sebagian",
+        "implementasi": [
+            "app/Models/AuditLog.php",
+            "app/Services/AuditLogger.php"
+        ],
+        "tes": [
+            "tests/Feature/AuditLogTest.php"
+        ]
+    },
+    {
+        "id": "NFR-26",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kepatuhan Naskah S&K yang berlaku dapat ditampilkan ulang",
+        "ringkasan": "persis seperti saat disetujui pengguna. Uji tampilan versi lama S&K.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-27",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Lokalisasi Bahasa Indonesia, format Rupiah tanpa desimal, zona",
+        "ringkasan": "waktu WIB, format tanggal dd-mm-yyyy. Pemeriksaan tampilan pada data uji.",
+        "status": "sebagian",
+        "implementasi": [
+            "app/Support/Rupiah.php",
+            "app/Support/Time.php"
+        ],
+        "tes": []
+    },
+    {
+        "id": "NFR-28",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kinerja AI Balasan pertama asisten muncul dalam 5 detik pada",
+        "ringkasan": "persentil 95, ditampilkan bertahap agar terasa responsif. Uji 50 pertanyaan pada lingkungan uji dan pengukuran waktu tanggap.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-29",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Kualitas AI Pada set uji 100 pertanyaan berlabel, minimal 85 persen",
+        "ringkasan": "jawaban dinilai benar oleh peninjau, dan tidak ada jawaban yang menjanjikan pengembalian dana. Uji evaluasi berlabel dan tinjauan manual dua penilai.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-30",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Keselamatan AI Seluruh jawaban melewati guardrail, dan setiap",
+        "ringkasan": "penolakan tercatat dengan alasan pada log. Uji coba 30 prompt penyerangan dan pemeriksaan log.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-31",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Biaya AI Biaya model rata-rata tidak melebihi Rp150 per",
+        "ringkasan": "percakapan, dengan peringatan otomatis pada 80 persen anggaran bulanan. Pemantauan biaya harian dan simulasi 1.000 percakapan.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-32",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Privasi AI Data pribadi disamarkan sebelum dikirim ke penyedia",
+        "ringkasan": "model, dan isi percakapan tidak dipakai melatih model pihak ketiga. Uji penyamaran dan pemeriksaan perjanjian penyedia.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-33",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Ketergantungan",
+        "ringkasan": "AI Penggantian penyedia model tidak mengubah skema data, alur eskalasi, maupun riwayat percakapan. Uji dengan adapter model tiruan kedua.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-34",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Ketertelusuran",
+        "ringkasan": "AI Setiap jawaban menyimpan versi prompt, nama model, artikel rujukan, dan skor keyakinan. Pemeriksaan tabel ai_message pada uji alur.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-35",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Aksesibilitas AI Widget asisten dapat dioperasikan papan tombol dan",
+        "ringkasan": "pembaca layar, dengan label ARIA dan urutan fokus yang benar. Uji papan tombol dan pemeriksaan axe.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    },
+    {
+        "id": "NFR-36",
+        "tipe": "NFR",
+        "prioritas": null,
+        "kategori": "Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia;",
+        "ringkasan": "pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing.",
+        "status": "belum",
+        "implementasi": [],
+        "tes": []
+    }
+]
