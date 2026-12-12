@@ -18,8 +18,10 @@ RUN apk add --no-cache \
 WORKDIR /var/www/html
 
 COPY --from=vendor --chown=www-data:www-data /app /var/www/html
+COPY --chown=www-data:www-data docker/entrypoint.sh /usr/local/bin/kampusjasa-entrypoint
 
-RUN mkdir -p storage/app/private storage/framework/cache storage/framework/sessions \
+RUN chmod +x /usr/local/bin/kampusjasa-entrypoint \
+    && mkdir -p storage/app/private storage/framework/cache storage/framework/sessions \
         storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwX storage bootstrap/cache
