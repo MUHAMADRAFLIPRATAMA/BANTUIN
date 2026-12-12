@@ -8,7 +8,7 @@ use App\Enums\UserStatus;
 use App\Exceptions\BusinessException;
 use App\Models\RiwayatStatusAkun;
 use App\Models\User;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -27,7 +27,7 @@ final class UserModerationService
         User $admin,
         UserStatus $status,
         string $reason,
-        ?Carbon $until = null,
+        ?CarbonInterface $until = null,
     ): RiwayatStatusAkun {
         if ($status === UserStatus::Aktif) {
             throw new BusinessException('Gunakan endpoint pengaktifan kembali untuk status aktif.', 'INVALID_STATUS', 422);
@@ -66,7 +66,7 @@ final class UserModerationService
         });
     }
 
-    public function restore(User $target, User $admin, string $reason): RiwayatStatusAkun
+    public function restore(User $target, ?User $admin, string $reason): RiwayatStatusAkun
     {
         return DB::transaction(function () use ($target, $admin, $reason): RiwayatStatusAkun {
             $before = $target->status;
@@ -78,7 +78,7 @@ final class UserModerationService
                 'status_lama' => $before->value,
                 'status_baru' => UserStatus::Aktif->value,
                 'alasan' => $reason,
-                'admin_id' => $admin->id,
+                'admin_id' => $admin?->id,
             ]);
 
             $this->audit->log(

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Exceptions\BusinessException;
 use App\Http\Middleware\EnforceIdleTimeout;
 use App\Http\Middleware\EnsureAccountActive;
+use App\Http\Middleware\EnsureNoActiveRestriction;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\EnsureTermsAccepted;
 use App\Http\Middleware\ForceHttps;
@@ -41,6 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth.idle' => EnforceIdleTimeout::class,
             'idempotent' => Idempotency::class,
             'terms.accepted' => EnsureTermsAccepted::class,
+            'no.restriction' => EnsureNoActiveRestriction::class,
         ]);
 
         $proxies = env('TRUSTED_PROXIES');

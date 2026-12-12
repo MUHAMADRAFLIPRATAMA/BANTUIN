@@ -6,6 +6,7 @@ use App\Jobs\AutoCancelUnpaidOrders;
 use App\Jobs\AutoCloseCompletedOrders;
 use App\Jobs\AutoRejectUnconfirmedOrders;
 use App\Jobs\CloseStaleConversations;
+use App\Jobs\ExpireSanctions;
 use App\Jobs\ExpireServiceRequests;
 use App\Jobs\SendScheduleReminders;
 use Illuminate\Support\Facades\Schedule;
@@ -16,3 +17,4 @@ Schedule::job(new ExpireServiceRequests)->everyFiveMinutes()->withoutOverlapping
 Schedule::job(new AutoCloseCompletedOrders)->hourly()->withoutOverlapping();
 Schedule::job(new SendScheduleReminders)->everyFifteenMinutes()->withoutOverlapping();
 Schedule::job(new CloseStaleConversations)->hourly()->withoutOverlapping();
+Schedule::job(new ExpireSanctions)->everyThirtyMinutes()->withoutOverlapping();

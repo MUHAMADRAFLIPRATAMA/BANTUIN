@@ -38,6 +38,9 @@ class Pelanggaran extends Model
         'sumber',
         'status',
         'pesan_id',
+        'ditinjau_oleh',
+        'ditinjau_pada',
+        'catatan_admin',
     ];
 
     protected function casts(): array
@@ -45,6 +48,7 @@ class Pelanggaran extends Model
         return [
             'tingkat' => ViolationLevel::class,
             'created_at' => 'datetime',
+            'ditinjau_pada' => 'datetime',
         ];
     }
 

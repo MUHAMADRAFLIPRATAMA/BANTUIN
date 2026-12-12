@@ -247,3 +247,16 @@ function completePaidOrder(User $user, User $provider, Jasa $jasa): Pesanan
 
     return $pesanan->fresh();
 }
+
+function makeSelesaiOrder(User $user, User $provider, Jasa $jasa): Pesanan
+{
+    Storage::fake('local');
+
+    $pesanan = makePaidOrder($user, $jasa);
+    $orders = app(OrderService::class);
+
+    $orders->startWork($pesanan, $provider);
+    $orders->finishWork($pesanan->fresh(), $provider, UploadedFile::fake()->image('bukti.jpg'));
+
+    return $pesanan->fresh();
+}

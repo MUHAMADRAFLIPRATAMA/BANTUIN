@@ -3,21 +3,27 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\Admin\AppealController as AdminAppealController;
 use App\Http\Controllers\Api\Admin\BankAccountController as AdminBankAccountController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\Admin\DisputeController as AdminDisputeController;
 use App\Http\Controllers\Api\Admin\ForbiddenRuleController;
 use App\Http\Controllers\Api\Admin\PaymentAdminController;
 use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
 use App\Http\Controllers\Api\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Api\Admin\SanctionController as AdminSanctionController;
 use App\Http\Controllers\Api\Admin\ServiceModerationController;
 use App\Http\Controllers\Api\Admin\UserModerationController;
 use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
+use App\Http\Controllers\Api\Admin\ViolationController as AdminViolationController;
 use App\Http\Controllers\Api\Admin\ZoneController as AdminZoneController;
+use App\Http\Controllers\Api\AppealController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BankAccountController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\DeviceController;
+use App\Http\Controllers\Api\DisputeController;
 use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\NotificationController;
@@ -33,6 +39,7 @@ use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ServiceRequestController;
 use App\Http\Controllers\Api\TermsController;
 use App\Http\Controllers\Api\VerificationController;
+use App\Http\Controllers\Api\ViolationReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -117,7 +124,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     // --- Permintaan & penawaran ---
     Route::get('/requests', [ServiceRequestController::class, 'index'])->name('api.requests.index');
     Route::post('/requests', [ServiceRequestController::class, 'store'])
-        ->middleware(['throttle:upload', 'terms.accepted'])
+        ->middleware(['throttle:upload', 'terms.accepted', 'no.restriction'])
         ->name('api.requests.store');
     Route::get('/requests/{permintaan}', [ServiceRequestController::class, 'show'])->name('api.requests.show');
     Route::post('/requests/{permintaan}/close', [ServiceRequestController::class, 'close'])->name('api.requests.close');
@@ -129,7 +136,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     // --- Pesanan ---
     Route::get('/orders', [OrderController::class, 'index'])->name('api.orders.index');
     Route::post('/orders', [OrderController::class, 'store'])
-        ->middleware(['throttle:upload', 'terms.accepted'])
+        ->middleware(['throttle:upload', 'terms.accepted', 'no.restriction'])
         ->name('api.orders.store');
     Route::get('/orders/{pesanan}', [OrderController::class, 'show'])->name('api.orders.show');
     Route::post('/orders/{pesanan}/confirm', [OrderController::class, 'confirm'])->name('api.orders.confirm');
@@ -160,16 +167,32 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::post('/orders/{pesanan}/review', [ReviewController::class, 'store'])->name('api.reviews.store');
     Route::patch('/reviews/{ulasan}', [ReviewController::class, 'update'])->name('api.reviews.update');
 
+    // --- Sengketa, pelanggaran, sanksi, banding ---
+    Route::get('/disputes', [DisputeController::class, 'index'])->name('api.disputes.index');
+    Route::post('/orders/{pesanan}/disputes', [DisputeController::class, 'store'])->name('api.disputes.store');
+    Route::get('/disputes/{sengketa}', [DisputeController::class, 'show'])->name('api.disputes.show');
+    Route::post('/disputes/{sengketa}/evidence', [DisputeController::class, 'addEvidence'])
+        ->middleware('throttle:upload')
+        ->name('api.disputes.evidence');
+
+    Route::post('/reports', [ViolationReportController::class, 'store'])
+        ->middleware('throttle:upload')
+        ->name('api.reports.store');
+
+    Route::get('/sanctions/mine', [AppealController::class, 'mySanctions'])->name('api.sanctions.mine');
+    Route::post('/appeals', [AppealController::class, 'store'])->name('api.appeals.store');
+    Route::get('/appeals/mine', [AppealController::class, 'mine'])->name('api.appeals.mine');
+
     // --- Penyedia Jasa: kelola jasa & portofolio ---
     Route::middleware('role:jasa')->prefix('provider')->name('api.provider.')->group(function (): void {
         Route::get('/services', [ProviderServiceController::class, 'index'])->name('services.index');
         Route::post('/services', [ProviderServiceController::class, 'store'])
-            ->middleware('throttle:upload')
+            ->middleware(['throttle:upload', 'no.restriction'])
             ->name('services.store');
         Route::get('/services/{jasa}', [ProviderServiceController::class, 'show'])->name('services.show');
         Route::patch('/services/{jasa}', [ProviderServiceController::class, 'update'])->name('services.update');
         Route::delete('/services/{jasa}', [ProviderServiceController::class, 'archive'])->name('services.archive');
-        Route::post('/services/{jasa}/publish', [ProviderServiceController::class, 'publish'])->name('services.publish');
+        Route::post('/services/{jasa}/publish', [ProviderServiceController::class, 'publish'])->middleware('no.restriction')->name('services.publish');
         Route::post('/services/{jasa}/photos', [ProviderServiceController::class, 'addPhotos'])
             ->middleware('throttle:upload')
             ->name('services.photos.store');
@@ -188,7 +211,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
 
         // Permintaan masuk & penawaran
         Route::get('/requests', [ProviderOfferController::class, 'availableRequests'])->name('requests.index');
-        Route::post('/requests/{permintaan}/offers', [ProviderOfferController::class, 'storeOffer'])->name('requests.offers.store');
+        Route::post('/requests/{permintaan}/offers', [ProviderOfferController::class, 'storeOffer'])->middleware('no.restriction')->name('requests.offers.store');
         Route::get('/offers', [ProviderOfferController::class, 'myOffers'])->name('offers.index');
 
         // Aksi pesanan oleh penyedia
@@ -203,7 +226,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         Route::get('/balance', [PayoutController::class, 'balance'])->name('balance');
         Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
         Route::post('/payouts', [PayoutController::class, 'store'])
-            ->middleware('idempotent')
+            ->middleware(['idempotent', 'no.restriction'])
             ->name('payouts.store');
 
         Route::post('/reviews/{ulasan}/reply', [ReviewController::class, 'reply'])->name('reviews.reply');
@@ -212,7 +235,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     // --- Penyedia Jasa: verifikasi & rekening pencairan ---
     Route::middleware('role:jasa')->group(function (): void {
         Route::post('/verification', [VerificationController::class, 'store'])
-            ->middleware(['throttle:upload', 'terms.accepted'])
+            ->middleware(['throttle:upload', 'terms.accepted', 'no.restriction'])
             ->name('api.verification.store');
         Route::get('/verification/mine', [VerificationController::class, 'mine'])->name('api.verification.mine');
 
@@ -279,4 +302,18 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
         Route::post('/payouts/{payout}/reject', [AdminPayoutController::class, 'reject'])->name('payouts.reject');
 
         Route::post('/reviews/{ulasan}/hide', [AdminReviewController::class, 'hide'])->name('reviews.hide');
+
+        Route::get('/disputes', [AdminDisputeController::class, 'index'])->name('disputes.index');
+        Route::get('/disputes/{sengketa}', [AdminDisputeController::class, 'show'])->name('disputes.show');
+        Route::post('/disputes/{sengketa}/decide', [AdminDisputeController::class, 'decide'])->name('disputes.decide');
+
+        Route::get('/violations', [AdminViolationController::class, 'index'])->name('violations.index');
+        Route::post('/violations/{pelanggaran}/review', [AdminViolationController::class, 'review'])->name('violations.review');
+
+        Route::get('/sanctions', [AdminSanctionController::class, 'index'])->name('sanctions.index');
+        Route::post('/users/{user}/sanctions', [AdminSanctionController::class, 'manual'])->name('users.sanctions.store');
+        Route::get('/users/{user}/sanctions', [AdminSanctionController::class, 'userSanctions'])->name('users.sanctions.index');
+
+        Route::get('/appeals', [AdminAppealController::class, 'index'])->name('appeals.index');
+        Route::post('/appeals/{banding}/decide', [AdminAppealController::class, 'decide'])->name('appeals.decide');
     });

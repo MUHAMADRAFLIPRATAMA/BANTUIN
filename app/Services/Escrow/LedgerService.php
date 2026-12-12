@@ -94,12 +94,12 @@ final class LedgerService
         return $account;
     }
 
-    public function block(int $penyediaId, int $amount, ?string $reference = null, ?string $note = null): SaldoPenyedia
+    public function block(int $penyediaId, int $amount, ?string $reference = null, ?string $note = null, bool $includeHeld = true): SaldoPenyedia
     {
         $account = $this->lock($penyediaId);
 
         $fromAvailable = min($amount, $account->saldo_tersedia);
-        $remaining = $amount - $fromAvailable;
+        $remaining = $includeHeld ? ($amount - $fromAvailable) : 0;
 
         if ($remaining > $account->saldo_tertahan) {
             $remaining = $account->saldo_tertahan;

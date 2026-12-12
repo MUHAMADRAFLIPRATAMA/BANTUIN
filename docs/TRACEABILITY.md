@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 116 |
-| Status sebagian | 14 |
-| Status belum | 96 |
+| Status selesai | 132 |
+| Status sebagian | 17 |
+| Status belum | 77 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -121,15 +121,15 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-I06 | B | Badge Penyedia Teratas untuk rating minimal 4,5 dengan sekurangnya 10 pesanan selesai. Sistem | selesai | `app/Http/Resources/ProviderPublicResource.php` | - |
 | FR-I07 | W | Satu ulasan per pesanan, tidak dapat diubah setelah 24 jam sejak dikirim. Sistem | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
 | FR-I08 | W | Ulasan hanya dapat dibuat untuk pesanan yang pembayarannya berhasil melalui gateway, sehingga reputasi tidak bisa dipalsukan. Sistem | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
-| FR-J01 | W | Pengajuan sengketa oleh user atau penyedia pada pesanan aktif, dengan alasan kategori dan unggahan bukti. User, Jasa | belum | - | - |
-| FR-J02 | W | Sengketa membekukan dana escrow sampai ada keputusan admin. Sistem | belum | - | - |
-| FR-J03 | W | Admin melihat kronologi pesanan, percakapan, bukti, dan status transaksi gateway, lalu memutuskan pengembalian dana penuh, sebagian, atau pekerjaan dilanjutkan. Admin | belum | - | - |
-| FR-J04 | W | Keputusan disertai alasan tertulis dan dikirim ke kedua pihak melalui notifikasi dan email. Admin | belum | - | - |
-| FR-J05 | W | Pengembalian dana dijalankan melalui API refund gateway dan statusnya dilacak sampai dana diterima pembeli. Admin, Sistem | belum | - | - |
-| FR-J06 | W | Sanksi bertingkat bagi penyedia dengan rasio sengketa tinggi, mengikuti tangga sanksi pada Bab 7.7. Admin | belum | - | - |
-| FR-J07 | W | Batas pengajuan sengketa 3x24 jam setelah pesanan berstatus SELESAI. Sistem | belum | - | - |
-| FR-J08 | S | Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem | belum | - | - |
-| FR-J09 | S | Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa | belum | - | - |
+| FR-J01 | W | Pengajuan sengketa oleh user atau penyedia pada pesanan aktif, dengan alasan kategori dan unggahan bukti. User, Jasa | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J02 | W | Sengketa membekukan dana escrow sampai ada keputusan admin. Sistem | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J03 | W | Admin melihat kronologi pesanan, percakapan, bukti, dan status transaksi gateway, lalu memutuskan pengembalian dana penuh, sebagian, atau pekerjaan dilanjutkan. Admin | selesai | `app/Http/Controllers/Api/Admin/DisputeController.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J04 | W | Keputusan disertai alasan tertulis dan dikirim ke kedua pihak melalui notifikasi dan email. Admin | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J05 | W | Pengembalian dana dijalankan melalui API refund gateway dan statusnya dilacak sampai dana diterima pembeli. Admin, Sistem | selesai | `app/Services/Payment/RefundService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J06 | W | Sanksi bertingkat bagi penyedia dengan rasio sengketa tinggi, mengikuti tangga sanksi pada Bab 7.7. Admin | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J07 | W | Batas pengajuan sengketa 3x24 jam setelah pesanan berstatus SELESAI. Sistem | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| FR-J08 | S | Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem | sebagian | `app/Services/Payment/RefundService.php` | - |
+| FR-J09 | S | Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | FR-K01 | W | Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin | belum | - | - |
 | FR-K02 | W | Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin | belum | - | - |
 | FR-K03 | W | Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin | selesai | `app/Http/Controllers/Api/Admin/ServiceModerationController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
@@ -145,7 +145,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-K13 | S | Pengiriman pengumuman ke segmen pengguna tertentu, misalnya seluruh penyedia atau pengguna dengan pesanan aktif. Admin | belum | - | - |
 | FR-K14 | S | Pengelolaan konten statis: FAQ, ringkasan S&K, kebijakan privasi, dan kebijakan pengembalian dana. Admin | belum | - | - |
 | FR-K15 | S | Penandaan pesanan dengan lokasi di luar zona atau pola transaksi mencurigakan untuk ditinjau admin. Sistem | belum | - | - |
-| FR-K16 | W | Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin | belum | - | - |
+| FR-K16 | W | Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin | sebagian | `app/Http/Controllers/Api/Admin/ViolationController.php` | - |
 | FR-L01 | S | Voucher diskon berupa nominal atau persentase dengan kuota pemakaian dan masa berlaku. User, Admin | belum | - | - |
 | FR-L02 | B | PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua | belum | - | - |
 | FR-L03 | W | Halaman bantuan berisi FAQ dan formulir kontak ke admin. Semua | belum | - | - |
@@ -157,11 +157,11 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | sebagian | `app/Services/TermsService.php` | - |
 | FR-M04 | W | Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem | selesai | `app/Models/TermsAcceptance.php` | `tests/Feature/Terms/TermsTest.php` |
 | FR-M05 | W | Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin | selesai | `app/Http/Controllers/Api/Admin/ForbiddenRuleController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
-| FR-M06 | W | Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa | belum | - | - |
-| FR-M07 | W | Sanksi bertingkat otomatis maupun manual: peringatan, pembatasan fitur, penangguhan sementara, dan blokir permanen, dengan masa berlaku dan alasan. Admin, Sistem | belum | - | - |
-| FR-M08 | S | Banding atas sanksi dalam 7 hari, diperiksa oleh admin berbeda dari yang menjatuhkan sanksi. User, Jasa | belum | - | - |
-| FR-M09 | W | Pencatatan pelanggaran transaksi di luar platform dari percakapan, permintaan jasa, atau laporan, sebagai dasar sanksi. Sistem | belum | - | - |
-| FR-M10 | W | Pernyataan wajib bagi penyedia saat publikasi jasa: bukan layanan terlarang, memiliki keahlian, dan bersedia diverifikasi. Jasa | belum | - | - |
+| FR-M06 | W | Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa | selesai | `app/Http/Controllers/Api/ViolationReportController.php` | `tests/Feature/Compliance/SanctionTest.php` |
+| FR-M07 | W | Sanksi bertingkat otomatis maupun manual: peringatan, pembatasan fitur, penangguhan sementara, dan blokir permanen, dengan masa berlaku dan alasan. Admin, Sistem | selesai | `app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
+| FR-M08 | S | Banding atas sanksi dalam 7 hari, diperiksa oleh admin berbeda dari yang menjatuhkan sanksi. User, Jasa | selesai | `app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
+| FR-M09 | W | Pencatatan pelanggaran transaksi di luar platform dari percakapan, permintaan jasa, atau laporan, sebagai dasar sanksi. Sistem | selesai | `app/Services/Chat/ViolationService.php` | `tests/Feature/Chat/ChatTest.php` |
+| FR-M10 | W | Pernyataan wajib bagi penyedia saat publikasi jasa: bukan layanan terlarang, memiliki keahlian, dan bersedia diverifikasi. Jasa | selesai | `app/Http/Requests/Provider/PublishServiceRequest.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
 | FR-M11 | W | Pemberitahuan perubahan S&K melalui email dan banner dalam aplikasi minimal 7 hari sebelum berlaku. Sistem | belum | - | - |
 | FR-M12 | S | Ekspor bukti persetujuan S&K per pengguna dan per versi untuk keperluan sengketa atau permintaan otoritas. Admin | belum | - | - |
 | FR-M13 | W | Penutupan akun karena pelanggaran berat disertai penahanan saldo sampai kewajiban terhadap pembeli diselesaikan. Admin | belum | - | - |
@@ -203,14 +203,14 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | BR-10 | - | Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang. | belum | - | - |
 | BR-11 | - | Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-12 | - | Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam. | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
-| BR-13 | - | Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana. | belum | - | - |
-| BR-14 | - | Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari. | belum | - | - |
+| BR-13 | - | Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana. | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
+| BR-14 | - | Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari. | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | BR-15 | - | Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran. | selesai | `app/Services/Chat/ViolationDetector.php` | `tests/Feature/Chat/ChatTest.php` |
 | BR-16 | - | Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-17 | - | Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan. | belum | - | - |
 | BR-18 | - | Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem. | belum | - | - |
-| BR-19 | - | Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia. | belum | - | - |
-| BR-20 | - | Tiga pelanggaran ringan dalam 90 hari dihitung sebagai satu pelanggaran sedang untuk keperluan sanksi. | belum | - | - |
+| BR-19 | - | Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia. | sebagian | `app/Services/ServiceManagementService.php` | - |
+| BR-20 | - | Tiga pelanggaran ringan dalam 90 hari dihitung sebagai satu pelanggaran sedang untuk keperluan sanksi. | selesai | `app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
 | BR-21 | - | Asisten AI tidak berwenang memutuskan pengembalian dana, sanksi, atau penutupan akun. Keputusan hanya dibuat admin. | belum | - | - |
 | BR-22 | - | Asisten AI tidak boleh menjanjikan nominal, tanggal pencairan, atau hasil akhir sengketa, sekalipun diminta berulang kali. | belum | - | - |
 | BR-23 | - | Percakapan dengan asisten tidak menggantikan kanal sengketa resmi. Pengajuan sengketa tetap melalui formulir pada detail pesanan. | belum | - | - |

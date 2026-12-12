@@ -8,22 +8,25 @@ use App\Enums\PaymentStatus;
 use App\Enums\RefundStatus;
 use App\Enums\RefundType;
 use App\Exceptions\BusinessException;
+use App\Models\Escrow;
 use App\Models\Pesanan;
 use App\Models\Refund;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Escrow\EscrowService;
+use App\Services\Escrow\LedgerService;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Pengembalian dana melalui API gateway dengan pelacakan status
- * (FR-G09, FR-J05, BR-05, BR-06).
+ * (FR-G09, FR-J05, FR-J08, BR-05, BR-06).
  */
 final class RefundService
 {
     public function __construct(
         private readonly GatewayManager $gateways,
         private readonly EscrowService $escrow,
+        private readonly LedgerService $ledger,
         private readonly AuditLogger $audit,
     ) {}
 
@@ -60,30 +63,57 @@ final class RefundService
             'diputus_pada' => $admin === null ? null : now(),
         ]));
 
-        try {
-            $result = $this->gateways->default()->refund($transaksi->referensi_gateway, $nominal, $alasan);
-        } catch (\Throwable $exception) {
-            $refund->forceFill(['status' => RefundStatus::Gagal])->save();
-            $this->audit->log('refund.gagal', 'refund', $refund->id, null, ['error' => $exception->getMessage()], $admin);
+        if ($transaksi->vendor === 'manual') {
+            $resultStatus = RefundStatus::Berhasil;
+            $resultReference = 'MANUAL-REFUND-'.$refund->public_id;
+        } else {
+            try {
+                $result = $this->gateways->for($transaksi->vendor)->refund(
+                    $transaksi->referensi_gateway,
+                    $nominal,
+                    $alasan,
+                );
 
-            throw new BusinessException(
-                'Pengembalian dana gagal diproses oleh gateway. Coba lagi atau tangani manual.',
-                'REFUND_GATEWAY_FAILED',
-                502,
-            );
+                $resultStatus = $result->status;
+                $resultReference = $result->reference;
+            } catch (\Throwable $exception) {
+                $refund->forceFill(['status' => RefundStatus::Gagal])->save();
+                $this->audit->log('refund.gagal', 'refund', $refund->id, null, ['error' => $exception->getMessage()], $admin);
+
+                throw new BusinessException(
+                    'Pengembalian dana gagal diproses oleh gateway. Coba lagi atau tangani manual.',
+                    'REFUND_GATEWAY_FAILED',
+                    502,
+                );
+            }
         }
 
-        DB::transaction(function () use ($refund, $result, $pesanan, $nominal, $kompensasiPenyedia, $admin, $jenis): void {
+        DB::transaction(function () use ($refund, $resultStatus, $resultReference, $pesanan, $nominal, $kompensasiPenyedia, $admin, $jenis): void {
             $refund->forceFill([
-                'status' => $result->status,
-                'referensi_gateway' => $result->reference,
+                'status' => $resultStatus,
+                'referensi_gateway' => $resultReference,
             ])->save();
 
-            if ($result->status !== RefundStatus::Berhasil) {
+            if ($resultStatus !== RefundStatus::Berhasil) {
                 return;
             }
 
+            $escrow = Escrow::query()->where('pesanan_id', $pesanan->id)->first();
+            $netHeld = $escrow === null ? 0 : $this->escrow->netToProvider($escrow, $pesanan);
+            $shortfall = max(0, $nominal - $netHeld);
+
             $this->escrow->settleCancellation($pesanan, $nominal, $kompensasiPenyedia, $admin);
+
+            if ($shortfall > 0) {
+                $refund->forceFill(['kekurangan' => $shortfall])->save();
+                $this->ledger->block(
+                    $pesanan->penyedia_id,
+                    $shortfall,
+                    $refund->public_id,
+                    'Kekurangan refund ditagihkan sebelum pencairan berikutnya.',
+                    false,
+                );
+            }
 
             if ($jenis === RefundType::Penuh && $pesanan->transaksi !== null) {
                 $pesanan->transaksi->forceFill(['status' => PaymentStatus::Dikembalikan])->save();
@@ -91,7 +121,8 @@ final class RefundService
 
             $this->audit->log('refund.berhasil', 'refund', $refund->id, null, [
                 'nominal' => $nominal,
-                'referensi' => $result->reference,
+                'referensi' => $resultReference,
+                'kekurangan' => $shortfall,
             ], $admin);
         });
 

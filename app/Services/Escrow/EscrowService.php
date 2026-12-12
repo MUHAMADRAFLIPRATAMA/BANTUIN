@@ -124,6 +124,25 @@ final class EscrowService
         });
     }
 
+    public function unfreeze(Pesanan $pesanan, ?User $actor = null): Escrow
+    {
+        return DB::transaction(function () use ($pesanan, $actor): Escrow {
+            /** @var Escrow $escrow */
+            $escrow = Escrow::query()->where('pesanan_id', $pesanan->id)->lockForUpdate()->firstOrFail();
+
+            if ($escrow->status === EscrowStatus::Dibekukan) {
+                $escrow->forceFill([
+                    'status' => EscrowStatus::Ditahan,
+                    'dibekukan_pada' => null,
+                ])->save();
+
+                $this->audit->log('escrow.lepas_bekukan', 'escrow', $escrow->id, ['status' => 'DIBEKUKAN'], ['status' => 'DITAHAN'], $actor);
+            }
+
+            return $escrow;
+        });
+    }
+
     public function settleCancellation(Pesanan $pesanan, int $refundAmount, int $compensation, ?User $actor = null): Escrow
     {
         return DB::transaction(function () use ($pesanan, $refundAmount, $compensation, $actor): Escrow {

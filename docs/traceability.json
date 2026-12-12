@@ -1340,9 +1340,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengajuan sengketa oleh user atau penyedia pada pesanan aktif, dengan alasan kategori dan unggahan bukti. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J02",
@@ -1350,9 +1354,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Sengketa membekukan dana escrow sampai ada keputusan admin. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J03",
@@ -1360,9 +1368,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin melihat kronologi pesanan, percakapan, bukti, dan status transaksi gateway, lalu memutuskan pengembalian dana penuh, sebagian, atau pekerjaan dilanjutkan. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/DisputeController.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J04",
@@ -1370,9 +1382,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Keputusan disertai alasan tertulis dan dikirim ke kedua pihak melalui notifikasi dan email. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J05",
@@ -1380,9 +1396,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengembalian dana dijalankan melalui API refund gateway dan statusnya dilacak sampai dana diterima pembeli. Admin, Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/RefundService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J06",
@@ -1390,9 +1410,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Sanksi bertingkat bagi penyedia dengan rasio sengketa tinggi, mengikuti tangga sanksi pada Bab 7.7. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J07",
@@ -1400,9 +1424,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Batas pengajuan sengketa 3x24 jam setelah pesanan berstatus SELESAI. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-J08",
@@ -1410,8 +1438,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/Payment/RefundService.php"
+        ],
         "tes": []
     },
     {
@@ -1420,9 +1450,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "FR-K01",
@@ -1592,8 +1626,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/ViolationController.php"
+        ],
         "tes": []
     },
     {
@@ -1730,9 +1766,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/ViolationReportController.php"
+        ],
+        "tes": [
+            "tests/Feature/Compliance/SanctionTest.php"
+        ]
     },
     {
         "id": "FR-M07",
@@ -1740,9 +1780,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Sanksi bertingkat otomatis maupun manual: peringatan, pembatasan fitur, penangguhan sementara, dan blokir permanen, dengan masa berlaku dan alasan. Admin, Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/SanctionService.php"
+        ],
+        "tes": [
+            "tests/Feature/Compliance/SanctionTest.php"
+        ]
     },
     {
         "id": "FR-M08",
@@ -1750,9 +1794,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Banding atas sanksi dalam 7 hari, diperiksa oleh admin berbeda dari yang menjatuhkan sanksi. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/SanctionService.php"
+        ],
+        "tes": [
+            "tests/Feature/Compliance/SanctionTest.php"
+        ]
     },
     {
         "id": "FR-M09",
@@ -1760,9 +1808,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pencatatan pelanggaran transaksi di luar platform dari percakapan, permintaan jasa, atau laporan, sebagai dasar sanksi. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Chat/ViolationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Chat/ChatTest.php"
+        ]
     },
     {
         "id": "FR-M10",
@@ -1770,9 +1822,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pernyataan wajib bagi penyedia saat publikasi jasa: bukan layanan terlarang, memiliki keahlian, dan bersedia diverifikasi. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Requests/Provider/PublishServiceRequest.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-M11",
@@ -2170,9 +2226,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "BR-14",
@@ -2180,9 +2240,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Dispute/DisputeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Dispute/DisputeTest.php"
+        ]
     },
     {
         "id": "BR-15",
@@ -2238,8 +2302,10 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/ServiceManagementService.php"
+        ],
         "tes": []
     },
     {
@@ -2248,9 +2314,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Tiga pelanggaran ringan dalam 90 hari dihitung sebagai satu pelanggaran sedang untuk keperluan sanksi.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/SanctionService.php"
+        ],
+        "tes": [
+            "tests/Feature/Compliance/SanctionTest.php"
+        ]
     },
     {
         "id": "BR-21",
