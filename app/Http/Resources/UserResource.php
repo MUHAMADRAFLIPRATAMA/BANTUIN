@@ -31,6 +31,8 @@ class UserResource extends JsonResource
             'punya_peran_penyedia' => (bool) $this->punya_peran_penyedia,
             'status' => $this->status->value,
             'email_terverifikasi' => $this->email_verified_at !== null,
+            'email_kampus' => (bool) $this->email_kampus,
+            'email_kampus_domain' => $this->email_kampus_domain,
             'foto_url' => $files->signedUrl($this->foto),
             'bio' => $this->bio,
             'profil_penyedia' => $this->whenLoaded('penyediaProfil', fn () => $this->penyediaProfil === null ? null : [

@@ -18,6 +18,17 @@ return [
 
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 
+    'kampus' => [
+        'nama' => env('KAMPUS_NAMA', 'Kampus Jasa'),
+        'email_domains' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('KAMPUS_EMAIL_DOMAINS', 'kampus.ac.id,student.kampus.ac.id')),
+        ))),
+        'pusat_lat' => (float) env('KAMPUS_PUSAT_LAT', -6.2),
+        'pusat_lng' => (float) env('KAMPUS_PUSAT_LNG', 106.816666),
+        'radius_m' => (int) env('KAMPUS_RADIUS_M', 3000),
+    ],
+
     'auth' => [
         'access_token_ttl_minutes' => (int) env('SANCTUM_ACCESS_TOKEN_TTL', 30),
         'refresh_token_ttl_days' => (int) env('SANCTUM_REFRESH_TOKEN_TTL_DAYS', 30),

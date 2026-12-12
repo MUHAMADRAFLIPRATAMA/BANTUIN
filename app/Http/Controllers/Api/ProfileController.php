@@ -18,6 +18,7 @@ use App\Services\AuditLogger;
 use App\Services\FileStorageService;
 use App\Services\OtpService;
 use App\Support\ApiResponse;
+use App\Support\EmailDomain;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -102,9 +103,13 @@ class ProfileController extends Controller
 
         $before = ['email' => $user->email];
 
+        $domain = EmailDomain::campusDomain($email);
+
         $user->forceFill([
             'email' => $email,
             'email_verified_at' => now(),
+            'email_kampus' => $domain !== null,
+            'email_kampus_domain' => $domain,
         ])->save();
 
         $this->audit->log('profil.ubah_email', 'users', $user->id, $before, ['email' => $email], $user);

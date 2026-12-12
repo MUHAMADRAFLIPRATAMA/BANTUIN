@@ -131,3 +131,16 @@ it('membatalkan kode lama ketika kirim ulang OTP', function (): void {
         'kode' => $newCode,
     ])->assertOk();
 });
+
+it('memberi label email kampus untuk domain yang terdaftar', function (): void {
+    Mail::fake();
+    $version = makeTermsVersion();
+    $payload = validRegistrationPayload($version);
+
+    $this->postJson('/api/auth/register', $payload)->assertCreated();
+
+    $user = User::query()->where('email', 'rina@kampus.ac.id')->firstOrFail();
+
+    expect($user->email_kampus)->toBeTrue()
+        ->and($user->email_kampus_domain)->toBe('kampus.ac.id');
+});

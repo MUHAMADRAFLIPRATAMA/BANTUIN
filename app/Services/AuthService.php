@@ -9,9 +9,11 @@ use App\Enums\OtpPurpose;
 use App\Enums\Role;
 use App\Enums\TermsContext;
 use App\Exceptions\BusinessException;
+use App\Models\PenyediaProfil;
 use App\Models\RefreshToken;
 use App\Models\TermsVersion;
 use App\Models\User;
+use App\Support\EmailDomain;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -54,6 +56,13 @@ final class AuthService
                     'no_whatsapp' => $data['no_whatsapp'],
                     'password_hash' => $data['password'],
                 ]);
+
+                $domain = EmailDomain::campusDomain($email);
+
+                $user->forceFill([
+                    'email_kampus' => $domain !== null,
+                    'email_kampus_domain' => $domain,
+                ])->save();
 
                 $this->terms->accept($user, $version, TermsContext::Registrasi);
 
@@ -185,6 +194,11 @@ final class AuthService
                 'punya_peran_penyedia' => true,
                 'role_aktif' => Role::Jasa,
             ])->save();
+
+            PenyediaProfil::query()->firstOrCreate(
+                ['user_id' => $user->id],
+                ['nama_tampilan' => $user->nama],
+            );
 
             $this->audit->log('akun.aktifkan_peran_penyedia', 'users', $user->id, ['role_aktif' => 'user'], ['role_aktif' => 'jasa'], $user);
 

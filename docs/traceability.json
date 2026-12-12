@@ -129,9 +129,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Verifikasi ulang identitas sebelum mengubah nomor rekening pencairan, berupa OTP ke nomor terdaftar dan konfirmasi admin. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/BankAccountService.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/BankAccountTest.php"
+        ]
     },
     {
         "id": "FR-B01",
@@ -139,9 +143,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Unggah foto KTM dan selfie untuk pengajuan verifikasi penyedia, dengan panduan pengambilan foto. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/VerificationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/VerificationTest.php"
+        ]
     },
     {
         "id": "FR-B02",
@@ -149,9 +157,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Validasi domain email kampus untuk memberi label Mahasiswa Terverifikasi pada akun. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Support/EmailDomain.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/RegistrationTest.php"
+        ]
     },
     {
         "id": "FR-B03",
@@ -159,9 +171,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin meninjau antrean verifikasi dan memberi keputusan setujui atau tolak dengan alasan wajib diisi. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/VerificationController.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/VerificationTest.php"
+        ]
     },
     {
         "id": "FR-B04",
@@ -169,9 +185,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Badge status verifikasi tampil pada profil penyedia dan kartu jasa di hasil pencarian. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/UserResource.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/VerificationTest.php"
+        ]
     },
     {
         "id": "FR-B05",
@@ -179,8 +199,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/VerificationService.php"
+        ],
         "tes": []
     },
     {
@@ -189,9 +211,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin dapat menangguhkan atau memblokir akun dengan alasan, masa berlaku, dan nomor pelanggaran yang tercatat. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/UserModerationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/UserModerationTest.php"
+        ]
     },
     {
         "id": "FR-B07",
@@ -199,9 +225,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Riwayat perubahan status akun, termasuk alasan dan admin yang memutuskan, dapat dilihat di panel admin. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/RiwayatStatusAkun.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/UserModerationTest.php"
+        ]
     },
     {
         "id": "FR-B08",
@@ -219,9 +249,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/IdentityMatcher.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/BankAccountTest.php"
+        ]
     },
     {
         "id": "FR-B10",
@@ -1139,9 +1173,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/CategoryController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/CatalogAdminTest.php"
+        ]
     },
     {
         "id": "FR-K05",
@@ -1149,9 +1187,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/ZoneController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/CatalogAdminTest.php"
+        ]
     },
     {
         "id": "FR-K06",
@@ -2116,9 +2158,13 @@
         "prioritas": null,
         "kategori": "Privasi Foto KTM hanya dapat dilihat admin verifikator,",
         "ringkasan": "disamarkan pada tampilan umum. Uji akses per peran.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Policies/VerifikasiPolicy.php"
+        ],
+        "tes": [
+            "tests/Security/KtmAccessTest.php"
+        ]
     },
     {
         "id": "NFR-16",

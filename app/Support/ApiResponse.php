@@ -87,6 +87,28 @@ final class ApiResponse
         );
     }
 
+    /**
+     * @param  LengthAwarePaginator<int, mixed>  $paginator
+     * @param  class-string<JsonResource>  $resourceClass
+     */
+    public static function paginatedCollection(
+        LengthAwarePaginator $paginator,
+        string $resourceClass,
+        string $message = 'Berhasil.',
+    ): JsonResponse {
+        return self::success(
+            $resourceClass::collection($paginator->items())->resolve(),
+            $message,
+            Response::HTTP_OK,
+            [
+                'current_page' => $paginator->currentPage(),
+                'per_page' => $paginator->perPage(),
+                'total' => $paginator->total(),
+                'last_page' => $paginator->lastPage(),
+            ],
+        );
+    }
+
     private static function normalize(mixed $data): mixed
     {
         if ($data instanceof JsonResource) {

@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 13 |
-| Status sebagian | 9 |
-| Status belum | 204 |
+| Status selesai | 24 |
+| Status sebagian | 10 |
+| Status belum | 192 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -32,16 +32,16 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-A07 | W | Ubah kata sandi dengan konfirmasi kata sandi lama dan penguncian sementara setelah 5 percobaan gagal. Semua | selesai | `app/Providers/AppServiceProvider.php` | `tests/Feature/Auth/LoginTest.php` |
 | FR-A08 | S | Hapus akun dengan penonaktifan permanen. Riwayat transaksi tetap disimpan dalam bentuk anonim untuk keperluan audit dan kewajiban hukum. Semua | selesai | `app/Services/AccountAnonymizer.php` | `tests/Feature/Auth/AccountDeletionTest.php` |
 | FR-A09 | B | Daftar perangkat yang sedang aktif beserta tombol keluar dari semua perangkat. Semua | selesai | `app/Http/Controllers/Api/DeviceController.php` | `tests/Feature/Auth/DevicesTest.php` |
-| FR-A10 | W | Verifikasi ulang identitas sebelum mengubah nomor rekening pencairan, berupa OTP ke nomor terdaftar dan konfirmasi admin. Jasa | belum | - | - |
-| FR-B01 | W | Unggah foto KTM dan selfie untuk pengajuan verifikasi penyedia, dengan panduan pengambilan foto. Jasa | belum | - | - |
-| FR-B02 | S | Validasi domain email kampus untuk memberi label Mahasiswa Terverifikasi pada akun. User, Jasa | belum | - | - |
-| FR-B03 | W | Admin meninjau antrean verifikasi dan memberi keputusan setujui atau tolak dengan alasan wajib diisi. Admin | belum | - | - |
-| FR-B04 | W | Badge status verifikasi tampil pada profil penyedia dan kartu jasa di hasil pencarian. Sistem | belum | - | - |
-| FR-B05 | W | Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem | belum | - | - |
-| FR-B06 | W | Admin dapat menangguhkan atau memblokir akun dengan alasan, masa berlaku, dan nomor pelanggaran yang tercatat. Admin | belum | - | - |
-| FR-B07 | S | Riwayat perubahan status akun, termasuk alasan dan admin yang memutuskan, dapat dilihat di panel admin. Admin | belum | - | - |
+| FR-A10 | W | Verifikasi ulang identitas sebelum mengubah nomor rekening pencairan, berupa OTP ke nomor terdaftar dan konfirmasi admin. Jasa | selesai | `app/Services/BankAccountService.php` | `tests/Feature/Verification/BankAccountTest.php` |
+| FR-B01 | W | Unggah foto KTM dan selfie untuk pengajuan verifikasi penyedia, dengan panduan pengambilan foto. Jasa | selesai | `app/Services/VerificationService.php` | `tests/Feature/Verification/VerificationTest.php` |
+| FR-B02 | S | Validasi domain email kampus untuk memberi label Mahasiswa Terverifikasi pada akun. User, Jasa | selesai | `app/Support/EmailDomain.php` | `tests/Feature/Auth/RegistrationTest.php` |
+| FR-B03 | W | Admin meninjau antrean verifikasi dan memberi keputusan setujui atau tolak dengan alasan wajib diisi. Admin | selesai | `app/Http/Controllers/Api/Admin/VerificationController.php` | `tests/Feature/Verification/VerificationTest.php` |
+| FR-B04 | W | Badge status verifikasi tampil pada profil penyedia dan kartu jasa di hasil pencarian. Sistem | selesai | `app/Http/Resources/UserResource.php` | `tests/Feature/Verification/VerificationTest.php` |
+| FR-B05 | W | Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem | sebagian | `app/Services/VerificationService.php` | - |
+| FR-B06 | W | Admin dapat menangguhkan atau memblokir akun dengan alasan, masa berlaku, dan nomor pelanggaran yang tercatat. Admin | selesai | `app/Services/UserModerationService.php` | `tests/Feature/Admin/UserModerationTest.php` |
+| FR-B07 | S | Riwayat perubahan status akun, termasuk alasan dan admin yang memutuskan, dapat dilihat di panel admin. Admin | selesai | `app/Models/RiwayatStatusAkun.php` | `tests/Feature/Admin/UserModerationTest.php` |
 | FR-B08 | W | Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem | belum | - | - |
-| FR-B09 | W | Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin | belum | - | - |
+| FR-B09 | W | Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin | selesai | `app/Services/IdentityMatcher.php` | `tests/Feature/Verification/BankAccountTest.php` |
 | FR-B10 | S | Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem | belum | - | - |
 | FR-C01 | W | Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa | belum | - | - |
 | FR-C02 | S | Menambahkan opsi biaya tambahan pada jasa, misalnya biaya transportasi atau biaya bahan, dengan nominal terpisah. Jasa | belum | - | - |
@@ -133,8 +133,8 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-K01 | W | Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin | belum | - | - |
 | FR-K02 | W | Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin | belum | - | - |
 | FR-K03 | W | Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin | belum | - | - |
-| FR-K04 | W | Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin | belum | - | - |
-| FR-K05 | W | Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin | belum | - | - |
+| FR-K04 | W | Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin | selesai | `app/Http/Controllers/Api/Admin/CategoryController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
+| FR-K05 | W | Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin | selesai | `app/Http/Controllers/Api/Admin/ZoneController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
 | FR-K06 | W | Pengelolaan pengguna: pencarian, riwayat transaksi, riwayat pelanggaran, penangguhan, dan pengaktifan kembali. Admin | belum | - | - |
 | FR-K07 | W | Pemantauan transaksi gateway: daftar transaksi, status webhook terakhir, transaksi gagal berulang, dan daftar selisih rekonsiliasi. Admin | belum | - | - |
 | FR-K08 | W | Persetujuan pencairan saldo penyedia beserta pemeriksaan kecocokan nama rekening. Admin | belum | - | - |
@@ -239,7 +239,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-12 | Keamanan Server platform tidak menyimpan nomor kartu, CVV, | atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran. | belum | - | - |
 | NFR-13 | Keamanan Kunci API gateway disimpan pada variabel lingkungan | atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi. | sebagian | `.env.example` | - |
 | NFR-14 | Privasi Data pribadi dikumpulkan seperlunya, disimpan | maksimal 2 tahun setelah akun tidak aktif, dan dapat dihapus atas permintaan, kecuali data transaksi yang wajib disimpan. Kebijakan retensi dan uji permintaan hapus data. | belum | - | - |
-| NFR-15 | Privasi Foto KTM hanya dapat dilihat admin verifikator, | disamarkan pada tampilan umum. Uji akses per peran. | belum | - | - |
+| NFR-15 | Privasi Foto KTM hanya dapat dilihat admin verifikator, | disamarkan pada tampilan umum. Uji akses per peran. | selesai | `app/Policies/VerifikasiPolicy.php` | `tests/Security/KtmAccessTest.php` |
 | NFR-16 | Kegunaan Alur dari halaman beranda sampai pembayaran selesai | ditempuh dalam maksimal 4 layar pada ponsel. Uji kegunaan dengan 5 pengguna, skor SUS minimal 70. | belum | - | - |
 | NFR-17 | Kegunaan Antarmuka responsif dari lebar 360 px sampai 1440 px | tanpa gulir horizontal. Pemeriksaan pada 4 lebar layar. | belum | - | - |
 | NFR-18 | Aksesibilitas Kontras teks minimal 4,5:1, navigasi papan tombol, dan | label pada setiap kolom masukan sesuai WCAG 2.1 AA. Pemeriksaan axe dan uji papan tombol. | belum | - | - |

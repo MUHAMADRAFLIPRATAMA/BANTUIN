@@ -11,6 +11,7 @@ use App\Support\HasPublicId;
 use App\Support\PhoneNumber;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -29,6 +30,8 @@ use Laravel\Sanctum\HasApiTokens;
  * @property UserStatus $status
  * @property bool $punya_peran_penyedia
  * @property Carbon|null $email_verified_at
+ * @property bool $email_kampus
+ * @property string|null $email_kampus_domain
  * @property Carbon|null $terakhir_aktif_pada
  * @property Carbon|null $dihapus_pada
  * @property-read PenyediaProfil|null $penyediaProfil
@@ -65,6 +68,7 @@ class User extends Authenticatable
             'role_aktif' => Role::class,
             'status' => UserStatus::class,
             'punya_peran_penyedia' => 'boolean',
+            'email_kampus' => 'boolean',
         ];
     }
 
@@ -120,6 +124,30 @@ class User extends Authenticatable
     public function isVerifiedProvider(): bool
     {
         return $this->penyediaProfil?->status_verifikasi === VerificationStatus::Terverifikasi;
+    }
+
+    /**
+     * @return HasMany<Verifikasi, $this>
+     */
+    public function verifikasi(): HasMany
+    {
+        return $this->hasMany(Verifikasi::class, 'user_id');
+    }
+
+    /**
+     * @return HasMany<RekeningPenyedia, $this>
+     */
+    public function rekening(): HasMany
+    {
+        return $this->hasMany(RekeningPenyedia::class, 'penyedia_id');
+    }
+
+    /**
+     * @return HasMany<RiwayatStatusAkun, $this>
+     */
+    public function riwayatStatus(): HasMany
+    {
+        return $this->hasMany(RiwayatStatusAkun::class, 'user_id');
     }
 
     public function currentTokenId(): ?int

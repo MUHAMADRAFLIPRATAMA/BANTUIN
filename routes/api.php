@@ -3,12 +3,20 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\Admin\BankAccountController as AdminBankAccountController;
+use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\Admin\UserModerationController;
+use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
+use App\Http\Controllers\Api\Admin\ZoneController as AdminZoneController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BankAccountController;
+use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\TermsController;
+use App\Http\Controllers\Api\VerificationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -39,6 +47,11 @@ Route::prefix('auth')->name('api.auth.')->group(function (): void {
 Route::get('/terms/current', [TermsController::class, 'current'])->name('api.terms.current');
 Route::get('/terms/{nomorVersi}', [TermsController::class, 'show'])->name('api.terms.show');
 
+// --- Publik: katalog referensi ---
+Route::get('/categories', [CatalogController::class, 'categories'])->name('api.categories');
+Route::get('/zones', [CatalogController::class, 'zones'])->name('api.zones');
+Route::get('/meeting-points', [CatalogController::class, 'meetingPoints'])->name('api.meeting-points');
+
 // --- Terautentikasi ---
 Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::get('/me', [AuthController::class, 'me'])->name('api.me');
@@ -63,4 +76,53 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
 
     Route::post('/terms/accept', [TermsController::class, 'accept'])->name('api.terms.accept');
     Route::get('/terms/acceptances/mine', [TermsController::class, 'myAcceptances'])->name('api.terms.acceptances.mine');
+
+    // --- Penyedia Jasa: verifikasi & rekening pencairan ---
+    Route::middleware('role:jasa')->group(function (): void {
+        Route::post('/verification', [VerificationController::class, 'store'])
+            ->middleware(['throttle:upload', 'terms.accepted'])
+            ->name('api.verification.store');
+        Route::get('/verification/mine', [VerificationController::class, 'mine'])->name('api.verification.mine');
+
+        Route::get('/provider/bank-accounts', [BankAccountController::class, 'index'])->name('api.bank-accounts.index');
+        Route::post('/provider/bank-accounts/otp', [BankAccountController::class, 'sendOtp'])
+            ->middleware('throttle:otp')
+            ->name('api.bank-accounts.otp');
+        Route::post('/provider/bank-accounts', [BankAccountController::class, 'store'])
+            ->middleware(['throttle:otp', 'terms.accepted'])
+            ->name('api.bank-accounts.store');
+    });
 });
+
+// --- Admin ---
+Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
+    ->prefix('admin')
+    ->name('api.admin.')
+    ->group(function (): void {
+        Route::get('/verifications', [AdminVerificationController::class, 'index'])->name('verifications.index');
+        Route::get('/verifications/{verifikasi}', [AdminVerificationController::class, 'show'])->name('verifications.show');
+        Route::post('/verifications/bulk-approve', [AdminVerificationController::class, 'bulkApprove'])->name('verifications.bulk-approve');
+        Route::post('/verifications/{verifikasi}/approve', [AdminVerificationController::class, 'approve'])->name('verifications.approve');
+        Route::post('/verifications/{verifikasi}/reject', [AdminVerificationController::class, 'reject'])->name('verifications.reject');
+
+        Route::get('/categories', [AdminCategoryController::class, 'index'])->name('categories.index');
+        Route::post('/categories', [AdminCategoryController::class, 'store'])->name('categories.store');
+        Route::patch('/categories/{kategori}', [AdminCategoryController::class, 'update'])->name('categories.update');
+        Route::delete('/categories/{kategori}', [AdminCategoryController::class, 'destroy'])->name('categories.destroy');
+
+        Route::get('/zones', [AdminZoneController::class, 'index'])->name('zones.index');
+        Route::post('/zones', [AdminZoneController::class, 'store'])->name('zones.store');
+        Route::patch('/zones/{zona}', [AdminZoneController::class, 'update'])->name('zones.update');
+        Route::delete('/zones/{zona}', [AdminZoneController::class, 'destroy'])->name('zones.destroy');
+        Route::post('/zones/{zona}/meeting-points', [AdminZoneController::class, 'storeMeetingPoint'])->name('zones.meeting-points.store');
+        Route::patch('/meeting-points/{titikTemu}', [AdminZoneController::class, 'updateMeetingPoint'])->name('meeting-points.update');
+        Route::delete('/meeting-points/{titikTemu}', [AdminZoneController::class, 'destroyMeetingPoint'])->name('meeting-points.destroy');
+
+        Route::get('/users', [UserModerationController::class, 'index'])->name('users.index');
+        Route::post('/users/{user}/restrict', [UserModerationController::class, 'restrict'])->name('users.restrict');
+        Route::post('/users/{user}/restore', [UserModerationController::class, 'restore'])->name('users.restore');
+        Route::get('/users/{user}/status-history', [UserModerationController::class, 'statusHistory'])->name('users.status-history');
+
+        Route::get('/bank-accounts', [AdminBankAccountController::class, 'index'])->name('bank-accounts.index');
+        Route::post('/bank-accounts/{rekening}/verify', [AdminBankAccountController::class, 'verify'])->name('bank-accounts.verify');
+    });

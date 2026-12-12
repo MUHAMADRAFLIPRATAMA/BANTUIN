@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\TermsAcceptance;
 use App\Models\TermsVersion;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -33,6 +34,33 @@ function makeTermsVersion(array $attributes = []): TermsVersion
 function makeUser(array $attributes = []): User
 {
     return User::factory()->create($attributes);
+}
+
+function acceptTerms(User $user): void
+{
+    $version = TermsVersion::query()->first() ?? makeTermsVersion();
+
+    TermsAcceptance::create([
+        'user_id' => $user->id,
+        'terms_version_id' => $version->id,
+        'konteks' => 'registrasi',
+        'diterima_pada' => now(),
+        'ip' => '127.0.0.1',
+        'user_agent' => 'Pest',
+    ]);
+}
+
+function makeProvider(array $attributes = []): User
+{
+    $provider = User::factory()->provider()->create($attributes);
+    acceptTerms($provider);
+
+    return $provider;
+}
+
+function makeAdmin(): User
+{
+    return User::factory()->admin()->create();
 }
 
 function validRegistrationPayload(TermsVersion $version): array

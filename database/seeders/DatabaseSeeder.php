@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
             SettingsSeeder::class,
             TermsSeeder::class,
             AdminSeeder::class,
+            CategorySeeder::class,
+            ZoneSeeder::class,
         ]);
     }
 }
