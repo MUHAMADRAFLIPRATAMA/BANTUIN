@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use App\Jobs\AutoCancelUnpaidOrders;
+use App\Jobs\AutoCloseCompletedOrders;
+use App\Jobs\AutoRejectUnconfirmedOrders;
+use App\Jobs\ExpireServiceRequests;
+use App\Jobs\SendScheduleReminders;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Schedule::job(new AutoRejectUnconfirmedOrders)->everyMinute()->withoutOverlapping();
+Schedule::job(new AutoCancelUnpaidOrders)->everyMinute()->withoutOverlapping();
+Schedule::job(new ExpireServiceRequests)->everyFiveMinutes()->withoutOverlapping();
+Schedule::job(new AutoCloseCompletedOrders)->hourly()->withoutOverlapping();
+Schedule::job(new SendScheduleReminders)->everyFifteenMinutes()->withoutOverlapping();

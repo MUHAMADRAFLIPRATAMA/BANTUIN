@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 45 |
-| Status sebagian | 12 |
-| Status belum | 169 |
+| Status selesai | 70 |
+| Status sebagian | 14 |
+| Status belum | 142 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -63,29 +63,29 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-D08 | B | Saran kata kunci saat pengguna mengetik di kolom pencarian. User | selesai | `app/Services/ServiceCatalogService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
 | FR-D09 | W | Halaman publik penyedia yang memuat profil, seluruh jasa aktif, portofolio, dan ulasan. User | selesai | `app/Http/Controllers/Api/PublicCatalogController.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
 | FR-D10 | S | Penanda jasa yang harganya sudah termasuk biaya layanan platform, sehingga harga yang tampil sama dengan total yang dibayar. Sistem | selesai | `app/Http/Resources/JasaResource.php` | - |
-| FR-E01 | W | Membuat permintaan jasa berisi judul, deskripsi kebutuhan, perkiraan anggaran, tenggat, lokasi dalam zona, dan foto pendukung. User | belum | - | - |
-| FR-E02 | W | Permintaan tampil kepada penyedia terverifikasi pada kategori terkait di zona layanan yang sama. Sistem | belum | - | - |
-| FR-E03 | W | Penyedia mengirim penawaran berisi harga, durasi pengerjaan, dan catatan, satu penawaran per penyedia per permintaan. Jasa | belum | - | - |
-| FR-E04 | W | User membandingkan penawaran yang masuk berdasarkan harga, rating, dan jumlah pesanan selesai, lalu menerima satu penawaran. User | belum | - | - |
-| FR-E05 | W | Penerimaan penawaran otomatis membuat pesanan dan menutup permintaan bagi penyedia lain. Sistem | belum | - | - |
-| FR-E06 | W | Permintaan kedaluwarsa otomatis pada tenggat yang ditetapkan dan penawaran yang belum diterima dinyatakan gugur. Sistem | belum | - | - |
-| FR-E07 | S | User menutup permintaan tanpa memilih penyedia, dengan alasan opsional. User | belum | - | - |
-| FR-E08 | S | Pembatasan maksimal 10 penawaran per permintaan untuk mencegah penawaran massal. Sistem | belum | - | - |
-| FR-E09 | W | Validasi isi permintaan terhadap daftar layanan terlarang sebelum dipublikasikan ke penyedia. Sistem | belum | - | - |
-| FR-F01 | W | Membuat pesanan dari halaman jasa dengan memilih tanggal, jam, titik temu atau alamat di dalam zona, catatan, dan foto referensi. User | belum | - | - |
-| FR-F02 | W | Validasi bentrok jadwal dan kuota harian penyedia sebelum pesanan disimpan. Sistem | belum | - | - |
-| FR-F03 | W | Penyedia menerima atau menolak pesanan dalam 15 menit. Lewat batas waktu, pesanan otomatis ditolak dan user diberi tahu. Jasa | belum | - | - |
-| FR-F04 | W | Pembatalan pesanan oleh user atau penyedia dengan alasan wajib, mengikuti matriks pembatalan pada Bab 7.6. User, Jasa | belum | - | - |
+| FR-E01 | W | Membuat permintaan jasa berisi judul, deskripsi kebutuhan, perkiraan anggaran, tenggat, lokasi dalam zona, dan foto pendukung. User | selesai | `app/Services/Requests/ServiceRequestService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E02 | W | Permintaan tampil kepada penyedia terverifikasi pada kategori terkait di zona layanan yang sama. Sistem | selesai | `app/Services/Requests/ServiceRequestService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E03 | W | Penyedia mengirim penawaran berisi harga, durasi pengerjaan, dan catatan, satu penawaran per penyedia per permintaan. Jasa | selesai | `app/Services/Requests/OfferService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E04 | W | User membandingkan penawaran yang masuk berdasarkan harga, rating, dan jumlah pesanan selesai, lalu menerima satu penawaran. User | selesai | `app/Http/Resources/PenawaranResource.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E05 | W | Penerimaan penawaran otomatis membuat pesanan dan menutup permintaan bagi penyedia lain. Sistem | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E06 | W | Permintaan kedaluwarsa otomatis pada tenggat yang ditetapkan dan penawaran yang belum diterima dinyatakan gugur. Sistem | selesai | `app/Jobs/ExpireServiceRequests.php` | `tests/Feature/Order/OrderJobsTest.php` |
+| FR-E07 | S | User menutup permintaan tanpa memilih penyedia, dengan alasan opsional. User | selesai | `app/Services/Requests/ServiceRequestService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E08 | S | Pembatasan maksimal 10 penawaran per permintaan untuk mencegah penawaran massal. Sistem | selesai | `app/Services/Requests/OfferService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-E09 | W | Validasi isi permintaan terhadap daftar layanan terlarang sebelum dipublikasikan ke penyedia. Sistem | selesai | `app/Services/Requests/ServiceRequestService.php` | `tests/Feature/Order/RequestOfferTest.php` |
+| FR-F01 | W | Membuat pesanan dari halaman jasa dengan memilih tanggal, jam, titik temu atau alamat di dalam zona, catatan, dan foto referensi. User | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F02 | W | Validasi bentrok jadwal dan kuota harian penyedia sebelum pesanan disimpan. Sistem | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F03 | W | Penyedia menerima atau menolak pesanan dalam 15 menit. Lewat batas waktu, pesanan otomatis ditolak dan user diberi tahu. Jasa | selesai | `app/Jobs/AutoRejectUnconfirmedOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
+| FR-F04 | W | Pembatalan pesanan oleh user atau penyedia dengan alasan wajib, mengikuti matriks pembatalan pada Bab 7.6. User, Jasa | selesai | `app/Services/Orders/CancellationPolicy.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | FR-F05 | S | Pengajuan perubahan jadwal yang harus disetujui kedua pihak sebelum berlaku. User, Jasa | belum | - | - |
-| FR-F06 | W | Status pesanan berurutan: MENUNGGU_KONFIRMASI, MENUNGGU_BAYAR, DIPROSES, DIKERJAKAN, SELESAI, DITUTUP, ditambah DIBATALKAN, SENGKETA, dan DIBEKUKAN. Sistem | belum | - | - |
-| FR-F07 | W | Riwayat pesanan dengan penyaringan status, peran, dan rentang tanggal. User, Jasa | belum | - | - |
-| FR-F08 | W | Detail pesanan memuat linimasa status, transaksi pembayaran, percakapan, dan tombol aksi sesuai status berjalan. Semua | belum | - | - |
-| FR-F09 | W | Kode pesanan enam karakter yang ditunjukkan user di titik temu untuk memulai pekerjaan. User, Jasa | belum | - | - |
-| FR-F10 | W | Penyedia menandai pekerjaan dimulai dan selesai, dengan foto bukti wajib pada penandaan selesai. Jasa | belum | - | - |
-| FR-F11 | W | User mengonfirmasi selesai, atau sistem menutup pesanan otomatis 3x24 jam setelah penyedia menandai selesai tanpa sanggahan. User, Sistem | belum | - | - |
-| FR-F12 | S | Pengingat otomatis H-1 dan 2 jam sebelum jadwal dikirim ke kedua pihak. Sistem | belum | - | - |
-| FR-F13 | W | Pembatalan otomatis bila pembayaran tidak berhasil dalam 60 menit setelah pesanan diterima penyedia. Sistem | belum | - | - |
-| FR-F14 | S | Pemblokiran pembuatan pesanan baru bagi akun yang memiliki lebih dari dua pesanan tertunggak belum dibayar. Sistem | belum | - | - |
+| FR-F06 | W | Status pesanan berurutan: MENUNGGU_KONFIRMASI, MENUNGGU_BAYAR, DIPROSES, DIKERJAKAN, SELESAI, DITUTUP, ditambah DIBATALKAN, SENGKETA, dan DIBEKUKAN. Sistem | selesai | `app/Services/Orders/OrderStateMachine.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F07 | W | Riwayat pesanan dengan penyaringan status, peran, dan rentang tanggal. User, Jasa | selesai | `app/Http/Controllers/Api/OrderController.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F08 | W | Detail pesanan memuat linimasa status, transaksi pembayaran, percakapan, dan tombol aksi sesuai status berjalan. Semua | selesai | `app/Http/Resources/PesananDetailResource.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F09 | W | Kode pesanan enam karakter yang ditunjukkan user di titik temu untuk memulai pekerjaan. User, Jasa | selesai | `app/Services/Orders/OrderCodeGenerator.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F10 | W | Penyedia menandai pekerjaan dimulai dan selesai, dengan foto bukti wajib pada penandaan selesai. Jasa | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
+| FR-F11 | W | User mengonfirmasi selesai, atau sistem menutup pesanan otomatis 3x24 jam setelah penyedia menandai selesai tanpa sanggahan. User, Sistem | selesai | `app/Jobs/AutoCloseCompletedOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
+| FR-F12 | S | Pengingat otomatis H-1 dan 2 jam sebelum jadwal dikirim ke kedua pihak. Sistem | selesai | `app/Jobs/SendScheduleReminders.php` | `tests/Feature/Order/OrderJobsTest.php` |
+| FR-F13 | W | Pembatalan otomatis bila pembayaran tidak berhasil dalam 60 menit setelah pesanan diterima penyedia. Sistem | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
+| FR-F14 | S | Pemblokiran pembuatan pesanan baru bagi akun yang memiliki lebih dari dua pesanan tertunggak belum dibayar. Sistem | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | FR-G01 | W | Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem | belum | - | - |
 | FR-G02 | W | Membuat transaksi pembayaran melalui lapisan abstraksi gateway dengan idempotency key per pesanan, sehingga klik ulang tidak membuat transaksi ganda. Sistem | belum | - | - |
 | FR-G03 | W | Mengarahkan pembeli ke halaman pembayaran milik gateway (hosted page atau embedded), tanpa menyimpan data kartu di server platform. Sistem | belum | - | - |
@@ -191,17 +191,17 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | ID | Prioritas/Kategori | Ringkasan | Status | Implementasi | Tes |
 |---|---|---|---|---|---|
 
-| BR-01 | - | Pesanan hanya sah bila koordinat lokasi berada di dalam zona layanan dan titik temu yang dipilih aktif. | belum | - | - |
+| BR-01 | - | Pesanan hanya sah bila koordinat lokasi berada di dalam zona layanan dan titik temu yang dipilih aktif. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-02 | - | Pembayaran hanya diterima melalui payment gateway. Tidak ada pembayaran tunai atau transfer langsung ke rekening penyedia. | belum | - | - |
 | BR-03 | - | Komisi platform diambil dari nilai pesanan sebelum voucher, besaran diatur admin antara 5 dan 10 persen, dan dipotong pada saat pelepasan dana escrow. | belum | - | - |
 | BR-04 | - | Biaya MDR gateway dicatat terpisah dari komisi, dan penanggungnya mengikuti kebijakan admin: platform, penyedia, atau dibebankan ke pembeli sebagai biaya layanan. | belum | - | - |
-| BR-05 | - | Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia. | belum | - | - |
-| BR-06 | - | Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia. | belum | - | - |
-| BR-07 | - | Pesanan dibatalkan otomatis bila transaksi gateway tidak berstatus berhasil dalam 60 menit sejak pesanan diterima penyedia. | belum | - | - |
+| BR-05 | - | Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia. | sebagian | `app/Services/Orders/CancellationPolicy.php` | - |
+| BR-06 | - | Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia. | sebagian | `app/Services/Orders/CancellationPolicy.php` | - |
+| BR-07 | - | Pesanan dibatalkan otomatis bila transaksi gateway tidak berstatus berhasil dalam 60 menit sejak pesanan diterima penyedia. | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | BR-08 | - | Dana escrow dilepas ke saldo penyedia 3x24 jam setelah penyedia menandai selesai, bila tidak ada sengketa dan user tidak mengonfirmasi lebih awal. | belum | - | - |
 | BR-09 | - | Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan. | belum | - | - |
 | BR-10 | - | Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang. | belum | - | - |
-| BR-11 | - | Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri. | belum | - | - |
+| BR-11 | - | Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-12 | - | Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam. | belum | - | - |
 | BR-13 | - | Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana. | belum | - | - |
 | BR-14 | - | Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari. | belum | - | - |

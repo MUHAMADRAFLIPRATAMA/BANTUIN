@@ -549,9 +549,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Membuat permintaan jasa berisi judul, deskripsi kebutuhan, perkiraan anggaran, tenggat, lokasi dalam zona, dan foto pendukung. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Requests/ServiceRequestService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E02",
@@ -559,9 +563,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Permintaan tampil kepada penyedia terverifikasi pada kategori terkait di zona layanan yang sama. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Requests/ServiceRequestService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E03",
@@ -569,9 +577,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Penyedia mengirim penawaran berisi harga, durasi pengerjaan, dan catatan, satu penawaran per penyedia per permintaan. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Requests/OfferService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E04",
@@ -579,9 +591,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "User membandingkan penawaran yang masuk berdasarkan harga, rating, dan jumlah pesanan selesai, lalu menerima satu penawaran. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/PenawaranResource.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E05",
@@ -589,9 +605,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Penerimaan penawaran otomatis membuat pesanan dan menutup permintaan bagi penyedia lain. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E06",
@@ -599,9 +619,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Permintaan kedaluwarsa otomatis pada tenggat yang ditetapkan dan penawaran yang belum diterima dinyatakan gugur. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/ExpireServiceRequests.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "FR-E07",
@@ -609,9 +633,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "User menutup permintaan tanpa memilih penyedia, dengan alasan opsional. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Requests/ServiceRequestService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E08",
@@ -619,9 +647,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pembatasan maksimal 10 penawaran per permintaan untuk mencegah penawaran massal. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Requests/OfferService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-E09",
@@ -629,9 +661,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Validasi isi permintaan terhadap daftar layanan terlarang sebelum dipublikasikan ke penyedia. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Requests/ServiceRequestService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/RequestOfferTest.php"
+        ]
     },
     {
         "id": "FR-F01",
@@ -639,9 +675,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Membuat pesanan dari halaman jasa dengan memilih tanggal, jam, titik temu atau alamat di dalam zona, catatan, dan foto referensi. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F02",
@@ -649,9 +689,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Validasi bentrok jadwal dan kuota harian penyedia sebelum pesanan disimpan. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F03",
@@ -659,9 +703,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Penyedia menerima atau menolak pesanan dalam 15 menit. Lewat batas waktu, pesanan otomatis ditolak dan user diberi tahu. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/AutoRejectUnconfirmedOrders.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "FR-F04",
@@ -669,9 +717,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pembatalan pesanan oleh user atau penyedia dengan alasan wajib, mengikuti matriks pembatalan pada Bab 7.6. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/CancellationPolicy.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F05",
@@ -689,9 +741,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Status pesanan berurutan: MENUNGGU_KONFIRMASI, MENUNGGU_BAYAR, DIPROSES, DIKERJAKAN, SELESAI, DITUTUP, ditambah DIBATALKAN, SENGKETA, dan DIBEKUKAN. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderStateMachine.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F07",
@@ -699,9 +755,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Riwayat pesanan dengan penyaringan status, peran, dan rentang tanggal. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/OrderController.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F08",
@@ -709,9 +769,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Detail pesanan memuat linimasa status, transaksi pembayaran, percakapan, dan tombol aksi sesuai status berjalan. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/PesananDetailResource.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F09",
@@ -719,9 +783,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Kode pesanan enam karakter yang ditunjukkan user di titik temu untuk memulai pekerjaan. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderCodeGenerator.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F10",
@@ -729,9 +797,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Penyedia menandai pekerjaan dimulai dan selesai, dengan foto bukti wajib pada penandaan selesai. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-F11",
@@ -739,9 +811,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "User mengonfirmasi selesai, atau sistem menutup pesanan otomatis 3x24 jam setelah penyedia menandai selesai tanpa sanggahan. User, Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/AutoCloseCompletedOrders.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "FR-F12",
@@ -749,9 +825,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pengingat otomatis H-1 dan 2 jam sebelum jadwal dikirim ke kedua pihak. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/SendScheduleReminders.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "FR-F13",
@@ -759,9 +839,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pembatalan otomatis bila pembayaran tidak berhasil dalam 60 menit setelah pesanan diterima penyedia. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/AutoCancelUnpaidOrders.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "FR-F14",
@@ -769,9 +853,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pemblokiran pembuatan pesanan baru bagi akun yang memiliki lebih dari dua pesanan tertunggak belum dibayar. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-G01",
@@ -1799,9 +1887,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pesanan hanya sah bila koordinat lokasi berada di dalam zona layanan dan titik temu yang dipilih aktif.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "BR-02",
@@ -1839,8 +1931,10 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/Orders/CancellationPolicy.php"
+        ],
         "tes": []
     },
     {
@@ -1849,8 +1943,10 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/Orders/CancellationPolicy.php"
+        ],
         "tes": []
     },
     {
@@ -1859,9 +1955,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pesanan dibatalkan otomatis bila transaksi gateway tidak berstatus berhasil dalam 60 menit sejak pesanan diterima penyedia.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/AutoCancelUnpaidOrders.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "BR-08",
@@ -1899,9 +1999,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderService.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "BR-12",

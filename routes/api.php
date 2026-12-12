@@ -16,10 +16,13 @@ use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ProviderOfferController;
 use App\Http\Controllers\Api\ProviderServiceController;
 use App\Http\Controllers\Api\PublicCatalogController;
+use App\Http\Controllers\Api\ServiceRequestController;
 use App\Http\Controllers\Api\TermsController;
 use App\Http\Controllers\Api\VerificationController;
 use Illuminate\Support\Facades\Route;
@@ -93,6 +96,27 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::post('/favorites/{jasa}', [FavoritesController::class, 'store'])->name('api.favorites.store');
     Route::delete('/favorites/{jasa}', [FavoritesController::class, 'destroy'])->name('api.favorites.destroy');
 
+    // --- Permintaan & penawaran ---
+    Route::get('/requests', [ServiceRequestController::class, 'index'])->name('api.requests.index');
+    Route::post('/requests', [ServiceRequestController::class, 'store'])
+        ->middleware(['throttle:upload', 'terms.accepted'])
+        ->name('api.requests.store');
+    Route::get('/requests/{permintaan}', [ServiceRequestController::class, 'show'])->name('api.requests.show');
+    Route::post('/requests/{permintaan}/close', [ServiceRequestController::class, 'close'])->name('api.requests.close');
+    Route::get('/requests/{permintaan}/offers', [ServiceRequestController::class, 'offers'])->name('api.requests.offers');
+    Route::post('/requests/{permintaan}/offers/{penawaran}/accept', [ServiceRequestController::class, 'accept'])
+        ->middleware('terms.accepted')
+        ->name('api.requests.offers.accept');
+
+    // --- Pesanan ---
+    Route::get('/orders', [OrderController::class, 'index'])->name('api.orders.index');
+    Route::post('/orders', [OrderController::class, 'store'])
+        ->middleware(['throttle:upload', 'terms.accepted'])
+        ->name('api.orders.store');
+    Route::get('/orders/{pesanan}', [OrderController::class, 'show'])->name('api.orders.show');
+    Route::post('/orders/{pesanan}/confirm', [OrderController::class, 'confirm'])->name('api.orders.confirm');
+    Route::post('/orders/{pesanan}/cancel', [OrderController::class, 'cancel'])->name('api.orders.cancel');
+
     // --- Penyedia Jasa: kelola jasa & portofolio ---
     Route::middleware('role:jasa')->prefix('provider')->name('api.provider.')->group(function (): void {
         Route::get('/services', [ProviderServiceController::class, 'index'])->name('services.index');
@@ -118,6 +142,19 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
             ->middleware('throttle:upload')
             ->name('portfolio.store');
         Route::delete('/portfolio/{portofolio}', [ProviderServiceController::class, 'portfolioDestroy'])->name('portfolio.destroy');
+
+        // Permintaan masuk & penawaran
+        Route::get('/requests', [ProviderOfferController::class, 'availableRequests'])->name('requests.index');
+        Route::post('/requests/{permintaan}/offers', [ProviderOfferController::class, 'storeOffer'])->name('requests.offers.store');
+        Route::get('/offers', [ProviderOfferController::class, 'myOffers'])->name('offers.index');
+
+        // Aksi pesanan oleh penyedia
+        Route::post('/orders/{pesanan}/accept', [OrderController::class, 'accept'])->name('orders.accept');
+        Route::post('/orders/{pesanan}/reject', [OrderController::class, 'reject'])->name('orders.reject');
+        Route::post('/orders/{pesanan}/start', [OrderController::class, 'start'])->name('orders.start');
+        Route::post('/orders/{pesanan}/finish', [OrderController::class, 'finish'])
+            ->middleware('throttle:upload')
+            ->name('orders.finish');
     });
 
     // --- Penyedia Jasa: verifikasi & rekening pencairan ---

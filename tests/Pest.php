@@ -51,14 +51,18 @@ function acceptTerms(User $user): void
 {
     $version = TermsVersion::query()->first() ?? makeTermsVersion();
 
-    TermsAcceptance::create([
-        'user_id' => $user->id,
-        'terms_version_id' => $version->id,
-        'konteks' => 'registrasi',
-        'diterima_pada' => now(),
-        'ip' => '127.0.0.1',
-        'user_agent' => 'Pest',
-    ]);
+    TermsAcceptance::query()->firstOrCreate(
+        [
+            'user_id' => $user->id,
+            'terms_version_id' => $version->id,
+            'konteks' => 'registrasi',
+        ],
+        [
+            'diterima_pada' => now(),
+            'ip' => '127.0.0.1',
+            'user_agent' => 'Pest',
+        ],
+    );
 }
 
 function makeProvider(array $attributes = []): User
@@ -96,13 +100,15 @@ function makeService(User $provider, array $attributes = []): Jasa
 
     JasaFoto::create(['jasa_id' => $jasa->id, 'path' => 'services/'.$jasa->public_id.'/foto.jpg', 'urutan' => 0]);
 
-    JadwalJasa::create([
-        'jasa_id' => $jasa->id,
-        'hari' => Time::nowWib()->dayOfWeekIso,
-        'jam_mulai' => '08:00',
-        'jam_selesai' => '17:00',
-        'kuota' => 5,
-    ]);
+    foreach (range(1, 7) as $day) {
+        JadwalJasa::create([
+            'jasa_id' => $jasa->id,
+            'hari' => $day,
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '17:00',
+            'kuota' => 5,
+        ]);
+    }
 
     $zona = ZonaLayanan::query()->first() ?? ZonaLayanan::create([
         'nama' => 'Zona Uji',
@@ -178,5 +184,18 @@ function servicePayload(Kategori $kategori, array $overrides = []): array
         'opsi' => [
             ['nama' => 'Biaya antar', 'harga_tambahan' => 5000],
         ],
+    ], $overrides);
+}
+
+function orderPayload(Jasa $jasa, array $overrides = []): array
+{
+    $area = $jasa->area()->with('titikTemu')->firstOrFail();
+
+    $schedule = Time::nowWib()->addDay()->setTime(10, 0);
+
+    return array_merge([
+        'jasa_id' => $jasa->public_id,
+        'jadwal_mulai' => $schedule->toIso8601String(),
+        'titik_temu_id' => $area->titikTemu->public_id,
     ], $overrides);
 }
