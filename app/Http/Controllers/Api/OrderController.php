@@ -16,10 +16,12 @@ use App\Models\Jasa;
 use App\Models\Pesanan;
 use App\Models\User;
 use App\Services\Orders\OrderService;
+use App\Services\Payment\ReceiptService;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\Response;
 
 class OrderController extends Controller
 {
@@ -162,6 +164,7 @@ class OrderController extends Controller
     public function cancel(CancelOrderRequest $request, Pesanan $pesanan): JsonResponse
     {
         $this->authorize('act', $pesanan);
+
         /** @var User $user */
         $user = $request->user();
 
@@ -170,6 +173,13 @@ class OrderController extends Controller
         $pesanan = $this->orders->cancel($pesanan, $user, $role, (string) $request->string('alasan'));
 
         return $this->detailResponse($pesanan, 'Pesanan dibatalkan sesuai matriks pembatalan.');
+    }
+
+    public function receipt(Request $request, Pesanan $pesanan, ReceiptService $receipts): Response
+    {
+        $this->authorize('view', $pesanan);
+
+        return $receipts->render($pesanan);
     }
 
     private function detailResponse(Pesanan $pesanan, string $message): JsonResponse

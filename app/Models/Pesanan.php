@@ -11,6 +11,7 @@ use App\Support\HasPublicId;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -177,6 +178,30 @@ class Pesanan extends Model
     public function foto(): HasMany
     {
         return $this->hasMany(PesananFoto::class, 'pesanan_id');
+    }
+
+    /**
+     * @return HasOne<TransaksiPembayaran, $this>
+     */
+    public function transaksi(): HasOne
+    {
+        return $this->hasOne(TransaksiPembayaran::class, 'pesanan_id');
+    }
+
+    /**
+     * @return HasOne<Escrow, $this>
+     */
+    public function escrow(): HasOne
+    {
+        return $this->hasOne(Escrow::class, 'pesanan_id');
+    }
+
+    /**
+     * @return HasMany<Refund, $this>
+     */
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(Refund::class, 'pesanan_id');
     }
 
     public function isParticipant(int $userId): bool

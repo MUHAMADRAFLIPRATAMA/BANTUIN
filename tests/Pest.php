@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\PaymentMethod;
 use App\Enums\ServiceStatus;
 use App\Enums\VerificationStatus;
 use App\Models\JadwalJasa;
@@ -10,11 +11,15 @@ use App\Models\JasaArea;
 use App\Models\JasaFoto;
 use App\Models\Kategori;
 use App\Models\PenyediaProfil;
+use App\Models\Pesanan;
 use App\Models\TermsAcceptance;
 use App\Models\TermsVersion;
 use App\Models\TitikTemu;
 use App\Models\User;
 use App\Models\ZonaLayanan;
+use App\Services\Orders\OrderService;
+use App\Services\Payment\Adapters\SandboxGatewayAdapter;
+use App\Services\Payment\PaymentService;
 use App\Support\Time;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -198,4 +203,31 @@ function orderPayload(Jasa $jasa, array $overrides = []): array
         'jadwal_mulai' => $schedule->toIso8601String(),
         'titik_temu_id' => $area->titikTemu->public_id,
     ], $overrides);
+}
+
+function makePaidOrder(User $user, Jasa $jasa): Pesanan
+{
+    acceptTerms($user);
+
+    $area = $jasa->area()->with('titikTemu')->firstOrFail();
+    $schedule = Time::nowWib()->addDay()->setTime(10, 0);
+
+    $orders = app(OrderService::class);
+
+    $pesanan = $orders->createFromService($user, $jasa, [
+        'jadwal_mulai' => $schedule->toIso8601String(),
+        'titik_temu_id' => $area->titikTemu->public_id,
+    ]);
+
+    $orders->accept($pesanan, $jasa->penyedia);
+
+    $payments = app(PaymentService::class);
+    $transaksi = $payments->createForOrder($pesanan->fresh(), $user, PaymentMethod::Qris);
+
+    $adapter = app(SandboxGatewayAdapter::class);
+    $adapter->markPaid($transaksi->referensi_gateway);
+    $payload = $adapter->signedWebhookPayload($transaksi->referensi_gateway, 'BERHASIL');
+    $payments->handleWebhook('sandbox', $payload['headers'], $payload['body'], '127.0.0.1');
+
+    return $pesanan->fresh();
 }

@@ -867,8 +867,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Contracts/PaymentGatewayInterface.php"
+        ],
         "tes": []
     },
     {
@@ -877,9 +879,14 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Membuat transaksi pembayaran melalui lapisan abstraksi gateway dengan idempotency key per pesanan, sehingga klik ulang tidak membuat transaksi ganda. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php",
+            "app/Http/Middleware/Idempotency.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G03",
@@ -887,9 +894,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengarahkan pembeli ke halaman pembayaran milik gateway (hosted page atau embedded), tanpa menyimpan data kartu di server platform. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/Adapters/SandboxGatewayAdapter.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G04",
@@ -897,9 +908,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menetapkan batas waktu pembayaran sesuai metode, misalnya 60 menit untuk virtual account dan QRIS, lalu membatalkan pesanan otomatis setelah kedaluwarsa. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/AutoCancelUnpaidOrders.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderJobsTest.php"
+        ]
     },
     {
         "id": "FR-G05",
@@ -907,9 +922,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menerima webhook gateway, memverifikasi tanda tangan atau token, menolak muatan yang tidak sah, dan menyimpan muatan mentah ke tabel log callback. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G06",
@@ -917,9 +936,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Memproses webhook secara idempotent, sehingga kiriman ulang dengan referensi sama tidak mengubah saldo atau status dua kali. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G07",
@@ -927,9 +950,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Memetakan status gateway ke status internal MENUNGGU, BERHASIL, KEDALUWARSA, GAGAL, dan DIKEMBALIKAN, lalu memperbarui status pesanan otomatis. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G08",
@@ -937,9 +964,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menahan dana pada escrow setelah status settlement diterima, dan menampilkan saldo tertahan kepada penyedia. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Escrow/EscrowService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G09",
@@ -947,9 +978,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengajukan pengembalian dana penuh atau sebagian melalui API refund gateway, dengan alasan, referensi pesanan, dan pelacakan status refund. Admin, Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/RefundService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G10",
@@ -957,9 +992,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mencairkan saldo penyedia melalui API disbursement gateway ke rekening atas nama penyedia, dengan antrean persetujuan admin. Admin, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PayoutService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PayoutTest.php"
+        ]
     },
     {
         "id": "FR-G11",
@@ -967,9 +1006,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Merekonsiliasi otomatis laporan settlement harian gateway dengan tabel pembayaran, menandai transaksi yang tidak cocok pada daftar selisih. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/ReconciliationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/ReconciliationTest.php"
+        ]
     },
     {
         "id": "FR-G12",
@@ -977,9 +1020,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menangani chargeback dari bank penerbit: notifikasi admin, pembekuan saldo penyedia terkait, dan pengalihan pesanan ke alur sengketa. Sistem, Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G13",
@@ -987,8 +1034,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mencatat biaya MDR per transaksi dan menerapkan kebijakan penanggung biaya yang diatur admin. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Escrow/EscrowService.php"
+        ],
         "tes": []
     },
     {
@@ -997,8 +1046,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Memantau kesehatan gateway dan, bila transaksi gagal berulang, menampilkan metode alternatif serta menandai insiden pada dashboard admin. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/PaymentAdminController.php"
+        ],
         "tes": []
     },
     {
@@ -1007,8 +1058,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Mode darurat transfer manual yang hanya dapat diaktifkan admin ketika gateway dinyatakan gangguan, lengkap dengan verifikasi manual, tenggat, dan jejak audit. Admin",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
         "tes": []
     },
     {
@@ -1017,9 +1070,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Menerbitkan kuitansi PDF per pesanan berisi nomor transaksi gateway, rincian biaya, dan komisi platform. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/ReceiptService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G17",
@@ -1027,9 +1084,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Halaman status pembayaran yang menampilkan menunggu, berhasil, gagal, atau kedaluwarsa, diperbarui melalui webhook dan pengambilan berkala sebagai cadangan. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "FR-G18",
@@ -1037,9 +1098,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menolak pencairan ke rekening yang namanya tidak cocok dengan identitas penyedia, kecuali disetujui admin dengan catatan. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/BankAccountService.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/BankAccountTest.php"
+        ]
     },
     {
         "id": "FR-H01",
@@ -1911,9 +1976,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Komisi platform diambil dari nilai pesanan sebelum voucher, besaran diatur admin antara 5 dan 10 persen, dan dipotong pada saat pelepasan dana escrow.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Escrow/EscrowService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "BR-04",
@@ -1921,8 +1990,10 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Biaya MDR gateway dicatat terpisah dari komisi, dan penanggungnya mengikuti kebijakan admin: platform, penyedia, atau dibebankan ke pembeli sebagai biaya layanan.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Orders/OrderPricingService.php"
+        ],
         "tes": []
     },
     {
@@ -1931,11 +2002,14 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Services/Orders/CancellationPolicy.php"
+            "app/Services/Orders/CancellationPolicy.php",
+            "app/Services/Payment/RefundService.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "BR-06",
@@ -1943,11 +2017,14 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Services/Orders/CancellationPolicy.php"
+            "app/Services/Orders/CancellationPolicy.php",
+            "app/Services/Payment/RefundService.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "BR-07",
@@ -1969,9 +2046,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Dana escrow dilepas ke saldo penyedia 3x24 jam setelah penyedia menandai selesai, bila tidak ada sengketa dan user tidak mengonfirmasi lebih awal.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/AutoCloseCompletedOrders.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "BR-09",
@@ -1979,9 +2060,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PayoutService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PayoutTest.php"
+        ]
     },
     {
         "id": "BR-10",
@@ -2053,9 +2138,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "BR-17",
@@ -2306,9 +2395,13 @@
         "prioritas": null,
         "kategori": "Keamanan Webhook gateway diverifikasi tanda tangannya, ditolak",
         "ringkasan": "bila cap waktunya lebih dari 5 menit, dan diproses idempotent. Uji kirim ulang, uji tanda tangan palsu, uji cap waktu kedaluwarsa.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "NFR-12",
@@ -2316,9 +2409,13 @@
         "prioritas": null,
         "kategori": "Keamanan Server platform tidak menyimpan nomor kartu, CVV,",
         "ringkasan": "atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/AdapterSwapTest.php"
+        ]
     },
     {
         "id": "NFR-13",
@@ -2402,9 +2499,13 @@
         "prioritas": null,
         "kategori": "Keandalan data Pencatatan pembayaran, escrow, dan saldo bersifat",
         "ringkasan": "atomik. Tidak boleh ada saldo yang berubah sebagian ketika satu langkah gagal. Uji transaksi gagal di tengah proses dan pemeriksaan konsistensi saldo.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Escrow/LedgerService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "NFR-21",
@@ -2412,9 +2513,13 @@
         "prioritas": null,
         "kategori": "Keandalan data Rekonsiliasi harian menghasilkan selisih nol pada kondisi",
         "ringkasan": "normal, dan setiap selisih memiliki penanda serta catatan penyelesaian. Uji rekonsiliasi dengan data settlement tiruan.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/ReconciliationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/ReconciliationTest.php"
+        ]
     },
     {
         "id": "NFR-22",
@@ -2422,9 +2527,13 @@
         "prioritas": null,
         "kategori": "Ketergantungan Lapisan abstraksi gateway memungkinkan penggantian",
         "ringkasan": "vendor tanpa mengubah tabel pesanan, escrow, dan saldo. Tinjauan kode dan uji dengan adapter tiruan kedua.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/Adapters/MockGatewayAdapter.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/AdapterSwapTest.php"
+        ]
     },
     {
         "id": "NFR-23",

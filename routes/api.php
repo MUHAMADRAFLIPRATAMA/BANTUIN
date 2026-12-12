@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\Admin\BankAccountController as AdminBankAccountController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\Admin\ForbiddenRuleController;
+use App\Http\Controllers\Api\Admin\PaymentAdminController;
+use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
 use App\Http\Controllers\Api\Admin\ServiceModerationController;
 use App\Http\Controllers\Api\Admin\UserModerationController;
 use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
@@ -18,6 +20,8 @@ use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PasswordResetController;
+use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\PayoutController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ProviderOfferController;
 use App\Http\Controllers\Api\ProviderServiceController;
@@ -66,6 +70,15 @@ Route::get('/services/suggestions', [PublicCatalogController::class, 'suggestion
 Route::get('/services/{jasa}', [PublicCatalogController::class, 'show'])->name('api.services.show');
 Route::get('/services/{jasa}/availability', [PublicCatalogController::class, 'availability'])->name('api.services.availability');
 Route::get('/providers/{user}', [PublicCatalogController::class, 'provider'])->name('api.providers.show');
+
+// --- Webhook gateway (tanpa auth, throttle ketat, tervalidasi tanda tangan) ---
+Route::post('/webhooks/payments/{vendor}', [PaymentController::class, 'webhook'])
+    ->middleware('throttle:webhook')
+    ->name('api.webhooks.payments');
+
+// --- Simulasi pembayaran sandbox (non-produksi) ---
+Route::post('/sandbox/payments/{reference}/pay', [PaymentController::class, 'sandboxPay'])
+    ->name('api.sandbox.pay');
 
 // --- Terautentikasi ---
 Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
@@ -116,6 +129,14 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::get('/orders/{pesanan}', [OrderController::class, 'show'])->name('api.orders.show');
     Route::post('/orders/{pesanan}/confirm', [OrderController::class, 'confirm'])->name('api.orders.confirm');
     Route::post('/orders/{pesanan}/cancel', [OrderController::class, 'cancel'])->name('api.orders.cancel');
+    Route::get('/orders/{pesanan}/receipt', [OrderController::class, 'receipt'])->name('api.orders.receipt');
+
+    // --- Pembayaran ---
+    Route::get('/payments/methods', [PaymentController::class, 'methods'])->name('api.payments.methods');
+    Route::post('/orders/{pesanan}/payment', [PaymentController::class, 'create'])
+        ->middleware('idempotent')
+        ->name('api.payments.create');
+    Route::get('/orders/{pesanan}/payment', [PaymentController::class, 'status'])->name('api.payments.status');
 
     // --- Penyedia Jasa: kelola jasa & portofolio ---
     Route::middleware('role:jasa')->prefix('provider')->name('api.provider.')->group(function (): void {
@@ -155,6 +176,13 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         Route::post('/orders/{pesanan}/finish', [OrderController::class, 'finish'])
             ->middleware('throttle:upload')
             ->name('orders.finish');
+
+        // Saldo & pencairan
+        Route::get('/balance', [PayoutController::class, 'balance'])->name('balance');
+        Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
+        Route::post('/payouts', [PayoutController::class, 'store'])
+            ->middleware('idempotent')
+            ->name('payouts.store');
     });
 
     // --- Penyedia Jasa: verifikasi & rekening pencairan ---
@@ -214,4 +242,15 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
         Route::post('/forbidden-services', [ForbiddenRuleController::class, 'store'])->name('forbidden.store');
         Route::patch('/forbidden-services/{layananTerlarang}', [ForbiddenRuleController::class, 'update'])->name('forbidden.update');
         Route::delete('/forbidden-services/{layananTerlarang}', [ForbiddenRuleController::class, 'destroy'])->name('forbidden.destroy');
+
+        Route::get('/transactions', [PaymentAdminController::class, 'transactions'])->name('transactions.index');
+        Route::get('/reconciliation', [PaymentAdminController::class, 'reconciliationIndex'])->name('reconciliation.index');
+        Route::post('/reconciliation/run', [PaymentAdminController::class, 'runReconciliation'])->name('reconciliation.run');
+        Route::post('/reconciliation/{rekonsiliasi}/resolve', [PaymentAdminController::class, 'resolveReconciliation'])->name('reconciliation.resolve');
+        Route::get('/gateway/health', [PaymentAdminController::class, 'health'])->name('gateway.health');
+        Route::post('/orders/{pesanan}/manual-payment', [PaymentAdminController::class, 'manualPayment'])->name('orders.manual-payment');
+
+        Route::get('/payouts', [AdminPayoutController::class, 'index'])->name('payouts.index');
+        Route::post('/payouts/{payout}/approve', [AdminPayoutController::class, 'approve'])->name('payouts.approve');
+        Route::post('/payouts/{payout}/reject', [AdminPayoutController::class, 'reject'])->name('payouts.reject');
     });

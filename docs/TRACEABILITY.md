@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 70 |
-| Status sebagian | 14 |
-| Status belum | 142 |
+| Status selesai | 99 |
+| Status sebagian | 13 |
+| Status belum | 114 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -86,24 +86,24 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-F12 | S | Pengingat otomatis H-1 dan 2 jam sebelum jadwal dikirim ke kedua pihak. Sistem | selesai | `app/Jobs/SendScheduleReminders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | FR-F13 | W | Pembatalan otomatis bila pembayaran tidak berhasil dalam 60 menit setelah pesanan diterima penyedia. Sistem | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | FR-F14 | S | Pemblokiran pembuatan pesanan baru bagi akun yang memiliki lebih dari dua pesanan tertunggak belum dibayar. Sistem | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
-| FR-G01 | W | Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem | belum | - | - |
-| FR-G02 | W | Membuat transaksi pembayaran melalui lapisan abstraksi gateway dengan idempotency key per pesanan, sehingga klik ulang tidak membuat transaksi ganda. Sistem | belum | - | - |
-| FR-G03 | W | Mengarahkan pembeli ke halaman pembayaran milik gateway (hosted page atau embedded), tanpa menyimpan data kartu di server platform. Sistem | belum | - | - |
-| FR-G04 | W | Menetapkan batas waktu pembayaran sesuai metode, misalnya 60 menit untuk virtual account dan QRIS, lalu membatalkan pesanan otomatis setelah kedaluwarsa. Sistem | belum | - | - |
-| FR-G05 | W | Menerima webhook gateway, memverifikasi tanda tangan atau token, menolak muatan yang tidak sah, dan menyimpan muatan mentah ke tabel log callback. Sistem | belum | - | - |
-| FR-G06 | W | Memproses webhook secara idempotent, sehingga kiriman ulang dengan referensi sama tidak mengubah saldo atau status dua kali. Sistem | belum | - | - |
-| FR-G07 | W | Memetakan status gateway ke status internal MENUNGGU, BERHASIL, KEDALUWARSA, GAGAL, dan DIKEMBALIKAN, lalu memperbarui status pesanan otomatis. Sistem | belum | - | - |
-| FR-G08 | W | Menahan dana pada escrow setelah status settlement diterima, dan menampilkan saldo tertahan kepada penyedia. Sistem | belum | - | - |
-| FR-G09 | W | Mengajukan pengembalian dana penuh atau sebagian melalui API refund gateway, dengan alasan, referensi pesanan, dan pelacakan status refund. Admin, Sistem | belum | - | - |
-| FR-G10 | W | Mencairkan saldo penyedia melalui API disbursement gateway ke rekening atas nama penyedia, dengan antrean persetujuan admin. Admin, Jasa | belum | - | - |
-| FR-G11 | W | Merekonsiliasi otomatis laporan settlement harian gateway dengan tabel pembayaran, menandai transaksi yang tidak cocok pada daftar selisih. Sistem | belum | - | - |
-| FR-G12 | W | Menangani chargeback dari bank penerbit: notifikasi admin, pembekuan saldo penyedia terkait, dan pengalihan pesanan ke alur sengketa. Sistem, Admin | belum | - | - |
-| FR-G13 | W | Mencatat biaya MDR per transaksi dan menerapkan kebijakan penanggung biaya yang diatur admin. Sistem | belum | - | - |
-| FR-G14 | S | Memantau kesehatan gateway dan, bila transaksi gagal berulang, menampilkan metode alternatif serta menandai insiden pada dashboard admin. Sistem | belum | - | - |
-| FR-G15 | S | Mode darurat transfer manual yang hanya dapat diaktifkan admin ketika gateway dinyatakan gangguan, lengkap dengan verifikasi manual, tenggat, dan jejak audit. Admin | belum | - | - |
-| FR-G16 | S | Menerbitkan kuitansi PDF per pesanan berisi nomor transaksi gateway, rincian biaya, dan komisi platform. User, Jasa | belum | - | - |
-| FR-G17 | W | Halaman status pembayaran yang menampilkan menunggu, berhasil, gagal, atau kedaluwarsa, diperbarui melalui webhook dan pengambilan berkala sebagai cadangan. Sistem | belum | - | - |
-| FR-G18 | W | Menolak pencairan ke rekening yang namanya tidak cocok dengan identitas penyedia, kecuali disetujui admin dengan catatan. Sistem | belum | - | - |
+| FR-G01 | W | Menampilkan metode pembayaran yang aktif pada gateway (virtual account bank, QRIS, e-wallet, kartu bila diaktifkan), dikonfigurasi admin tanpa mengubah kode. Sistem | sebagian | `app/Contracts/PaymentGatewayInterface.php` | - |
+| FR-G02 | W | Membuat transaksi pembayaran melalui lapisan abstraksi gateway dengan idempotency key per pesanan, sehingga klik ulang tidak membuat transaksi ganda. Sistem | selesai | `app/Services/Payment/PaymentService.php`<br>`app/Http/Middleware/Idempotency.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G03 | W | Mengarahkan pembeli ke halaman pembayaran milik gateway (hosted page atau embedded), tanpa menyimpan data kartu di server platform. Sistem | selesai | `app/Services/Payment/Adapters/SandboxGatewayAdapter.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G04 | W | Menetapkan batas waktu pembayaran sesuai metode, misalnya 60 menit untuk virtual account dan QRIS, lalu membatalkan pesanan otomatis setelah kedaluwarsa. Sistem | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
+| FR-G05 | W | Menerima webhook gateway, memverifikasi tanda tangan atau token, menolak muatan yang tidak sah, dan menyimpan muatan mentah ke tabel log callback. Sistem | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G06 | W | Memproses webhook secara idempotent, sehingga kiriman ulang dengan referensi sama tidak mengubah saldo atau status dua kali. Sistem | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G07 | W | Memetakan status gateway ke status internal MENUNGGU, BERHASIL, KEDALUWARSA, GAGAL, dan DIKEMBALIKAN, lalu memperbarui status pesanan otomatis. Sistem | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G08 | W | Menahan dana pada escrow setelah status settlement diterima, dan menampilkan saldo tertahan kepada penyedia. Sistem | selesai | `app/Services/Escrow/EscrowService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G09 | W | Mengajukan pengembalian dana penuh atau sebagian melalui API refund gateway, dengan alasan, referensi pesanan, dan pelacakan status refund. Admin, Sistem | selesai | `app/Services/Payment/RefundService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G10 | W | Mencairkan saldo penyedia melalui API disbursement gateway ke rekening atas nama penyedia, dengan antrean persetujuan admin. Admin, Jasa | selesai | `app/Services/Payment/PayoutService.php` | `tests/Feature/Payment/PayoutTest.php` |
+| FR-G11 | W | Merekonsiliasi otomatis laporan settlement harian gateway dengan tabel pembayaran, menandai transaksi yang tidak cocok pada daftar selisih. Sistem | selesai | `app/Services/Payment/ReconciliationService.php` | `tests/Feature/Payment/ReconciliationTest.php` |
+| FR-G12 | W | Menangani chargeback dari bank penerbit: notifikasi admin, pembekuan saldo penyedia terkait, dan pengalihan pesanan ke alur sengketa. Sistem, Admin | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G13 | W | Mencatat biaya MDR per transaksi dan menerapkan kebijakan penanggung biaya yang diatur admin. Sistem | selesai | `app/Services/Escrow/EscrowService.php` | - |
+| FR-G14 | S | Memantau kesehatan gateway dan, bila transaksi gagal berulang, menampilkan metode alternatif serta menandai insiden pada dashboard admin. Sistem | selesai | `app/Http/Controllers/Api/Admin/PaymentAdminController.php` | - |
+| FR-G15 | S | Mode darurat transfer manual yang hanya dapat diaktifkan admin ketika gateway dinyatakan gangguan, lengkap dengan verifikasi manual, tenggat, dan jejak audit. Admin | selesai | `app/Services/Payment/PaymentService.php` | - |
+| FR-G16 | S | Menerbitkan kuitansi PDF per pesanan berisi nomor transaksi gateway, rincian biaya, dan komisi platform. User, Jasa | selesai | `app/Services/Payment/ReceiptService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G17 | W | Halaman status pembayaran yang menampilkan menunggu, berhasil, gagal, atau kedaluwarsa, diperbarui melalui webhook dan pengambilan berkala sebagai cadangan. Sistem | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| FR-G18 | W | Menolak pencairan ke rekening yang namanya tidak cocok dengan identitas penyedia, kecuali disetujui admin dengan catatan. Sistem | selesai | `app/Services/BankAccountService.php` | `tests/Feature/Verification/BankAccountTest.php` |
 | FR-H01 | W | Percakapan per pesanan yang hanya aktif setelah pesanan dibuat, untuk mencegah transaksi di luar platform. User, Jasa | belum | - | - |
 | FR-H02 | S | Mengirim gambar pada percakapan dengan ukuran maksimal 5 MB. User, Jasa | belum | - | - |
 | FR-H03 | S | Percakapan ditutup 7 hari setelah pesanan ditutup, riwayatnya tetap dapat dibaca. Sistem | belum | - | - |
@@ -193,20 +193,20 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 
 | BR-01 | - | Pesanan hanya sah bila koordinat lokasi berada di dalam zona layanan dan titik temu yang dipilih aktif. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-02 | - | Pembayaran hanya diterima melalui payment gateway. Tidak ada pembayaran tunai atau transfer langsung ke rekening penyedia. | belum | - | - |
-| BR-03 | - | Komisi platform diambil dari nilai pesanan sebelum voucher, besaran diatur admin antara 5 dan 10 persen, dan dipotong pada saat pelepasan dana escrow. | belum | - | - |
-| BR-04 | - | Biaya MDR gateway dicatat terpisah dari komisi, dan penanggungnya mengikuti kebijakan admin: platform, penyedia, atau dibebankan ke pembeli sebagai biaya layanan. | belum | - | - |
-| BR-05 | - | Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia. | sebagian | `app/Services/Orders/CancellationPolicy.php` | - |
-| BR-06 | - | Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia. | sebagian | `app/Services/Orders/CancellationPolicy.php` | - |
+| BR-03 | - | Komisi platform diambil dari nilai pesanan sebelum voucher, besaran diatur admin antara 5 dan 10 persen, dan dipotong pada saat pelepasan dana escrow. | selesai | `app/Services/Escrow/EscrowService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| BR-04 | - | Biaya MDR gateway dicatat terpisah dari komisi, dan penanggungnya mengikuti kebijakan admin: platform, penyedia, atau dibebankan ke pembeli sebagai biaya layanan. | selesai | `app/Services/Orders/OrderPricingService.php` | - |
+| BR-05 | - | Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia. | selesai | `app/Services/Orders/CancellationPolicy.php`<br>`app/Services/Payment/RefundService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| BR-06 | - | Pembatalan oleh penyedia selalu mengembalikan dana 100 persen dan menurunkan skor keandalan penyedia. | selesai | `app/Services/Orders/CancellationPolicy.php`<br>`app/Services/Payment/RefundService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-07 | - | Pesanan dibatalkan otomatis bila transaksi gateway tidak berstatus berhasil dalam 60 menit sejak pesanan diterima penyedia. | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
-| BR-08 | - | Dana escrow dilepas ke saldo penyedia 3x24 jam setelah penyedia menandai selesai, bila tidak ada sengketa dan user tidak mengonfirmasi lebih awal. | belum | - | - |
-| BR-09 | - | Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan. | belum | - | - |
+| BR-08 | - | Dana escrow dilepas ke saldo penyedia 3x24 jam setelah penyedia menandai selesai, bila tidak ada sengketa dan user tidak mengonfirmasi lebih awal. | selesai | `app/Jobs/AutoCloseCompletedOrders.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| BR-09 | - | Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan. | selesai | `app/Services/Payment/PayoutService.php` | `tests/Feature/Payment/PayoutTest.php` |
 | BR-10 | - | Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang. | belum | - | - |
 | BR-11 | - | Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-12 | - | Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam. | belum | - | - |
 | BR-13 | - | Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana. | belum | - | - |
 | BR-14 | - | Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari. | belum | - | - |
 | BR-15 | - | Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran. | belum | - | - |
-| BR-16 | - | Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa. | belum | - | - |
+| BR-16 | - | Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-17 | - | Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan. | belum | - | - |
 | BR-18 | - | Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem. | belum | - | - |
 | BR-19 | - | Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia. | belum | - | - |
@@ -235,8 +235,8 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-08 | Keamanan Kendali akses berbasis peran pada setiap endpoint, diuji | dengan percobaan akses lintas peran. Uji otorisasi otomatis pada daftar endpoint. | sebagian | `app/Http/Middleware/EnsureRole.php`<br>`app/Http/Middleware/EnsureAccountActive.php` | - |
 | NFR-09 | Keamanan Batas percobaan login 5 kali per 15 menit per akun dan | per alamat IP. Uji coba berulang dan pemeriksaan log. | selesai | `app/Providers/AppServiceProvider.php` | `tests/Feature/Auth/LoginTest.php` |
 | NFR-10 | Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di | luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL. | sebagian | `app/Services/FileStorageService.php` | `tests/Feature/Auth/ProfileTest.php` |
-| NFR-11 | Keamanan Webhook gateway diverifikasi tanda tangannya, ditolak | bila cap waktunya lebih dari 5 menit, dan diproses idempotent. Uji kirim ulang, uji tanda tangan palsu, uji cap waktu kedaluwarsa. | belum | - | - |
-| NFR-12 | Keamanan Server platform tidak menyimpan nomor kartu, CVV, | atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran. | belum | - | - |
+| NFR-11 | Keamanan Webhook gateway diverifikasi tanda tangannya, ditolak | bila cap waktunya lebih dari 5 menit, dan diproses idempotent. Uji kirim ulang, uji tanda tangan palsu, uji cap waktu kedaluwarsa. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| NFR-12 | Keamanan Server platform tidak menyimpan nomor kartu, CVV, | atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/AdapterSwapTest.php` |
 | NFR-13 | Keamanan Kunci API gateway disimpan pada variabel lingkungan | atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi. | sebagian | `.env.example` | - |
 | NFR-14 | Privasi Data pribadi dikumpulkan seperlunya, disimpan | maksimal 2 tahun setelah akun tidak aktif, dan dapat dihapus atas permintaan, kecuali data transaksi yang wajib disimpan. Kebijakan retensi dan uji permintaan hapus data. | belum | - | - |
 | NFR-15 | Privasi Foto KTM hanya dapat dilihat admin verifikator, | disamarkan pada tampilan umum. Uji akses per peran. | selesai | `app/Policies/VerifikasiPolicy.php` | `tests/Security/KtmAccessTest.php` |
@@ -244,9 +244,9 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-17 | Kegunaan Antarmuka responsif dari lebar 360 px sampai 1440 px | tanpa gulir horizontal. Pemeriksaan pada 4 lebar layar. | belum | - | - |
 | NFR-18 | Aksesibilitas Kontras teks minimal 4,5:1, navigasi papan tombol, dan | label pada setiap kolom masukan sesuai WCAG 2.1 AA. Pemeriksaan axe dan uji papan tombol. | belum | - | - |
 | NFR-19 | Kompatibilitas Berjalan pada dua versi terakhir Chrome, Edge, Firefox, | Safari, serta Android 8 dan iOS 14 ke atas. Uji lintas peramban pada matriks perangkat. | belum | - | - |
-| NFR-20 | Keandalan data Pencatatan pembayaran, escrow, dan saldo bersifat | atomik. Tidak boleh ada saldo yang berubah sebagian ketika satu langkah gagal. Uji transaksi gagal di tengah proses dan pemeriksaan konsistensi saldo. | belum | - | - |
-| NFR-21 | Keandalan data Rekonsiliasi harian menghasilkan selisih nol pada kondisi | normal, dan setiap selisih memiliki penanda serta catatan penyelesaian. Uji rekonsiliasi dengan data settlement tiruan. | belum | - | - |
-| NFR-22 | Ketergantungan Lapisan abstraksi gateway memungkinkan penggantian | vendor tanpa mengubah tabel pesanan, escrow, dan saldo. Tinjauan kode dan uji dengan adapter tiruan kedua. | belum | - | - |
+| NFR-20 | Keandalan data Pencatatan pembayaran, escrow, dan saldo bersifat | atomik. Tidak boleh ada saldo yang berubah sebagian ketika satu langkah gagal. Uji transaksi gagal di tengah proses dan pemeriksaan konsistensi saldo. | selesai | `app/Services/Escrow/LedgerService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
+| NFR-21 | Keandalan data Rekonsiliasi harian menghasilkan selisih nol pada kondisi | normal, dan setiap selisih memiliki penanda serta catatan penyelesaian. Uji rekonsiliasi dengan data settlement tiruan. | selesai | `app/Services/Payment/ReconciliationService.php` | `tests/Feature/Payment/ReconciliationTest.php` |
+| NFR-22 | Ketergantungan Lapisan abstraksi gateway memungkinkan penggantian | vendor tanpa mengubah tabel pesanan, escrow, dan saldo. Tinjauan kode dan uji dengan adapter tiruan kedua. | selesai | `app/Services/Payment/Adapters/MockGatewayAdapter.php` | `tests/Feature/Payment/AdapterSwapTest.php` |
 | NFR-23 | Keterpeliharaan Struktur kode MVC dengan pemisahan lapisan tampilan, | logika, dan data, serta dokumentasi API OpenAPI. Tinjauan kode dan pemeriksaan berkas OpenAPI. | sebagian | `app/Support/ApiResponse.php` | - |
 | NFR-24 | Keterpeliharaan Cakupan pengujian otomatis minimal 60 persen pada | modul pemesanan, pembayaran, escrow, dan refund. Laporan cakupan pengujian. | sebagian | - | `tests/Unit/OrderStatusTest.php` |
 | NFR-25 | Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan | S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur. | sebagian | `app/Models/AuditLog.php`<br>`app/Services/AuditLogger.php` | `tests/Feature/AuditLogTest.php` |

@@ -124,6 +124,8 @@ return [
     'payments' => [
         'default_gateway' => env('PAYMENT_GATEWAY', 'sandbox'),
         'webhook_timestamp_tolerance' => (int) env('PAYMENT_GATEWAY_TIMESTAMP_TOLERANCE', 300),
+        'webhook_secret' => (string) env('PAYMENT_GATEWAY_WEBHOOK_SECRET', ''),
+        'mdr_percent' => (float) env('PAYMENT_GATEWAY_MDR_PERCENT', 0.7),
         'idempotency_ttl_hours' => 24,
         'settlement_currency' => 'IDR',
     ],

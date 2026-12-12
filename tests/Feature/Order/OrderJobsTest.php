@@ -17,6 +17,7 @@ use App\Models\PermintaanJasa;
 use App\Models\Pesanan;
 use App\Models\StatusPesananLog;
 use App\Models\User;
+use App\Services\Escrow\EscrowService;
 use App\Services\Orders\OrderService;
 use App\Services\Orders\OrderStateMachine;
 use Illuminate\Support\Str;
@@ -108,11 +109,11 @@ it('menutup otomatis pesanan 3x24 jam setelah selesai secara idempotent', functi
         'selesai_pada' => now()->subHours(73),
     ]);
 
-    app(AutoCloseCompletedOrders::class)->handle(app(OrderStateMachine::class));
+    app(AutoCloseCompletedOrders::class)->handle(app(OrderStateMachine::class), app(EscrowService::class));
 
     expect($pesanan->fresh()->status)->toBe(OrderStatus::Ditutup);
 
-    app(AutoCloseCompletedOrders::class)->handle(app(OrderStateMachine::class));
+    app(AutoCloseCompletedOrders::class)->handle(app(OrderStateMachine::class), app(EscrowService::class));
 
     expect(StatusPesananLog::query()->where('pesanan_id', $pesanan->id)->where('status_baru', 'DITUTUP')->count())->toBe(1);
 });

@@ -7,6 +7,7 @@ namespace App\Services\Orders;
 use App\Enums\OfferStatus;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\RefundType;
 use App\Enums\RequestStatus;
 use App\Enums\ServiceStatus;
 use App\Enums\VerificationStatus;
@@ -21,7 +22,9 @@ use App\Models\PesananOpsi;
 use App\Models\TitikTemu;
 use App\Models\User;
 use App\Services\AuditLogger;
+use App\Services\Escrow\EscrowService;
 use App\Services\FileStorageService;
+use App\Services\Payment\RefundService;
 use App\Services\TermsService;
 use App\Support\Geo;
 use App\Support\Settings;
@@ -44,6 +47,8 @@ final class OrderService
         private readonly FileStorageService $files,
         private readonly TermsService $terms,
         private readonly AuditLogger $audit,
+        private readonly EscrowService $escrow,
+        private readonly RefundService $refunds,
     ) {}
 
     /**
@@ -263,14 +268,22 @@ final class OrderService
             throw BusinessException::forbidden('Pesanan bukan milik Anda.');
         }
 
-        return $this->state->transition(
-            $pesanan,
-            OrderStatus::Ditutup,
-            $user,
-            'user',
-            'Pesanan dikonfirmasi selesai oleh pembeli.',
-            ['ditutup_pada' => now()],
-        );
+        return DB::transaction(function () use ($pesanan, $user): Pesanan {
+            $pesanan = $this->state->transition(
+                $pesanan,
+                OrderStatus::Ditutup,
+                $user,
+                'user',
+                'Pesanan dikonfirmasi selesai oleh pembeli.',
+                ['ditutup_pada' => now()],
+            );
+
+            if ($pesanan->escrow()->exists()) {
+                $this->escrow->release($pesanan, $user);
+            }
+
+            return $pesanan;
+        });
     }
 
     public function cancel(Pesanan $pesanan, ?User $actor, string $actorRole, string $reason): Pesanan
@@ -291,20 +304,39 @@ final class OrderService
             default => $this->cancellation->forUserCancel($pesanan),
         };
 
-        return $this->state->transition(
-            $pesanan,
-            OrderStatus::Dibatalkan,
-            $actor,
-            $actorRole,
-            $reason,
-            [
-                'dibatalkan_pada' => now(),
-                'alasan_batal' => $reason,
-                'dibatalkan_oleh' => $actor?->id,
-                'refund_diminta' => $policy['refund'],
-                'kompensasi_penyedia' => $policy['kompensasi'],
-            ],
-        );
+        return DB::transaction(function () use ($pesanan, $actor, $actorRole, $reason, $policy): Pesanan {
+            $pesanan = $this->state->transition(
+                $pesanan,
+                OrderStatus::Dibatalkan,
+                $actor,
+                $actorRole,
+                $reason,
+                [
+                    'dibatalkan_pada' => now(),
+                    'alasan_batal' => $reason,
+                    'dibatalkan_oleh' => $actor?->id,
+                    'refund_diminta' => $policy['refund'],
+                    'kompensasi_penyedia' => $policy['kompensasi'],
+                ],
+            );
+
+            if ($policy['refund'] > 0) {
+                $jenis = $policy['refund'] >= $pesanan->total
+                    ? RefundType::Penuh
+                    : RefundType::Sebagian;
+
+                $this->refunds->refundOrder(
+                    $pesanan,
+                    $jenis,
+                    $policy['refund'],
+                    $reason,
+                    $policy['kompensasi'],
+                    $actorRole === 'sistem' ? null : $actor,
+                );
+            }
+
+            return $pesanan;
+        });
     }
 
     private function assertCanOrder(User $user, Jasa $jasa): void
