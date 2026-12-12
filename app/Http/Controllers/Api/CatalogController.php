@@ -21,6 +21,7 @@ class CatalogController extends Controller
     {
         $items = Kategori::query()
             ->where('aktif', true)
+            ->withCount(['jasa as jumlah_jasa' => fn ($query) => $query->tampilPublik()])
             ->orderBy('urutan')
             ->orderBy('nama')
             ->get();

@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 24 |
-| Status sebagian | 10 |
-| Status belum | 192 |
+| Status selesai | 45 |
+| Status sebagian | 12 |
+| Status belum | 169 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -43,26 +43,26 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-B08 | W | Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem | belum | - | - |
 | FR-B09 | W | Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin | selesai | `app/Services/IdentityMatcher.php` | `tests/Feature/Verification/BankAccountTest.php` |
 | FR-B10 | S | Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem | belum | - | - |
-| FR-C01 | W | Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa | belum | - | - |
-| FR-C02 | S | Menambahkan opsi biaya tambahan pada jasa, misalnya biaya transportasi atau biaya bahan, dengan nominal terpisah. Jasa | belum | - | - |
-| FR-C03 | W | Mengatur area layanan dengan memilih zona dan titik temu yang dilayani. Jasa | belum | - | - |
-| FR-C04 | W | Mengatur jadwal ketersediaan mingguan berisi hari, jam mulai, jam selesai, dan kuota pesanan per hari. Jasa | belum | - | - |
-| FR-C05 | W | Mengaktifkan mode libur atau sibuk yang menyembunyikan jasa dari hasil pencarian tanpa menghapus data. Jasa | belum | - | - |
-| FR-C06 | S | Mengunggah portofolio hasil pekerjaan berupa foto dan deskripsi singkat, maksimal 12 item. Jasa | belum | - | - |
-| FR-C07 | S | Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa | belum | - | - |
-| FR-C08 | S | Halaman statistik jasa berisi jumlah dilihat, jumlah dipesan, tingkat penyelesaian, dan rating rata-rata. Jasa | belum | - | - |
-| FR-C09 | W | Menonaktifkan atau mengarsipkan jasa tanpa menghapus riwayat pesanan yang terkait. Jasa | belum | - | - |
-| FR-C10 | W | Validasi otomatis terhadap daftar layanan terlarang saat jasa dibuat, diubah, atau dipublikasikan. Sistem | belum | - | - |
-| FR-D01 | W | Pencarian kata kunci pada judul jasa, deskripsi, nama penyedia, dan nama kategori. User | belum | - | - |
-| FR-D02 | W | Penyaringan hasil berdasarkan kategori, rentang harga, rating minimum, jarak dari titik temu, ketersediaan hari ini, dan status terverifikasi. User | belum | - | - |
-| FR-D03 | W | Pengurutan hasil berdasarkan relevansi, harga terendah, rating tertinggi, jarak terdekat, dan paling banyak dipesan. User | belum | - | - |
-| FR-D04 | W | Halaman detail jasa berisi galeri foto, harga, opsi tambahan, jadwal, ulasan, profil penyedia, dan tombol pesan. User | belum | - | - |
-| FR-D05 | W | Daftar kategori satu tingkat dengan ikon dan jumlah jasa aktif di dalamnya. User | belum | - | - |
-| FR-D06 | S | Menyimpan jasa ke daftar favorit dan menampilkannya di halaman tersendiri. User | belum | - | - |
-| FR-D07 | S | Rekomendasi jasa terdekat berdasarkan titik temu yang dipilih pengguna. User | belum | - | - |
-| FR-D08 | B | Saran kata kunci saat pengguna mengetik di kolom pencarian. User | belum | - | - |
-| FR-D09 | W | Halaman publik penyedia yang memuat profil, seluruh jasa aktif, portofolio, dan ulasan. User | belum | - | - |
-| FR-D10 | S | Penanda jasa yang harganya sudah termasuk biaya layanan platform, sehingga harga yang tampil sama dengan total yang dibayar. Sistem | belum | - | - |
+| FR-C01 | W | Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-C02 | S | Menambahkan opsi biaya tambahan pada jasa, misalnya biaya transportasi atau biaya bahan, dengan nominal terpisah. Jasa | selesai | `app/Models/JasaOpsi.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-C03 | W | Mengatur area layanan dengan memilih zona dan titik temu yang dilayani. Jasa | selesai | `app/Models/JasaArea.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-C04 | W | Mengatur jadwal ketersediaan mingguan berisi hari, jam mulai, jam selesai, dan kuota pesanan per hari. Jasa | selesai | `app/Models/JadwalJasa.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-C05 | W | Mengaktifkan mode libur atau sibuk yang menyembunyikan jasa dari hasil pencarian tanpa menghapus data. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-C06 | S | Mengunggah portofolio hasil pekerjaan berupa foto dan deskripsi singkat, maksimal 12 item. Jasa | selesai | `app/Models/Portofolio.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-C07 | S | Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa | sebagian | `app/Http/Controllers/Api/ProviderServiceController.php` | - |
+| FR-C08 | S | Halaman statistik jasa berisi jumlah dilihat, jumlah dipesan, tingkat penyelesaian, dan rating rata-rata. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-C09 | W | Menonaktifkan atau mengarsipkan jasa tanpa menghapus riwayat pesanan yang terkait. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-C10 | W | Validasi otomatis terhadap daftar layanan terlarang saat jasa dibuat, diubah, atau dipublikasikan. Sistem | selesai | `app/Services/ForbiddenContentChecker.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
+| FR-D01 | W | Pencarian kata kunci pada judul jasa, deskripsi, nama penyedia, dan nama kategori. User | selesai | `app/Services/ServiceCatalogService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D02 | W | Penyaringan hasil berdasarkan kategori, rentang harga, rating minimum, jarak dari titik temu, ketersediaan hari ini, dan status terverifikasi. User | selesai | `app/Services/ServiceCatalogService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D03 | W | Pengurutan hasil berdasarkan relevansi, harga terendah, rating tertinggi, jarak terdekat, dan paling banyak dipesan. User | selesai | `app/Services/ServiceCatalogService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D04 | W | Halaman detail jasa berisi galeri foto, harga, opsi tambahan, jadwal, ulasan, profil penyedia, dan tombol pesan. User | selesai | `app/Http/Resources/JasaDetailResource.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D05 | W | Daftar kategori satu tingkat dengan ikon dan jumlah jasa aktif di dalamnya. User | selesai | `app/Http/Controllers/Api/CatalogController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
+| FR-D06 | S | Menyimpan jasa ke daftar favorit dan menampilkannya di halaman tersendiri. User | selesai | `app/Http/Controllers/Api/FavoritesController.php` | `tests/Feature/Catalog/FavoritesTest.php` |
+| FR-D07 | S | Rekomendasi jasa terdekat berdasarkan titik temu yang dipilih pengguna. User | selesai | `app/Services/ServiceCatalogService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D08 | B | Saran kata kunci saat pengguna mengetik di kolom pencarian. User | selesai | `app/Services/ServiceCatalogService.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D09 | W | Halaman publik penyedia yang memuat profil, seluruh jasa aktif, portofolio, dan ulasan. User | selesai | `app/Http/Controllers/Api/PublicCatalogController.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
+| FR-D10 | S | Penanda jasa yang harganya sudah termasuk biaya layanan platform, sehingga harga yang tampil sama dengan total yang dibayar. Sistem | selesai | `app/Http/Resources/JasaResource.php` | - |
 | FR-E01 | W | Membuat permintaan jasa berisi judul, deskripsi kebutuhan, perkiraan anggaran, tenggat, lokasi dalam zona, dan foto pendukung. User | belum | - | - |
 | FR-E02 | W | Permintaan tampil kepada penyedia terverifikasi pada kategori terkait di zona layanan yang sama. Sistem | belum | - | - |
 | FR-E03 | W | Penyedia mengirim penawaran berisi harga, durasi pengerjaan, dan catatan, satu penawaran per penyedia per permintaan. Jasa | belum | - | - |
@@ -132,7 +132,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-J09 | S | Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa | belum | - | - |
 | FR-K01 | W | Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin | belum | - | - |
 | FR-K02 | W | Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin | belum | - | - |
-| FR-K03 | W | Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin | belum | - | - |
+| FR-K03 | W | Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin | selesai | `app/Http/Controllers/Api/Admin/ServiceModerationController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
 | FR-K04 | W | Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin | selesai | `app/Http/Controllers/Api/Admin/CategoryController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
 | FR-K05 | W | Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin | selesai | `app/Http/Controllers/Api/Admin/ZoneController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
 | FR-K06 | W | Pengelolaan pengguna: pencarian, riwayat transaksi, riwayat pelanggaran, penangguhan, dan pengaktifan kembali. Admin | belum | - | - |
@@ -156,7 +156,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-M02 | W | Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa | selesai | `app/Http/Middleware/EnsureTermsAccepted.php` | `tests/Feature/Auth/RegistrationTest.php` |
 | FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | sebagian | `app/Services/TermsService.php` | - |
 | FR-M04 | W | Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem | selesai | `app/Models/TermsAcceptance.php` | `tests/Feature/Terms/TermsTest.php` |
-| FR-M05 | W | Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin | belum | - | - |
+| FR-M05 | W | Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin | selesai | `app/Http/Controllers/Api/Admin/ForbiddenRuleController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
 | FR-M06 | W | Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa | belum | - | - |
 | FR-M07 | W | Sanksi bertingkat otomatis maupun manual: peringatan, pembatasan fitur, penangguhan sementara, dan blokir permanen, dengan masa berlaku dan alasan. Admin, Sistem | belum | - | - |
 | FR-M08 | S | Banding atas sanksi dalam 7 hari, diperiksa oleh admin berbeda dari yang menjatuhkan sanksi. User, Jasa | belum | - | - |
@@ -226,7 +226,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 |---|---|---|---|---|---|
 
 | NFR-01 | Kinerja Halaman katalog tampil dalam Largest Contentful Paint | di bawah 2,5 detik pada jaringan 4G. Pengukuran Lighthouse pada tiga halaman utama. | belum | - | - |
-| NFR-02 | Kinerja Respons API untuk pencarian dan pembuatan pesanan di | bawah 500 ms pada persentil 95. Uji beban 100 pengguna bersamaan dengan k6. | belum | - | - |
+| NFR-02 | Kinerja Respons API untuk pencarian dan pembuatan pesanan di | bawah 500 ms pada persentil 95. Uji beban 100 pengguna bersamaan dengan k6. | sebagian | `app/Services/ServiceCatalogService.php` | - |
 | NFR-03 | Kinerja Sistem menangani 100 pesanan per hari dan 1.000 | pengguna terdaftar tanpa perubahan arsitektur. Uji beban dan pemantauan dua minggu. | belum | - | - |
 | NFR-04 | Ketersediaan Ketersediaan 99 persen pada jam operasional 07.00 | sampai 22.00 WIB. Log uptime bulanan. | belum | - | - |
 | NFR-05 | Ketersediaan Alur pembayaran tetap dapat dibuka saat gateway | bermasalah, dengan pesan gangguan dan opsi mencoba lagi, tanpa menampilkan galat mentah. Simulasi kegagalan gateway pada lingkungan uji. | belum | - | - |

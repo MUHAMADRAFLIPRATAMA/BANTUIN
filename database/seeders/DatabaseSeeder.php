@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             CategorySeeder::class,
             ZoneSeeder::class,
+            ForbiddenServiceSeeder::class,
         ]);
     }
 }

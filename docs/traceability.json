@@ -273,9 +273,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceManagementService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-C02",
@@ -283,9 +287,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Menambahkan opsi biaya tambahan pada jasa, misalnya biaya transportasi atau biaya bahan, dengan nominal terpisah. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/JasaOpsi.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-C03",
@@ -293,9 +301,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengatur area layanan dengan memilih zona dan titik temu yang dilayani. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/JasaArea.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-C04",
@@ -303,9 +315,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengatur jadwal ketersediaan mingguan berisi hari, jam mulai, jam selesai, dan kuota pesanan per hari. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/JadwalJasa.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-C05",
@@ -313,9 +329,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengaktifkan mode libur atau sibuk yang menyembunyikan jasa dari hasil pencarian tanpa menghapus data. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceManagementService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-C06",
@@ -323,9 +343,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Mengunggah portofolio hasil pekerjaan berupa foto dan deskripsi singkat, maksimal 12 item. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/Portofolio.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-C07",
@@ -333,8 +357,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Pratinjau jasa seperti yang dilihat pencari jasa sebelum jasa dipublikasikan. Jasa",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Http/Controllers/Api/ProviderServiceController.php"
+        ],
         "tes": []
     },
     {
@@ -343,9 +369,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Halaman statistik jasa berisi jumlah dilihat, jumlah dipesan, tingkat penyelesaian, dan rating rata-rata. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceManagementService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-C09",
@@ -353,9 +383,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menonaktifkan atau mengarsipkan jasa tanpa menghapus riwayat pesanan yang terkait. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceManagementService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-C10",
@@ -363,9 +397,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Validasi otomatis terhadap daftar layanan terlarang saat jasa dibuat, diubah, atau dipublikasikan. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ForbiddenContentChecker.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/ProviderServiceTest.php"
+        ]
     },
     {
         "id": "FR-D01",
@@ -373,9 +411,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pencarian kata kunci pada judul jasa, deskripsi, nama penyedia, dan nama kategori. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceCatalogService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D02",
@@ -383,9 +425,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Penyaringan hasil berdasarkan kategori, rentang harga, rating minimum, jarak dari titik temu, ketersediaan hari ini, dan status terverifikasi. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceCatalogService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D03",
@@ -393,9 +439,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengurutan hasil berdasarkan relevansi, harga terendah, rating tertinggi, jarak terdekat, dan paling banyak dipesan. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceCatalogService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D04",
@@ -403,9 +453,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Halaman detail jasa berisi galeri foto, harga, opsi tambahan, jadwal, ulasan, profil penyedia, dan tombol pesan. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/JasaDetailResource.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D05",
@@ -413,9 +467,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Daftar kategori satu tingkat dengan ikon dan jumlah jasa aktif di dalamnya. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/CatalogController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/CatalogAdminTest.php"
+        ]
     },
     {
         "id": "FR-D06",
@@ -423,9 +481,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Menyimpan jasa ke daftar favorit dan menampilkannya di halaman tersendiri. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/FavoritesController.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/FavoritesTest.php"
+        ]
     },
     {
         "id": "FR-D07",
@@ -433,9 +495,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Rekomendasi jasa terdekat berdasarkan titik temu yang dipilih pengguna. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceCatalogService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D08",
@@ -443,9 +509,13 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "Saran kata kunci saat pengguna mengetik di kolom pencarian. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ServiceCatalogService.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D09",
@@ -453,9 +523,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Halaman publik penyedia yang memuat profil, seluruh jasa aktif, portofolio, dan ulasan. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/PublicCatalogController.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-D10",
@@ -463,8 +537,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Penanda jasa yang harganya sudah termasuk biaya layanan platform, sehingga harga yang tampil sama dengan total yang dibayar. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/JasaResource.php"
+        ],
         "tes": []
     },
     {
@@ -1163,9 +1239,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/ServiceModerationController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/ServiceModerationTest.php"
+        ]
     },
     {
         "id": "FR-K04",
@@ -1425,9 +1505,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/ForbiddenRuleController.php"
+        ],
+        "tes": [
+            "tests/Feature/Admin/ServiceModerationTest.php"
+        ]
     },
     {
         "id": "FR-M06",
@@ -2005,8 +2089,10 @@
         "prioritas": null,
         "kategori": "Kinerja Respons API untuk pencarian dan pembuatan pesanan di",
         "ringkasan": "bawah 500 ms pada persentil 95. Uji beban 100 pengguna bersamaan dengan k6.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/ServiceCatalogService.php"
+        ],
         "tes": []
     },
     {

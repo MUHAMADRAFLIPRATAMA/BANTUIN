@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\Admin\BankAccountController as AdminBankAccountController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\Admin\ForbiddenRuleController;
+use App\Http\Controllers\Api\Admin\ServiceModerationController;
 use App\Http\Controllers\Api\Admin\UserModerationController;
 use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
 use App\Http\Controllers\Api\Admin\ZoneController as AdminZoneController;
@@ -12,9 +14,12 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BankAccountController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\DeviceController;
+use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ProviderServiceController;
+use App\Http\Controllers\Api\PublicCatalogController;
 use App\Http\Controllers\Api\TermsController;
 use App\Http\Controllers\Api\VerificationController;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +57,13 @@ Route::get('/categories', [CatalogController::class, 'categories'])->name('api.c
 Route::get('/zones', [CatalogController::class, 'zones'])->name('api.zones');
 Route::get('/meeting-points', [CatalogController::class, 'meetingPoints'])->name('api.meeting-points');
 
+// --- Publik: katalog jasa ---
+Route::get('/services', [PublicCatalogController::class, 'index'])->name('api.services.index');
+Route::get('/services/suggestions', [PublicCatalogController::class, 'suggestions'])->name('api.services.suggestions');
+Route::get('/services/{jasa}', [PublicCatalogController::class, 'show'])->name('api.services.show');
+Route::get('/services/{jasa}/availability', [PublicCatalogController::class, 'availability'])->name('api.services.availability');
+Route::get('/providers/{user}', [PublicCatalogController::class, 'provider'])->name('api.providers.show');
+
 // --- Terautentikasi ---
 Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::get('/me', [AuthController::class, 'me'])->name('api.me');
@@ -76,6 +88,37 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
 
     Route::post('/terms/accept', [TermsController::class, 'accept'])->name('api.terms.accept');
     Route::get('/terms/acceptances/mine', [TermsController::class, 'myAcceptances'])->name('api.terms.acceptances.mine');
+
+    Route::get('/favorites', [FavoritesController::class, 'index'])->name('api.favorites.index');
+    Route::post('/favorites/{jasa}', [FavoritesController::class, 'store'])->name('api.favorites.store');
+    Route::delete('/favorites/{jasa}', [FavoritesController::class, 'destroy'])->name('api.favorites.destroy');
+
+    // --- Penyedia Jasa: kelola jasa & portofolio ---
+    Route::middleware('role:jasa')->prefix('provider')->name('api.provider.')->group(function (): void {
+        Route::get('/services', [ProviderServiceController::class, 'index'])->name('services.index');
+        Route::post('/services', [ProviderServiceController::class, 'store'])
+            ->middleware('throttle:upload')
+            ->name('services.store');
+        Route::get('/services/{jasa}', [ProviderServiceController::class, 'show'])->name('services.show');
+        Route::patch('/services/{jasa}', [ProviderServiceController::class, 'update'])->name('services.update');
+        Route::delete('/services/{jasa}', [ProviderServiceController::class, 'archive'])->name('services.archive');
+        Route::post('/services/{jasa}/publish', [ProviderServiceController::class, 'publish'])->name('services.publish');
+        Route::post('/services/{jasa}/photos', [ProviderServiceController::class, 'addPhotos'])
+            ->middleware('throttle:upload')
+            ->name('services.photos.store');
+        Route::delete('/services/{jasa}/photos/{fotoId}', [ProviderServiceController::class, 'deletePhoto'])
+            ->whereNumber('fotoId')
+            ->name('services.photos.destroy');
+        Route::get('/services/{jasa}/stats', [ProviderServiceController::class, 'stats'])->name('services.stats');
+
+        Route::post('/availability', [ProviderServiceController::class, 'setLibur'])->name('availability');
+
+        Route::get('/portfolio', [ProviderServiceController::class, 'portfolioIndex'])->name('portfolio.index');
+        Route::post('/portfolio', [ProviderServiceController::class, 'portfolioStore'])
+            ->middleware('throttle:upload')
+            ->name('portfolio.store');
+        Route::delete('/portfolio/{portofolio}', [ProviderServiceController::class, 'portfolioDestroy'])->name('portfolio.destroy');
+    });
 
     // --- Penyedia Jasa: verifikasi & rekening pencairan ---
     Route::middleware('role:jasa')->group(function (): void {
@@ -125,4 +168,13 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
 
         Route::get('/bank-accounts', [AdminBankAccountController::class, 'index'])->name('bank-accounts.index');
         Route::post('/bank-accounts/{rekening}/verify', [AdminBankAccountController::class, 'verify'])->name('bank-accounts.verify');
+
+        Route::get('/services', [ServiceModerationController::class, 'index'])->name('services.index');
+        Route::post('/services/{jasa}/hide', [ServiceModerationController::class, 'hide'])->name('services.hide');
+        Route::post('/services/{jasa}/restore', [ServiceModerationController::class, 'restore'])->name('services.restore');
+
+        Route::get('/forbidden-services', [ForbiddenRuleController::class, 'index'])->name('forbidden.index');
+        Route::post('/forbidden-services', [ForbiddenRuleController::class, 'store'])->name('forbidden.store');
+        Route::patch('/forbidden-services/{layananTerlarang}', [ForbiddenRuleController::class, 'update'])->name('forbidden.update');
+        Route::delete('/forbidden-services/{layananTerlarang}', [ForbiddenRuleController::class, 'destroy'])->name('forbidden.destroy');
     });

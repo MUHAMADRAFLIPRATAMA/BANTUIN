@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Support\HasPublicId;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
@@ -37,6 +38,14 @@ class Kategori extends Model
             'urutan' => 'integer',
             'aktif' => 'boolean',
         ];
+    }
+
+    /**
+     * @return HasMany<Jasa, $this>
+     */
+    public function jasa(): HasMany
+    {
+        return $this->hasMany(Jasa::class, 'kategori_id');
     }
 
     protected static function booted(): void

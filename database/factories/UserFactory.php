@@ -6,6 +6,7 @@ namespace Database\Factories;
 
 use App\Enums\Role;
 use App\Enums\UserStatus;
+use App\Models\PenyediaProfil;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -45,7 +46,12 @@ class UserFactory extends Factory
         return $this->state(fn (): array => [
             'role_aktif' => Role::Jasa,
             'punya_peran_penyedia' => true,
-        ]);
+        ])->afterCreating(function (User $user): void {
+            PenyediaProfil::query()->firstOrCreate(
+                ['user_id' => $user->id],
+                ['nama_tampilan' => $user->nama],
+            );
+        });
     }
 
     public function suspended(): static

@@ -2,9 +2,20 @@
 
 declare(strict_types=1);
 
+use App\Enums\ServiceStatus;
+use App\Enums\VerificationStatus;
+use App\Models\JadwalJasa;
+use App\Models\Jasa;
+use App\Models\JasaArea;
+use App\Models\JasaFoto;
+use App\Models\Kategori;
+use App\Models\PenyediaProfil;
 use App\Models\TermsAcceptance;
 use App\Models\TermsVersion;
+use App\Models\TitikTemu;
 use App\Models\User;
+use App\Models\ZonaLayanan;
+use App\Support\Time;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -58,6 +69,66 @@ function makeProvider(array $attributes = []): User
     return $provider;
 }
 
+function makeService(User $provider, array $attributes = []): Jasa
+{
+    $profile = PenyediaProfil::query()->firstOrCreate(
+        ['user_id' => $provider->id],
+        ['nama_tampilan' => $provider->nama],
+    );
+
+    $profile->forceFill([
+        'status_verifikasi' => VerificationStatus::Terverifikasi,
+        'mode_libur' => false,
+    ])->save();
+
+    $kategori = Kategori::query()->first() ?? Kategori::create(['nama' => 'Umum', 'urutan' => 1]);
+
+    $jasa = Jasa::create(array_merge([
+        'penyedia_id' => $provider->id,
+        'kategori_id' => $kategori->id,
+        'judul' => 'Jasa Jilid Cepat',
+        'deskripsi' => 'Melayani jilid dan cetak tugas dengan cepat, rapi, dan tepat waktu.',
+        'harga' => 25000,
+        'satuan' => 'per_proyek',
+        'durasi_menit' => 60,
+        'status' => ServiceStatus::Aktif,
+    ], $attributes));
+
+    JasaFoto::create(['jasa_id' => $jasa->id, 'path' => 'services/'.$jasa->public_id.'/foto.jpg', 'urutan' => 0]);
+
+    JadwalJasa::create([
+        'jasa_id' => $jasa->id,
+        'hari' => Time::nowWib()->dayOfWeekIso,
+        'jam_mulai' => '08:00',
+        'jam_selesai' => '17:00',
+        'kuota' => 5,
+    ]);
+
+    $zona = ZonaLayanan::query()->first() ?? ZonaLayanan::create([
+        'nama' => 'Zona Uji',
+        'pusat_lat' => -6.2,
+        'pusat_lng' => 106.816666,
+        'radius_m' => 3000,
+        'aktif' => true,
+    ]);
+
+    $titik = TitikTemu::query()->where('zona_id', $zona->id)->first() ?? TitikTemu::create([
+        'zona_id' => $zona->id,
+        'nama' => 'Gerbang Uji',
+        'lat' => -6.196,
+        'lng' => 106.816666,
+        'aktif' => true,
+    ]);
+
+    JasaArea::create([
+        'jasa_id' => $jasa->id,
+        'zona_id' => $zona->id,
+        'titik_temu_id' => $titik->id,
+    ]);
+
+    return $jasa;
+}
+
 function makeAdmin(): User
 {
     return User::factory()->admin()->create();
@@ -74,4 +145,38 @@ function validRegistrationPayload(TermsVersion $version): array
         'terms_version_id' => $version->public_id,
         'setuju' => true,
     ];
+}
+
+function verifyProvider(User $provider): void
+{
+    $profile = PenyediaProfil::query()->firstOrCreate(
+        ['user_id' => $provider->id],
+        ['nama_tampilan' => $provider->nama],
+    );
+
+    $profile->forceFill([
+        'status_verifikasi' => VerificationStatus::Terverifikasi,
+        'mode_libur' => false,
+    ])->save();
+}
+
+function servicePayload(Kategori $kategori, array $overrides = []): array
+{
+    return array_merge([
+        'kategori_id' => $kategori->public_id,
+        'judul' => 'Jasa Jilid Cepat',
+        'deskripsi' => 'Melayani jilid dan cetak tugas dengan cepat, rapi, dan tepat waktu.',
+        'harga' => 25000,
+        'satuan' => 'per_proyek',
+        'durasi_menit' => 60,
+        'jadwal' => [[
+            'hari' => Time::nowWib()->dayOfWeekIso,
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '17:00',
+            'kuota' => 5,
+        ]],
+        'opsi' => [
+            ['nama' => 'Biaya antar', 'harga_tambahan' => 5000],
+        ],
+    ], $overrides);
 }

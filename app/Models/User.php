@@ -150,6 +150,22 @@ class User extends Authenticatable
         return $this->hasMany(RiwayatStatusAkun::class, 'user_id');
     }
 
+    /**
+     * @return HasMany<Jasa, $this>
+     */
+    public function jasa(): HasMany
+    {
+        return $this->hasMany(Jasa::class, 'penyedia_id');
+    }
+
+    /**
+     * @return HasMany<Favorit, $this>
+     */
+    public function favorit(): HasMany
+    {
+        return $this->hasMany(Favorit::class, 'user_id');
+    }
+
     public function currentTokenId(): ?int
     {
         $token = $this->currentAccessToken();

@@ -25,6 +25,7 @@ class KategoriResource extends JsonResource
             'ikon' => $this->ikon,
             'urutan' => (int) $this->urutan,
             'aktif' => (bool) $this->aktif,
+            'jumlah_jasa' => (int) ($this->resource->getAttribute('jumlah_jasa') ?? 0),
         ];
     }
 }
