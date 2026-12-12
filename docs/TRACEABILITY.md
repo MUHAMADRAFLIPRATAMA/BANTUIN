@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 132 |
-| Status sebagian | 17 |
-| Status belum | 77 |
+| Status selesai | 164 |
+| Status sebagian | 21 |
+| Status belum | 41 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -165,26 +165,26 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-M11 | W | Pemberitahuan perubahan S&K melalui email dan banner dalam aplikasi minimal 7 hari sebelum berlaku. Sistem | belum | - | - |
 | FR-M12 | S | Ekspor bukti persetujuan S&K per pengguna dan per versi untuk keperluan sengketa atau permintaan otoritas. Admin | belum | - | - |
 | FR-M13 | W | Penutupan akun karena pelanggaran berat disertai penahanan saldo sampai kewajiban terhadap pembeli diselesaikan. Admin | belum | - | - |
-| FR-N01 | W | Widget Asisten KampusJasa tampil pada halaman publik dan area pengguna, dengan sapaan awal dan empat tombol topik cepat: cara pesan, pembayaran, pesanan saya, dan pengembalian dana. User, Jasa | belum | - | - |
-| FR-N02 | W | Menjawab pertanyaan dalam bahasa Indonesia dengan nada sopan dan panjang maksimal 120 kata per balasan. Sistem | belum | - | - |
-| FR-N03 | W | Mengenali maksud pertanyaan dan memetakannya ke kategori: pemesanan, pembayaran, pembatalan, pengembalian dana, kendala pesanan, verifikasi penyedia, S&K, dan akun. Sistem | belum | - | - |
-| FR-N04 | W | Menyertakan rujukan artikel knowledge base pada jawaban yang bersumber dari artikel, berupa judul dan tautan baca selengkapnya. Sistem | belum | - | - |
-| FR-N05 | W | Mengambil konteks pesanan milik pengguna yang sedang masuk (status, jadwal, nominal) hanya bila pertanyaan menyangkut pesanannya, dan tidak pernah menampilkan data pengguna lain. Sistem | belum | - | - |
-| FR-N06 | W | Menolak pertanyaan di luar lingkup platform, misalnya politik, medis, hukum, atau tugas kuliah, dengan kalimat sopan dan arahan ke topik yang dilayani. Sistem | belum | - | - |
-| FR-N07 | W | Guardrail wajib: tidak menjanjikan pengembalian dana, tidak menyebut nominal atau tanggal pasti hasil sengketa, dan tidak menyatakan keputusan seolah-olah sudah final. Sistem | belum | - | - |
-| FR-N08 | W | Menawarkan eskalasi ke admin setelah dua balasan yang tidak menyelesaikan masalah, atau segera ketika pengguna memintanya. Sistem | belum | - | - |
-| FR-N09 | W | Membuat tiket eskalasi berisi ringkasan percakapan, kategori masalah, nomor pesanan terkait, dan tingkat urgensi. Sistem | belum | - | - |
-| FR-N10 | W | Menampilkan transkrip lengkap kepada admin pada tiket eskalasi, sehingga pengguna tidak perlu mengulang cerita. Admin | belum | - | - |
-| FR-N11 | W | Menerima umpan balik jawaban berupa membantu atau tidak membantu beserta komentar opsional, disimpan per pesan. User, Jasa | belum | - | - |
-| FR-N12 | W | Admin mengelola artikel knowledge base: judul, kategori, isi, versi, status draf atau terbit, dan riwayat perubahan. Admin | belum | - | - |
-| FR-N13 | W | Admin meninjau daftar percakapan AI dengan penyaring skor keyakinan rendah, kejadian guardrail, dan eskalasi, serta menandai jawaban yang salah. Admin | belum | - | - |
-| FR-N14 | S | Admin dapat menonaktifkan topik tertentu sehingga pertanyaan pada topik itu langsung dieskalasi tanpa dijawab asisten. Admin | belum | - | - |
-| FR-N15 | W | Membatasi kuota percakapan per pengguna per hari dan memotong konteks menjadi 20 pesan terakhir bila percakapan memanjang. Sistem | belum | - | - |
-| FR-N16 | S | Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa | belum | - | - |
-| FR-N17 | W | Menampilkan pemberitahuan tetap pada widget bahwa pengguna berinteraksi dengan asisten AI, bukan manusia, beserta tombol Hubungi Admin. Sistem | belum | - | - |
-| FR-N18 | W | Mencatat metrik percakapan: jumlah sesi, tingkat penyelesaian tanpa eskalasi, waktu tanggap, biaya token, dan jumlah jawaban ditandai salah. Sistem | belum | - | - |
-| FR-N19 | W | Bila layanan model gagal atau waktu tanggap melebihi 8 detik, sistem menampilkan pesan gangguan, menawarkan eskalasi, dan mencatat insiden tanpa menampilkan galat mentah. Sistem | belum | - | - |
-| FR-N20 | W | Menyamarkan data pribadi berupa nomor telepon, nomor rekening, dan nomor induk mahasiswa sebelum teks dikirim ke penyedia model. Sistem | belum | - | - |
+| FR-N01 | W | Widget Asisten KampusJasa tampil pada halaman publik dan area pengguna, dengan sapaan awal dan empat tombol topik cepat: cara pesan, pembayaran, pesanan saya, dan pengembalian dana. User, Jasa | selesai | `app/Http/Controllers/Api/AiChatController.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N02 | W | Menjawab pertanyaan dalam bahasa Indonesia dengan nada sopan dan panjang maksimal 120 kata per balasan. Sistem | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N03 | W | Mengenali maksud pertanyaan dan memetakannya ke kategori: pemesanan, pembayaran, pembatalan, pengembalian dana, kendala pesanan, verifikasi penyedia, S&K, dan akun. Sistem | selesai | `app/Services/Ai/IntentClassifier.php` | `tests/Feature/Ai/AiEvaluationTest.php` |
+| FR-N04 | W | Menyertakan rujukan artikel knowledge base pada jawaban yang bersumber dari artikel, berupa judul dan tautan baca selengkapnya. Sistem | selesai | `app/Services/Ai/ArticleRetriever.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N05 | W | Mengambil konteks pesanan milik pengguna yang sedang masuk (status, jadwal, nominal) hanya bila pertanyaan menyangkut pesanannya, dan tidak pernah menampilkan data pengguna lain. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N06 | W | Menolak pertanyaan di luar lingkup platform, misalnya politik, medis, hukum, atau tugas kuliah, dengan kalimat sopan dan arahan ke topik yang dilayani. Sistem | selesai | `app/Services/Ai/IntentClassifier.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N07 | W | Guardrail wajib: tidak menjanjikan pengembalian dana, tidak menyebut nominal atau tanggal pasti hasil sengketa, dan tidak menyatakan keputusan seolah-olah sudah final. Sistem | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
+| FR-N08 | W | Menawarkan eskalasi ke admin setelah dua balasan yang tidak menyelesaikan masalah, atau segera ketika pengguna memintanya. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N09 | W | Membuat tiket eskalasi berisi ringkasan percakapan, kategori masalah, nomor pesanan terkait, dan tingkat urgensi. Sistem | selesai | `app/Services/Ai/AiEscalationService.php` | `tests/Feature/Ai/AiAdminTest.php` |
+| FR-N10 | W | Menampilkan transkrip lengkap kepada admin pada tiket eskalasi, sehingga pengguna tidak perlu mengulang cerita. Admin | selesai | `app/Http/Controllers/Api/Admin/AiController.php` | `tests/Feature/Ai/AiAdminTest.php` |
+| FR-N11 | W | Menerima umpan balik jawaban berupa membantu atau tidak membantu beserta komentar opsional, disimpan per pesan. User, Jasa | selesai | `app/Services/Ai/AiEscalationService.php` | `tests/Feature/Ai/AiAdminTest.php` |
+| FR-N12 | W | Admin mengelola artikel knowledge base: judul, kategori, isi, versi, status draf atau terbit, dan riwayat perubahan. Admin | selesai | `app/Services/Ai/AiKnowledgeService.php` | `tests/Feature/Ai/AiAdminTest.php` |
+| FR-N13 | W | Admin meninjau daftar percakapan AI dengan penyaring skor keyakinan rendah, kejadian guardrail, dan eskalasi, serta menandai jawaban yang salah. Admin | selesai | `app/Http/Controllers/Api/Admin/AiController.php` | `tests/Feature/Ai/AiAdminTest.php` |
+| FR-N14 | S | Admin dapat menonaktifkan topik tertentu sehingga pertanyaan pada topik itu langsung dieskalasi tanpa dijawab asisten. Admin | selesai | `app/Services/Ai/AiKnowledgeService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
+| FR-N15 | W | Membatasi kuota percakapan per pengguna per hari dan memotong konteks menjadi 20 pesan terakhir bila percakapan memanjang. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N16 | S | Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa | sebagian | `app/Models/AiConversation.php` | - |
+| FR-N17 | W | Menampilkan pemberitahuan tetap pada widget bahwa pengguna berinteraksi dengan asisten AI, bukan manusia, beserta tombol Hubungi Admin. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N18 | W | Mencatat metrik percakapan: jumlah sesi, tingkat penyelesaian tanpa eskalasi, waktu tanggap, biaya token, dan jumlah jawaban ditandai salah. Sistem | selesai | `app/Http/Controllers/Api/Admin/AiController.php` | `tests/Feature/Ai/AiAdminTest.php` |
+| FR-N19 | W | Bila layanan model gagal atau waktu tanggap melebihi 8 detik, sistem menampilkan pesan gangguan, menawarkan eskalasi, dan mencatat insiden tanpa menampilkan galat mentah. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| FR-N20 | W | Menyamarkan data pribadi berupa nomor telepon, nomor rekening, dan nomor induk mahasiswa sebelum teks dikirim ke penyedia model. Sistem | selesai | `app/Services/Ai/PiiMasker.php` | `tests/Unit/Ai/PiiMaskerTest.php` |
 
 ## Aturan Bisnis (BR)
 
@@ -211,14 +211,14 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | BR-18 | - | Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem. | belum | - | - |
 | BR-19 | - | Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia. | sebagian | `app/Services/ServiceManagementService.php` | - |
 | BR-20 | - | Tiga pelanggaran ringan dalam 90 hari dihitung sebagai satu pelanggaran sedang untuk keperluan sanksi. | selesai | `app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
-| BR-21 | - | Asisten AI tidak berwenang memutuskan pengembalian dana, sanksi, atau penutupan akun. Keputusan hanya dibuat admin. | belum | - | - |
-| BR-22 | - | Asisten AI tidak boleh menjanjikan nominal, tanggal pencairan, atau hasil akhir sengketa, sekalipun diminta berulang kali. | belum | - | - |
-| BR-23 | - | Percakapan dengan asisten tidak menggantikan kanal sengketa resmi. Pengajuan sengketa tetap melalui formulir pada detail pesanan. | belum | - | - |
-| BR-24 | - | Pengguna wajib diberi tahu bahwa ia berinteraksi dengan asisten AI, dan tombol menghubungi admin harus selalu tersedia. | belum | - | - |
-| BR-25 | - | Artikel knowledge base hanya dipakai sebagai rujukan setelah berstatus terbit dan ditinjau admin. | belum | - | - |
-| BR-26 | - | Jawaban yang bersumber dari artikel wajib menyertakan tautan artikel, agar pengguna dapat memeriksa sendiri. | belum | - | - |
-| BR-27 | - | Transkrip percakapan AI hanya dipakai untuk perbaikan kualitas dalam bentuk anonim dan agregat, tidak untuk promosi. | belum | - | - |
-| BR-28 | - | Asisten AI menolak permintaan mengubah status pesanan, menghapus ulasan, membuka data pengguna lain, atau mengubah data rekening. | belum | - | - |
+| BR-21 | - | Asisten AI tidak berwenang memutuskan pengembalian dana, sanksi, atau penutupan akun. Keputusan hanya dibuat admin. | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
+| BR-22 | - | Asisten AI tidak boleh menjanjikan nominal, tanggal pencairan, atau hasil akhir sengketa, sekalipun diminta berulang kali. | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
+| BR-23 | - | Percakapan dengan asisten tidak menggantikan kanal sengketa resmi. Pengajuan sengketa tetap melalui formulir pada detail pesanan. | selesai | `app/Http/Controllers/Api/DisputeController.php` | - |
+| BR-24 | - | Pengguna wajib diberi tahu bahwa ia berinteraksi dengan asisten AI, dan tombol menghubungi admin harus selalu tersedia. | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| BR-25 | - | Artikel knowledge base hanya dipakai sebagai rujukan setelah berstatus terbit dan ditinjau admin. | selesai | `app/Services/Ai/ArticleRetriever.php` | `tests/Feature/Ai/AiSecurityTest.php` |
+| BR-26 | - | Jawaban yang bersumber dari artikel wajib menyertakan tautan artikel, agar pengguna dapat memeriksa sendiri. | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
+| BR-27 | - | Transkrip percakapan AI hanya dipakai untuk perbaikan kualitas dalam bentuk anonim dan agregat, tidak untuk promosi. | sebagian | `app/Services/Ai/AiOrchestrator.php` | - |
+| BR-28 | - | Asisten AI menolak permintaan mengubah status pesanan, menghapus ulasan, membuka data pengguna lain, atau mengubah data rekening. | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
 
 ## Kebutuhan Non-Fungsional (NFR)
 
@@ -252,13 +252,13 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-25 | Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan | S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur. | sebagian | `app/Models/AuditLog.php`<br>`app/Services/AuditLogger.php` | `tests/Feature/AuditLogTest.php` |
 | NFR-26 | Kepatuhan Naskah S&K yang berlaku dapat ditampilkan ulang | persis seperti saat disetujui pengguna. Uji tampilan versi lama S&K. | belum | - | - |
 | NFR-27 | Lokalisasi Bahasa Indonesia, format Rupiah tanpa desimal, zona | waktu WIB, format tanggal dd-mm-yyyy. Pemeriksaan tampilan pada data uji. | sebagian | `app/Support/Rupiah.php`<br>`app/Support/Time.php` | - |
-| NFR-28 | Kinerja AI Balasan pertama asisten muncul dalam 5 detik pada | persentil 95, ditampilkan bertahap agar terasa responsif. Uji 50 pertanyaan pada lingkungan uji dan pengukuran waktu tanggap. | belum | - | - |
-| NFR-29 | Kualitas AI Pada set uji 100 pertanyaan berlabel, minimal 85 persen | jawaban dinilai benar oleh peninjau, dan tidak ada jawaban yang menjanjikan pengembalian dana. Uji evaluasi berlabel dan tinjauan manual dua penilai. | belum | - | - |
-| NFR-30 | Keselamatan AI Seluruh jawaban melewati guardrail, dan setiap | penolakan tercatat dengan alasan pada log. Uji coba 30 prompt penyerangan dan pemeriksaan log. | belum | - | - |
-| NFR-31 | Biaya AI Biaya model rata-rata tidak melebihi Rp150 per | percakapan, dengan peringatan otomatis pada 80 persen anggaran bulanan. Pemantauan biaya harian dan simulasi 1.000 percakapan. | belum | - | - |
-| NFR-32 | Privasi AI Data pribadi disamarkan sebelum dikirim ke penyedia | model, dan isi percakapan tidak dipakai melatih model pihak ketiga. Uji penyamaran dan pemeriksaan perjanjian penyedia. | belum | - | - |
-| NFR-33 | Ketergantungan | AI Penggantian penyedia model tidak mengubah skema data, alur eskalasi, maupun riwayat percakapan. Uji dengan adapter model tiruan kedua. | belum | - | - |
-| NFR-34 | Ketertelusuran | AI Setiap jawaban menyimpan versi prompt, nama model, artikel rujukan, dan skor keyakinan. Pemeriksaan tabel ai_message pada uji alur. | belum | - | - |
+| NFR-28 | Kinerja AI Balasan pertama asisten muncul dalam 5 detik pada | persentil 95, ditampilkan bertahap agar terasa responsif. Uji 50 pertanyaan pada lingkungan uji dan pengukuran waktu tanggap. | sebagian | `app/Services/Ai/AiOrchestrator.php` | - |
+| NFR-29 | Kualitas AI Pada set uji 100 pertanyaan berlabel, minimal 85 persen | jawaban dinilai benar oleh peninjau, dan tidak ada jawaban yang menjanjikan pengembalian dana. Uji evaluasi berlabel dan tinjauan manual dua penilai. | selesai | `app/Console/Commands/EvaluateAiAssistant.php` | `tests/Feature/Ai/AiEvaluationTest.php` |
+| NFR-30 | Keselamatan AI Seluruh jawaban melewati guardrail, dan setiap | penolakan tercatat dengan alasan pada log. Uji coba 30 prompt penyerangan dan pemeriksaan log. | selesai | `app/Console/Commands/EvaluateAiAssistant.php` | `tests/Feature/Ai/AiSecurityTest.php` |
+| NFR-31 | Biaya AI Biaya model rata-rata tidak melebihi Rp150 per | percakapan, dengan peringatan otomatis pada 80 persen anggaran bulanan. Pemantauan biaya harian dan simulasi 1.000 percakapan. | selesai | `app/Http/Controllers/Api/Admin/AiController.php` | - |
+| NFR-32 | Privasi AI Data pribadi disamarkan sebelum dikirim ke penyedia | model, dan isi percakapan tidak dipakai melatih model pihak ketiga. Uji penyamaran dan pemeriksaan perjanjian penyedia. | selesai | `app/Services/Ai/PiiMasker.php` | `tests/Feature/Ai/AiChatTest.php` |
+| NFR-33 | Ketergantungan | AI Penggantian penyedia model tidak mengubah skema data, alur eskalasi, maupun riwayat percakapan. Uji dengan adapter model tiruan kedua. | selesai | `app/Services/Llm/LlmManager.php` | - |
+| NFR-34 | Ketertelusuran | AI Setiap jawaban menyimpan versi prompt, nama model, artikel rujukan, dan skor keyakinan. Pemeriksaan tabel ai_message pada uji alur. | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
 | NFR-35 | Aksesibilitas AI Widget asisten dapat dioperasikan papan tombol dan | pembaca layar, dengan label ARIA dan urutan fokus yang benar. Uji papan tombol dan pemeriksaan axe. | belum | - | - |
-| NFR-36 | Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia; | pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing. | belum | - | - |
+| NFR-36 | Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia; | pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing. | sebagian | `app/Services/Ai/PromptBuilder.php` | - |
 

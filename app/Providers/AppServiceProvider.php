@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Contracts\PaymentGatewayInterface;
+use App\Services\Llm\Adapters\FakeLlmAdapter;
 use App\Services\Payment\GatewayManager;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PaymentGatewayInterface::class, function ($app) {
             return $app->make(GatewayManager::class)->default();
         });
+
+        $this->app->singleton(FakeLlmAdapter::class);
     }
 
     public function boot(): void

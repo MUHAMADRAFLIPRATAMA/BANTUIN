@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\PaymentMethod;
 use App\Enums\ServiceStatus;
 use App\Enums\VerificationStatus;
+use App\Models\AiKnowledgeArticle;
 use App\Models\JadwalJasa;
 use App\Models\Jasa;
 use App\Models\JasaArea;
@@ -259,4 +260,17 @@ function makeSelesaiOrder(User $user, User $provider, Jasa $jasa): Pesanan
     $orders->finishWork($pesanan->fresh(), $provider, UploadedFile::fake()->image('bukti.jpg'));
 
     return $pesanan->fresh();
+}
+
+function makeArticle(array $attributes = []): AiKnowledgeArticle
+{
+    return AiKnowledgeArticle::create(array_merge([
+        'judul' => 'Cara Memesan Jasa di KampusJasa',
+        'kategori' => 'pemesanan',
+        'isi_markdown' => 'Buka halaman detail jasa, pilih jadwal dan titik temu, lalu konfirmasi pesanan. Penyedia memiliki 15 menit untuk menerima pesanan.',
+        'versi' => 1,
+        'status' => 'terbit',
+        'ditinjau_pada' => now(),
+        'diterbitkan_pada' => now(),
+    ], $attributes));
 }

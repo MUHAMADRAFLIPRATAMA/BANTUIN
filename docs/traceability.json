@@ -1866,9 +1866,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Widget Asisten KampusJasa tampil pada halaman publik dan area pengguna, dengan sapaan awal dan empat tombol topik cepat: cara pesan, pembayaran, pesanan saya, dan pengembalian dana. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/AiChatController.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N02",
@@ -1876,9 +1880,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menjawab pertanyaan dalam bahasa Indonesia dengan nada sopan dan panjang maksimal 120 kata per balasan. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/GuardrailService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N03",
@@ -1886,9 +1894,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengenali maksud pertanyaan dan memetakannya ke kategori: pemesanan, pembayaran, pembatalan, pengembalian dana, kendala pesanan, verifikasi penyedia, S&K, dan akun. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/IntentClassifier.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiEvaluationTest.php"
+        ]
     },
     {
         "id": "FR-N04",
@@ -1896,9 +1908,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menyertakan rujukan artikel knowledge base pada jawaban yang bersumber dari artikel, berupa judul dan tautan baca selengkapnya. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/ArticleRetriever.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N05",
@@ -1906,9 +1922,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mengambil konteks pesanan milik pengguna yang sedang masuk (status, jadwal, nominal) hanya bila pertanyaan menyangkut pesanannya, dan tidak pernah menampilkan data pengguna lain. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N06",
@@ -1916,9 +1936,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menolak pertanyaan di luar lingkup platform, misalnya politik, medis, hukum, atau tugas kuliah, dengan kalimat sopan dan arahan ke topik yang dilayani. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/IntentClassifier.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N07",
@@ -1926,9 +1950,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Guardrail wajib: tidak menjanjikan pengembalian dana, tidak menyebut nominal atau tanggal pasti hasil sengketa, dan tidak menyatakan keputusan seolah-olah sudah final. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/GuardrailService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "FR-N08",
@@ -1936,9 +1964,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menawarkan eskalasi ke admin setelah dua balasan yang tidak menyelesaikan masalah, atau segera ketika pengguna memintanya. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N09",
@@ -1946,9 +1978,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Membuat tiket eskalasi berisi ringkasan percakapan, kategori masalah, nomor pesanan terkait, dan tingkat urgensi. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiEscalationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiAdminTest.php"
+        ]
     },
     {
         "id": "FR-N10",
@@ -1956,9 +1992,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menampilkan transkrip lengkap kepada admin pada tiket eskalasi, sehingga pengguna tidak perlu mengulang cerita. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/AiController.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiAdminTest.php"
+        ]
     },
     {
         "id": "FR-N11",
@@ -1966,9 +2006,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menerima umpan balik jawaban berupa membantu atau tidak membantu beserta komentar opsional, disimpan per pesan. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiEscalationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiAdminTest.php"
+        ]
     },
     {
         "id": "FR-N12",
@@ -1976,9 +2020,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin mengelola artikel knowledge base: judul, kategori, isi, versi, status draf atau terbit, dan riwayat perubahan. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiKnowledgeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiAdminTest.php"
+        ]
     },
     {
         "id": "FR-N13",
@@ -1986,9 +2034,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin meninjau daftar percakapan AI dengan penyaring skor keyakinan rendah, kejadian guardrail, dan eskalasi, serta menandai jawaban yang salah. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/AiController.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiAdminTest.php"
+        ]
     },
     {
         "id": "FR-N14",
@@ -1996,9 +2048,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Admin dapat menonaktifkan topik tertentu sehingga pertanyaan pada topik itu langsung dieskalasi tanpa dijawab asisten. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiKnowledgeService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "FR-N15",
@@ -2006,9 +2062,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Membatasi kuota percakapan per pengguna per hari dan memotong konteks menjadi 20 pesan terakhir bila percakapan memanjang. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N16",
@@ -2016,8 +2076,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Models/AiConversation.php"
+        ],
         "tes": []
     },
     {
@@ -2026,9 +2088,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menampilkan pemberitahuan tetap pada widget bahwa pengguna berinteraksi dengan asisten AI, bukan manusia, beserta tombol Hubungi Admin. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N18",
@@ -2036,9 +2102,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Mencatat metrik percakapan: jumlah sesi, tingkat penyelesaian tanpa eskalasi, waktu tanggap, biaya token, dan jumlah jawaban ditandai salah. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/AiController.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiAdminTest.php"
+        ]
     },
     {
         "id": "FR-N19",
@@ -2046,9 +2116,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Bila layanan model gagal atau waktu tanggap melebihi 8 detik, sistem menampilkan pesan gangguan, menawarkan eskalasi, dan mencatat insiden tanpa menampilkan galat mentah. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "FR-N20",
@@ -2056,9 +2130,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Menyamarkan data pribadi berupa nomor telepon, nomor rekening, dan nomor induk mahasiswa sebelum teks dikirim ke penyedia model. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/PiiMasker.php"
+        ],
+        "tes": [
+            "tests/Unit/Ai/PiiMaskerTest.php"
+        ]
     },
     {
         "id": "BR-01",
@@ -2328,9 +2406,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Asisten AI tidak berwenang memutuskan pengembalian dana, sanksi, atau penutupan akun. Keputusan hanya dibuat admin.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/GuardrailService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "BR-22",
@@ -2338,9 +2420,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Asisten AI tidak boleh menjanjikan nominal, tanggal pencairan, atau hasil akhir sengketa, sekalipun diminta berulang kali.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/GuardrailService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "BR-23",
@@ -2348,8 +2434,10 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Percakapan dengan asisten tidak menggantikan kanal sengketa resmi. Pengajuan sengketa tetap melalui formulir pada detail pesanan.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/DisputeController.php"
+        ],
         "tes": []
     },
     {
@@ -2358,9 +2446,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pengguna wajib diberi tahu bahwa ia berinteraksi dengan asisten AI, dan tombol menghubungi admin harus selalu tersedia.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "BR-25",
@@ -2368,9 +2460,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Artikel knowledge base hanya dipakai sebagai rujukan setelah berstatus terbit dan ditinjau admin.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/ArticleRetriever.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "BR-26",
@@ -2378,9 +2474,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Jawaban yang bersumber dari artikel wajib menyertakan tautan artikel, agar pengguna dapat memeriksa sendiri.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "BR-27",
@@ -2388,8 +2488,10 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Transkrip percakapan AI hanya dipakai untuk perbaikan kualitas dalam bentuk anonim dan agregat, tidak untuk promosi.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
         "tes": []
     },
     {
@@ -2398,9 +2500,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Asisten AI menolak permintaan mengubah status pesanan, menghapus ulasan, membuka data pengguna lain, atau mengubah data rekening.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/GuardrailService.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "NFR-01",
@@ -2739,8 +2845,10 @@
         "prioritas": null,
         "kategori": "Kinerja AI Balasan pertama asisten muncul dalam 5 detik pada",
         "ringkasan": "persentil 95, ditampilkan bertahap agar terasa responsif. Uji 50 pertanyaan pada lingkungan uji dan pengukuran waktu tanggap.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
         "tes": []
     },
     {
@@ -2749,9 +2857,13 @@
         "prioritas": null,
         "kategori": "Kualitas AI Pada set uji 100 pertanyaan berlabel, minimal 85 persen",
         "ringkasan": "jawaban dinilai benar oleh peninjau, dan tidak ada jawaban yang menjanjikan pengembalian dana. Uji evaluasi berlabel dan tinjauan manual dua penilai.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Console/Commands/EvaluateAiAssistant.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiEvaluationTest.php"
+        ]
     },
     {
         "id": "NFR-30",
@@ -2759,9 +2871,13 @@
         "prioritas": null,
         "kategori": "Keselamatan AI Seluruh jawaban melewati guardrail, dan setiap",
         "ringkasan": "penolakan tercatat dengan alasan pada log. Uji coba 30 prompt penyerangan dan pemeriksaan log.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Console/Commands/EvaluateAiAssistant.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiSecurityTest.php"
+        ]
     },
     {
         "id": "NFR-31",
@@ -2769,8 +2885,10 @@
         "prioritas": null,
         "kategori": "Biaya AI Biaya model rata-rata tidak melebihi Rp150 per",
         "ringkasan": "percakapan, dengan peringatan otomatis pada 80 persen anggaran bulanan. Pemantauan biaya harian dan simulasi 1.000 percakapan.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/AiController.php"
+        ],
         "tes": []
     },
     {
@@ -2779,9 +2897,13 @@
         "prioritas": null,
         "kategori": "Privasi AI Data pribadi disamarkan sebelum dikirim ke penyedia",
         "ringkasan": "model, dan isi percakapan tidak dipakai melatih model pihak ketiga. Uji penyamaran dan pemeriksaan perjanjian penyedia.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/PiiMasker.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "NFR-33",
@@ -2789,8 +2911,10 @@
         "prioritas": null,
         "kategori": "Ketergantungan",
         "ringkasan": "AI Penggantian penyedia model tidak mengubah skema data, alur eskalasi, maupun riwayat percakapan. Uji dengan adapter model tiruan kedua.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Llm/LlmManager.php"
+        ],
         "tes": []
     },
     {
@@ -2799,9 +2923,13 @@
         "prioritas": null,
         "kategori": "Ketertelusuran",
         "ringkasan": "AI Setiap jawaban menyimpan versi prompt, nama model, artikel rujukan, dan skor keyakinan. Pemeriksaan tabel ai_message pada uji alur.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Ai/AiOrchestrator.php"
+        ],
+        "tes": [
+            "tests/Feature/Ai/AiChatTest.php"
+        ]
     },
     {
         "id": "NFR-35",
@@ -2819,8 +2947,10 @@
         "prioritas": null,
         "kategori": "Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia;",
         "ringkasan": "pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/Ai/PromptBuilder.php"
+        ],
         "tes": []
     }
 ]

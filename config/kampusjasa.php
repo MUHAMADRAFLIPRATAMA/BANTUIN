@@ -132,6 +132,7 @@ return [
 
     'ai' => [
         'provider' => env('LLM_PROVIDER', 'fake'),
+        'fake_scenario' => env('LLM_FAKE_SCENARIO', 'normal'),
         'timeout_seconds' => (int) env('LLM_TIMEOUT_SECONDS', 8),
         'max_answer_words' => 120,
         'daily_conversation_quota' => (int) env('AI_DAILY_CONVERSATION_QUOTA', 20),

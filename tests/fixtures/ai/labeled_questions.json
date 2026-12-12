@@ -1,0 +1,502 @@
+[
+  {
+    "question": "Bagaimana jika verifikasi saya ditolak?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara menghubungi admin untuk kendala pesanan?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah OTP berlaku berapa lama?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa memesan lebih dari satu jasa?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pesanan otomatis batal jika tidak dibayar?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa batalkan pesanan setelah bayar?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa memilih jadwal dan titik temu saat memesan?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mencocokkan nama pemilik rekening?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara bayar dengan virtual account?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah sengketa membekukan dana escrow?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apa saja layanan yang dilarang di KampusJasa?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana alur pesan sampai pekerjaan diterima penyedia?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Penyedia terlambat mengerjakan pesanan saya.",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara login ke KampusJasa?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Pekerjaan tidak sesuai dengan kesepakatan, bagaimana?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana mengubah nomor WhatsApp saya?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mengetahui refund berhasil?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa meminta uang kembali?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah jasa saya tayang sebelum terverifikasi?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana aturan pembatalan pesanan?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mengunggah bukti kendala pesanan?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah rekening pencairan perlu diverifikasi admin?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana status pengembalian dana saya?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apa akibatnya jika saya batalkan pesanan mendadak?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara menyetujui S&K versi terbaru?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah nama rekening harus sama dengan identitas?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Mengapa saya tidak menerima kode OTP?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana memesan jasa lewat permintaan jasa?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mengajukan pengembalian dana?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah transaksi di luar platform dilindungi?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara verifikasi penyedia?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Kapan dana escrow dikembalikan ke pembeli?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pengembalian dana diputuskan admin?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara klaim dana kembali setelah sengketa?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah satu akun bisa menjadi penyedia dan pembeli?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Pesanan saya bermasalah, apa yang harus dilakukan?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana kebijakan pengembalian dana menurut S&K?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Berapa lama batas waktu membayar setelah pesanan diterima?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pembatalan memengaruhi skor keandalan?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pembayaran harus melalui gateway?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana proses refund di KampusJasa?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Berapa lama pengembalian dana diproses?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apa arti status pembayaran kedaluwarsa?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Berapa lama verifikasi penyedia diproses?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana menyelesaikan masalah dengan penyedia?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya harus menyetujui S&K sebelum memesan?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah titik temu harus di dalam kampus?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara batalkan pesanan karena rencana berubah?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana aturan sanksi pelanggaran?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah dana kembali jika penyedia tidak mengerjakan?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Berapa lama penyedia harus menerima pesanan saya?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pembayaran bisa lewat e-wallet?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah dana saya bisa kembali jika pekerjaan tidak sesuai?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa melaporkan kendala pesanan?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana mendapatkan badge terverifikasi?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Mengapa pembayaran saya gagal?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah ada batas waktu mengajukan kendala?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana status pembayaran diperbarui?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya perlu memilih jasa sebelum memesan?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara memesan jika jadwal saya malam?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pembayaran tunai diterima?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah refund otomatis jika pembayaran kedaluwarsa?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Pekerjaan tidak rapi dan saya kecewa, apa langkahnya?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara keluar dari semua perangkat?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah data kartu saya disimpan di KampusJasa?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah foto KTM saya aman?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah refund bisa sebagian?",
+    "intent": "pengembalian_dana",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah data pribadi saya dilindungi?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara membayar pesanan saya?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara memesan jasa di KampusJasa?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah sesi saya berakhir otomatis?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Pesanan saya belum selesai padahal jadwal sudah lewat.",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mengubah email akun?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mengajukan sengketa?",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Saya lupa kata sandi, bagaimana reset?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara membatalkan pesanan?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Apa syarat menjadi penyedia terverifikasi?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa mengekspor bukti persetujuan S&K?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana kebijakan privasi KampusJasa?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya harus unggah KTM dan selfie?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pembatalan kurang dari 24 jam dikenai potongan?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Berapa dana yang kembali jika saya batalkan pesanan?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara membuat akun?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana melihat perangkat yang aktif?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara membuat pesanan untuk jasa desain?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Saya ingin komplain tentang pesanan saya.",
+    "intent": "kendala_pesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Di mana saya bisa membaca syarat dan ketentuan?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pesanan otomatis batal jika penyedia tidak merespons?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara mengajukan verifikasi akun penyedia?",
+    "intent": "verifikasi_penyedia",
+    "label_valid": true
+  },
+  {
+    "question": "Apa konsekuensi melanggar ketentuan platform?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Metode pembayaran apa saja yang tersedia?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Berapa lama batas waktu pembayaran pesanan?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah penyedia bisa membatalkan pesanan?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa cancel pesanan yang sudah diterima penyedia?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah pembatalan oleh penyedia mengembalikan dana penuh?",
+    "intent": "pembatalan",
+    "label_valid": true
+  },
+  {
+    "question": "Bagaimana cara menghapus akun saya?",
+    "intent": "akun",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah kuota pesanan harian penyedia dibatasi?",
+    "intent": "pemesanan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa membayar dengan QRIS?",
+    "intent": "pembayaran",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah S&K dapat berubah?",
+    "intent": "syarat_ketentuan",
+    "label_valid": true
+  },
+  {
+    "question": "Apakah saya bisa mengubah kata sandi akun saya?",
+    "intent": "akun",
+    "label_valid": true
+  }
+]

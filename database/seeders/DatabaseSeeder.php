@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             ZoneSeeder::class,
             ForbiddenServiceSeeder::class,
+            AiPromptSeeder::class,
+            AiKnowledgeSeeder::class,
         ]);
     }
 }

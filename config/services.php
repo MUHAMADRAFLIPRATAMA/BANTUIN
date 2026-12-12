@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 return [
 
+    'llm' => [
+        'base_url' => env('LLM_BASE_URL'),
+        'key' => env('LLM_API_KEY'),
+        'model' => env('LLM_MODEL'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\Admin\AiController as AdminAiController;
 use App\Http\Controllers\Api\Admin\AppealController as AdminAppealController;
 use App\Http\Controllers\Api\Admin\BankAccountController as AdminBankAccountController;
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\Api\Admin\UserModerationController;
 use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
 use App\Http\Controllers\Api\Admin\ViolationController as AdminViolationController;
 use App\Http\Controllers\Api\Admin\ZoneController as AdminZoneController;
+use App\Http\Controllers\Api\AiChatController;
 use App\Http\Controllers\Api\AppealController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BankAccountController;
@@ -183,6 +185,19 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
     Route::post('/appeals', [AppealController::class, 'store'])->name('api.appeals.store');
     Route::get('/appeals/mine', [AppealController::class, 'mine'])->name('api.appeals.mine');
 
+    // --- Asisten AI (Modul N) ---
+    Route::post('/ai/chat', [AiChatController::class, 'chat'])
+        ->middleware('throttle:ai-chat')
+        ->name('api.ai.chat');
+    Route::post('/ai/escalate', [AiChatController::class, 'escalate'])
+        ->middleware('throttle:ai-chat')
+        ->name('api.ai.escalate');
+    Route::post('/ai/feedback', [AiChatController::class, 'feedback'])
+        ->middleware('throttle:ai-chat')
+        ->name('api.ai.feedback');
+    Route::get('/ai/conversations', [AiChatController::class, 'conversations'])->name('api.ai.conversations');
+    Route::get('/ai/conversations/{aiConversation}', [AiChatController::class, 'show'])->name('api.ai.conversations.show');
+
     // --- Penyedia Jasa: kelola jasa & portofolio ---
     Route::middleware('role:jasa')->prefix('provider')->name('api.provider.')->group(function (): void {
         Route::get('/services', [ProviderServiceController::class, 'index'])->name('services.index');
@@ -316,4 +331,18 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
 
         Route::get('/appeals', [AdminAppealController::class, 'index'])->name('appeals.index');
         Route::post('/appeals/{banding}/decide', [AdminAppealController::class, 'decide'])->name('appeals.decide');
+
+        // --- AI CS admin ---
+        Route::get('/ai/articles', [AdminAiController::class, 'articles'])->name('ai.articles.index');
+        Route::post('/ai/articles', [AdminAiController::class, 'storeArticle'])->name('ai.articles.store');
+        Route::patch('/ai/articles/{article}', [AdminAiController::class, 'updateArticle'])->name('ai.articles.update');
+        Route::post('/ai/articles/{article}/publish', [AdminAiController::class, 'publishArticle'])->name('ai.articles.publish');
+        Route::get('/ai/review', [AdminAiController::class, 'review'])->name('ai.review');
+        Route::post('/ai/messages/{message}/flag', [AdminAiController::class, 'flagMessage'])->name('ai.messages.flag');
+        Route::get('/ai/topics', [AdminAiController::class, 'topics'])->name('ai.topics.index');
+        Route::post('/ai/topics', [AdminAiController::class, 'setTopic'])->name('ai.topics.store');
+        Route::get('/ai/escalations', [AdminAiController::class, 'escalations'])->name('ai.escalations.index');
+        Route::get('/ai/escalations/{escalation}', [AdminAiController::class, 'showEscalation'])->name('ai.escalations.show');
+        Route::post('/ai/escalations/{escalation}/status', [AdminAiController::class, 'updateEscalation'])->name('ai.escalations.status');
+        Route::get('/ai/metrics', [AdminAiController::class, 'metrics'])->name('ai.metrics');
     });
