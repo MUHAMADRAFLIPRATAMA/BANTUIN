@@ -204,6 +204,22 @@ class Pesanan extends Model
         return $this->hasMany(Refund::class, 'pesanan_id');
     }
 
+    /**
+     * @return HasOne<Percakapan, $this>
+     */
+    public function percakapan(): HasOne
+    {
+        return $this->hasOne(Percakapan::class, 'pesanan_id');
+    }
+
+    /**
+     * @return HasOne<Ulasan, $this>
+     */
+    public function ulasan(): HasOne
+    {
+        return $this->hasOne(Ulasan::class, 'pesanan_id');
+    }
+
     public function isParticipant(int $userId): bool
     {
         return $this->user_id === $userId || $this->penyedia_id === $userId;

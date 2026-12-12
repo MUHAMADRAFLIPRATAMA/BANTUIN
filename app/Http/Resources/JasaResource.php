@@ -70,6 +70,7 @@ class JasaResource extends JsonResource
             'jumlah_selesai' => $profile->jumlah_selesai,
             'skor_keandalan' => $profile->skor_keandalan,
             'mode_libur' => (bool) $profile->mode_libur,
+            'badge_teratas' => (float) $profile->rating_rata >= 4.5 && (int) $profile->jumlah_selesai >= 10,
         ];
     }
 }

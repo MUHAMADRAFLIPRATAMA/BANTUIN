@@ -21,6 +21,7 @@ final class VerificationService
     public function __construct(
         private readonly FileStorageService $files,
         private readonly AuditLogger $audit,
+        private readonly NotificationService $notifications,
     ) {}
 
     public function submit(User $user, UploadedFile $ktm, UploadedFile $selfie): Verifikasi
@@ -115,6 +116,13 @@ final class VerificationService
                 $admin,
             );
 
+            $this->notifications->notify(
+                $verifikasi->user,
+                'verifikasi',
+                'Verifikasi Disetujui',
+                'Akun penyedia Anda telah terverifikasi. Jasa Anda dapat ditayangkan.',
+            );
+
             return $verifikasi;
         });
     }
@@ -148,6 +156,13 @@ final class VerificationService
                 ['status' => 'menunggu'],
                 ['status' => 'ditolak', 'alasan' => $reason],
                 $admin,
+            );
+
+            $this->notifications->notify(
+                $verifikasi->user,
+                'verifikasi',
+                'Verifikasi Ditolak',
+                'Pengajuan verifikasi Anda ditolak. Alasan: '.$reason,
             );
 
             return $verifikasi;

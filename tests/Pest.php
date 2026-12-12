@@ -22,7 +22,9 @@ use App\Services\Payment\Adapters\SandboxGatewayAdapter;
 use App\Services\Payment\PaymentService;
 use App\Support\Time;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)
@@ -228,6 +230,20 @@ function makePaidOrder(User $user, Jasa $jasa): Pesanan
     $adapter->markPaid($transaksi->referensi_gateway);
     $payload = $adapter->signedWebhookPayload($transaksi->referensi_gateway, 'BERHASIL');
     $payments->handleWebhook('sandbox', $payload['headers'], $payload['body'], '127.0.0.1');
+
+    return $pesanan->fresh();
+}
+
+function completePaidOrder(User $user, User $provider, Jasa $jasa): Pesanan
+{
+    Storage::fake('local');
+
+    $pesanan = makePaidOrder($user, $jasa);
+    $orders = app(OrderService::class);
+
+    $orders->startWork($pesanan, $provider);
+    $orders->finishWork($pesanan->fresh(), $provider, UploadedFile::fake()->image('bukti.jpg'));
+    $orders->confirm($pesanan->fresh(), $user);
 
     return $pesanan->fresh();
 }

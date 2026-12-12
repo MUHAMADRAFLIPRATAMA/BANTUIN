@@ -166,6 +166,30 @@ class User extends Authenticatable
         return $this->hasMany(Favorit::class, 'user_id');
     }
 
+    /**
+     * @return HasMany<Notifikasi, $this>
+     */
+    public function notifikasi(): HasMany
+    {
+        return $this->hasMany(Notifikasi::class, 'user_id');
+    }
+
+    /**
+     * @return HasMany<PreferensiNotifikasi, $this>
+     */
+    public function preferensiNotifikasi(): HasMany
+    {
+        return $this->hasMany(PreferensiNotifikasi::class, 'user_id');
+    }
+
+    /**
+     * @return HasMany<Pesan, $this>
+     */
+    public function pesan(): HasMany
+    {
+        return $this->hasMany(Pesan::class, 'pengirim_id');
+    }
+
     public function currentTokenId(): ?int
     {
         $token = $this->currentAccessToken();

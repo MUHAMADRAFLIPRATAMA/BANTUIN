@@ -16,6 +16,7 @@ use App\Models\JadwalJasa;
 use App\Models\Jasa;
 use App\Models\JasaArea;
 use App\Models\Penawaran;
+use App\Models\PenyediaProfil;
 use App\Models\Pesanan;
 use App\Models\PesananFoto;
 use App\Models\PesananOpsi;
@@ -281,6 +282,10 @@ final class OrderService
             if ($pesanan->escrow()->exists()) {
                 $this->escrow->release($pesanan, $user);
             }
+
+            PenyediaProfil::query()
+                ->where('user_id', $pesanan->penyedia_id)
+                ->increment('jumlah_selesai');
 
             return $pesanan;
         });

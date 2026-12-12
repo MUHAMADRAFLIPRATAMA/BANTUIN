@@ -10,6 +10,7 @@ use App\Models\Pesanan;
 use App\Models\StatusPesananLog;
 use App\Models\User;
 use App\Services\AuditLogger;
+use App\Services\NotificationService;
 
 /**
  * Satu-satunya jalur perpindahan status pesanan (FR-F06). Setiap transisi
@@ -17,7 +18,10 @@ use App\Services\AuditLogger;
  */
 final class OrderStateMachine
 {
-    public function __construct(private readonly AuditLogger $audit) {}
+    public function __construct(
+        private readonly AuditLogger $audit,
+        private readonly NotificationService $notifications,
+    ) {}
 
     public function recordInitial(Pesanan $pesanan, ?User $actor, string $actorRole, ?string $note = null): void
     {
@@ -85,6 +89,22 @@ final class OrderStateMachine
             ['status' => $target->value, 'catatan' => $note],
             $actor,
         );
+
+        $pesanan->loadMissing(['user', 'penyedia']);
+
+        foreach ([$pesanan->user, $pesanan->penyedia] as $participant) {
+            if ($actor !== null && $participant->id === $actor->id) {
+                continue;
+            }
+
+            $this->notifications->notify(
+                $participant,
+                'pesanan_status',
+                'Status Pesanan Diperbarui',
+                'Pesanan '.$pesanan->kode.' kini berstatus '.$target->label().'.',
+                ['pesanan_id' => $pesanan->public_id, 'status' => $target->value],
+            );
+        }
 
         return $pesanan;
     }

@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController
 use App\Http\Controllers\Api\Admin\ForbiddenRuleController;
 use App\Http\Controllers\Api\Admin\PaymentAdminController;
 use App\Http\Controllers\Api\Admin\PayoutController as AdminPayoutController;
+use App\Http\Controllers\Api\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Api\Admin\ServiceModerationController;
 use App\Http\Controllers\Api\Admin\UserModerationController;
 use App\Http\Controllers\Api\Admin\VerificationController as AdminVerificationController;
@@ -15,9 +16,11 @@ use App\Http\Controllers\Api\Admin\ZoneController as AdminZoneController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BankAccountController;
 use App\Http\Controllers\Api\CatalogController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\PaymentController;
@@ -26,6 +29,7 @@ use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ProviderOfferController;
 use App\Http\Controllers\Api\ProviderServiceController;
 use App\Http\Controllers\Api\PublicCatalogController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ServiceRequestController;
 use App\Http\Controllers\Api\TermsController;
 use App\Http\Controllers\Api\VerificationController;
@@ -69,6 +73,7 @@ Route::get('/services', [PublicCatalogController::class, 'index'])->name('api.se
 Route::get('/services/suggestions', [PublicCatalogController::class, 'suggestions'])->name('api.services.suggestions');
 Route::get('/services/{jasa}', [PublicCatalogController::class, 'show'])->name('api.services.show');
 Route::get('/services/{jasa}/availability', [PublicCatalogController::class, 'availability'])->name('api.services.availability');
+Route::get('/services/{jasa}/reviews', [ReviewController::class, 'forJasa'])->name('api.services.reviews');
 Route::get('/providers/{user}', [PublicCatalogController::class, 'provider'])->name('api.providers.show');
 
 // --- Webhook gateway (tanpa auth, throttle ketat, tervalidasi tanda tangan) ---
@@ -138,6 +143,23 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         ->name('api.payments.create');
     Route::get('/orders/{pesanan}/payment', [PaymentController::class, 'status'])->name('api.payments.status');
 
+    // --- Percakapan, notifikasi, ulasan ---
+    Route::get('/orders/{pesanan}/conversation', [ChatController::class, 'conversation'])->name('api.chat.conversation');
+    Route::get('/orders/{pesanan}/messages', [ChatController::class, 'messages'])->name('api.chat.messages');
+    Route::post('/orders/{pesanan}/messages', [ChatController::class, 'store'])
+        ->middleware('throttle:upload')
+        ->name('api.chat.messages.store');
+
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('api.notifications.index');
+    Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount'])->name('api.notifications.unread');
+    Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('api.notifications.read-all');
+    Route::post('/notifications/{notifikasi}/read', [NotificationController::class, 'read'])->name('api.notifications.read');
+    Route::get('/notification-preferences', [NotificationController::class, 'preferences'])->name('api.notifications.preferences');
+    Route::put('/notification-preferences', [NotificationController::class, 'updatePreference'])->name('api.notifications.preferences.update');
+
+    Route::post('/orders/{pesanan}/review', [ReviewController::class, 'store'])->name('api.reviews.store');
+    Route::patch('/reviews/{ulasan}', [ReviewController::class, 'update'])->name('api.reviews.update');
+
     // --- Penyedia Jasa: kelola jasa & portofolio ---
     Route::middleware('role:jasa')->prefix('provider')->name('api.provider.')->group(function (): void {
         Route::get('/services', [ProviderServiceController::class, 'index'])->name('services.index');
@@ -183,6 +205,8 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         Route::post('/payouts', [PayoutController::class, 'store'])
             ->middleware('idempotent')
             ->name('payouts.store');
+
+        Route::post('/reviews/{ulasan}/reply', [ReviewController::class, 'reply'])->name('reviews.reply');
     });
 
     // --- Penyedia Jasa: verifikasi & rekening pencairan ---
@@ -253,4 +277,6 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
         Route::get('/payouts', [AdminPayoutController::class, 'index'])->name('payouts.index');
         Route::post('/payouts/{payout}/approve', [AdminPayoutController::class, 'approve'])->name('payouts.approve');
         Route::post('/payouts/{payout}/reject', [AdminPayoutController::class, 'reject'])->name('payouts.reject');
+
+        Route::post('/reviews/{ulasan}/hide', [AdminReviewController::class, 'hide'])->name('reviews.hide');
     });

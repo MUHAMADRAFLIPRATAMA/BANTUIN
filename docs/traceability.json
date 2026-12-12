@@ -1112,9 +1112,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Percakapan per pesanan yang hanya aktif setelah pesanan dibuat, untuk mencegah transaksi di luar platform. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Chat/ChatService.php"
+        ],
+        "tes": [
+            "tests/Feature/Chat/ChatTest.php"
+        ]
     },
     {
         "id": "FR-H02",
@@ -1122,9 +1126,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Mengirim gambar pada percakapan dengan ukuran maksimal 5 MB. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Chat/ChatService.php"
+        ],
+        "tes": [
+            "tests/Feature/Chat/ChatTest.php"
+        ]
     },
     {
         "id": "FR-H03",
@@ -1132,9 +1140,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Percakapan ditutup 7 hari setelah pesanan ditutup, riwayatnya tetap dapat dibaca. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/CloseStaleConversations.php"
+        ],
+        "tes": [
+            "tests/Feature/Chat/ChatTest.php"
+        ]
     },
     {
         "id": "FR-H04",
@@ -1142,9 +1154,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Notifikasi dalam aplikasi dengan penanda jumlah pesan belum dibaca. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/NotificationController.php"
+        ],
+        "tes": [
+            "tests/Feature/Notification/NotificationTest.php"
+        ]
     },
     {
         "id": "FR-H05",
@@ -1152,9 +1168,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Notifikasi email untuk perubahan status pesanan, status pembayaran, hasil verifikasi akun, dan keputusan sengketa. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/NotificationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Notification/NotificationTest.php"
+        ]
     },
     {
         "id": "FR-H06",
@@ -1162,8 +1182,10 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/NotificationService.php"
+        ],
         "tes": []
     },
     {
@@ -1172,9 +1194,13 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "Preferensi notifikasi per kanal dan per jenis kejadian. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/NotificationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Notification/NotificationTest.php"
+        ]
     },
     {
         "id": "FR-H08",
@@ -1192,9 +1218,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Deteksi nomor rekening, nomor telepon, atau ajakan bertransaksi di luar platform pada percakapan, disertai peringatan otomatis dan pencatatan pelanggaran. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Chat/ViolationService.php"
+        ],
+        "tes": [
+            "tests/Feature/Chat/ChatTest.php"
+        ]
     },
     {
         "id": "FR-I01",
@@ -1202,9 +1232,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Memberi rating 1 sampai 5 beserta ulasan tertulis setelah pesanan berstatus DITUTUP. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReviewService.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "FR-I02",
@@ -1212,9 +1246,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Ulasan dapat dilengkapi foto hasil pekerjaan dan tag penilaian seperti tepat waktu, rapi, dan ramah. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReviewService.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "FR-I03",
@@ -1222,9 +1260,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Penyedia dapat membalas setiap ulasan satu kali. Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReviewService.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "FR-I04",
@@ -1232,8 +1274,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Rating rata-rata dan jumlah ulasan tampil pada kartu jasa, profil penyedia, dan halaman pencarian. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/JasaResource.php"
+        ],
         "tes": []
     },
     {
@@ -1242,9 +1286,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Admin dapat menyembunyikan ulasan yang melanggar ketentuan dengan alasan yang tercatat. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/ReviewController.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "FR-I06",
@@ -1252,8 +1300,10 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "Badge Penyedia Teratas untuk rating minimal 4,5 dengan sekurangnya 10 pesanan selesai. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Resources/ProviderPublicResource.php"
+        ],
         "tes": []
     },
     {
@@ -1262,9 +1312,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Satu ulasan per pesanan, tidak dapat diubah setelah 24 jam sejak dikirim. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReviewService.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "FR-I08",
@@ -1272,9 +1326,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Ulasan hanya dapat dibuat untuk pesanan yang pembayarannya berhasil melalui gateway, sehingga reputasi tidak bisa dipalsukan. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReviewService.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "FR-J01",
@@ -2098,9 +2156,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/ReviewService.php"
+        ],
+        "tes": [
+            "tests/Feature/Review/ReviewTest.php"
+        ]
     },
     {
         "id": "BR-13",
@@ -2128,9 +2190,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Chat/ViolationDetector.php"
+        ],
+        "tes": [
+            "tests/Feature/Chat/ChatTest.php"
+        ]
     },
     {
         "id": "BR-16",

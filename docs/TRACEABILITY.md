@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 99 |
-| Status sebagian | 13 |
-| Status belum | 114 |
+| Status selesai | 116 |
+| Status sebagian | 14 |
+| Status belum | 96 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -104,23 +104,23 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-G16 | S | Menerbitkan kuitansi PDF per pesanan berisi nomor transaksi gateway, rincian biaya, dan komisi platform. User, Jasa | selesai | `app/Services/Payment/ReceiptService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | FR-G17 | W | Halaman status pembayaran yang menampilkan menunggu, berhasil, gagal, atau kedaluwarsa, diperbarui melalui webhook dan pengambilan berkala sebagai cadangan. Sistem | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | FR-G18 | W | Menolak pencairan ke rekening yang namanya tidak cocok dengan identitas penyedia, kecuali disetujui admin dengan catatan. Sistem | selesai | `app/Services/BankAccountService.php` | `tests/Feature/Verification/BankAccountTest.php` |
-| FR-H01 | W | Percakapan per pesanan yang hanya aktif setelah pesanan dibuat, untuk mencegah transaksi di luar platform. User, Jasa | belum | - | - |
-| FR-H02 | S | Mengirim gambar pada percakapan dengan ukuran maksimal 5 MB. User, Jasa | belum | - | - |
-| FR-H03 | S | Percakapan ditutup 7 hari setelah pesanan ditutup, riwayatnya tetap dapat dibaca. Sistem | belum | - | - |
-| FR-H04 | W | Notifikasi dalam aplikasi dengan penanda jumlah pesan belum dibaca. Semua | belum | - | - |
-| FR-H05 | W | Notifikasi email untuk perubahan status pesanan, status pembayaran, hasil verifikasi akun, dan keputusan sengketa. Sistem | belum | - | - |
-| FR-H06 | S | Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem | belum | - | - |
-| FR-H07 | B | Preferensi notifikasi per kanal dan per jenis kejadian. Semua | belum | - | - |
+| FR-H01 | W | Percakapan per pesanan yang hanya aktif setelah pesanan dibuat, untuk mencegah transaksi di luar platform. User, Jasa | selesai | `app/Services/Chat/ChatService.php` | `tests/Feature/Chat/ChatTest.php` |
+| FR-H02 | S | Mengirim gambar pada percakapan dengan ukuran maksimal 5 MB. User, Jasa | selesai | `app/Services/Chat/ChatService.php` | `tests/Feature/Chat/ChatTest.php` |
+| FR-H03 | S | Percakapan ditutup 7 hari setelah pesanan ditutup, riwayatnya tetap dapat dibaca. Sistem | selesai | `app/Jobs/CloseStaleConversations.php` | `tests/Feature/Chat/ChatTest.php` |
+| FR-H04 | W | Notifikasi dalam aplikasi dengan penanda jumlah pesan belum dibaca. Semua | selesai | `app/Http/Controllers/Api/NotificationController.php` | `tests/Feature/Notification/NotificationTest.php` |
+| FR-H05 | W | Notifikasi email untuk perubahan status pesanan, status pembayaran, hasil verifikasi akun, dan keputusan sengketa. Sistem | selesai | `app/Services/NotificationService.php` | `tests/Feature/Notification/NotificationTest.php` |
+| FR-H06 | S | Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem | sebagian | `app/Services/NotificationService.php` | - |
+| FR-H07 | B | Preferensi notifikasi per kanal dan per jenis kejadian. Semua | selesai | `app/Services/NotificationService.php` | `tests/Feature/Notification/NotificationTest.php` |
 | FR-H08 | S | Pelaporan percakapan yang mengandung spam atau pelecehan langsung ke antrean admin. User, Jasa | belum | - | - |
-| FR-H09 | W | Deteksi nomor rekening, nomor telepon, atau ajakan bertransaksi di luar platform pada percakapan, disertai peringatan otomatis dan pencatatan pelanggaran. Sistem | belum | - | - |
-| FR-I01 | W | Memberi rating 1 sampai 5 beserta ulasan tertulis setelah pesanan berstatus DITUTUP. User | belum | - | - |
-| FR-I02 | S | Ulasan dapat dilengkapi foto hasil pekerjaan dan tag penilaian seperti tepat waktu, rapi, dan ramah. User | belum | - | - |
-| FR-I03 | S | Penyedia dapat membalas setiap ulasan satu kali. Jasa | belum | - | - |
-| FR-I04 | W | Rating rata-rata dan jumlah ulasan tampil pada kartu jasa, profil penyedia, dan halaman pencarian. Sistem | belum | - | - |
-| FR-I05 | W | Admin dapat menyembunyikan ulasan yang melanggar ketentuan dengan alasan yang tercatat. Admin | belum | - | - |
-| FR-I06 | B | Badge Penyedia Teratas untuk rating minimal 4,5 dengan sekurangnya 10 pesanan selesai. Sistem | belum | - | - |
-| FR-I07 | W | Satu ulasan per pesanan, tidak dapat diubah setelah 24 jam sejak dikirim. Sistem | belum | - | - |
-| FR-I08 | W | Ulasan hanya dapat dibuat untuk pesanan yang pembayarannya berhasil melalui gateway, sehingga reputasi tidak bisa dipalsukan. Sistem | belum | - | - |
+| FR-H09 | W | Deteksi nomor rekening, nomor telepon, atau ajakan bertransaksi di luar platform pada percakapan, disertai peringatan otomatis dan pencatatan pelanggaran. Sistem | selesai | `app/Services/Chat/ViolationService.php` | `tests/Feature/Chat/ChatTest.php` |
+| FR-I01 | W | Memberi rating 1 sampai 5 beserta ulasan tertulis setelah pesanan berstatus DITUTUP. User | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
+| FR-I02 | S | Ulasan dapat dilengkapi foto hasil pekerjaan dan tag penilaian seperti tepat waktu, rapi, dan ramah. User | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
+| FR-I03 | S | Penyedia dapat membalas setiap ulasan satu kali. Jasa | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
+| FR-I04 | W | Rating rata-rata dan jumlah ulasan tampil pada kartu jasa, profil penyedia, dan halaman pencarian. Sistem | selesai | `app/Http/Resources/JasaResource.php` | - |
+| FR-I05 | W | Admin dapat menyembunyikan ulasan yang melanggar ketentuan dengan alasan yang tercatat. Admin | selesai | `app/Http/Controllers/Api/Admin/ReviewController.php` | `tests/Feature/Review/ReviewTest.php` |
+| FR-I06 | B | Badge Penyedia Teratas untuk rating minimal 4,5 dengan sekurangnya 10 pesanan selesai. Sistem | selesai | `app/Http/Resources/ProviderPublicResource.php` | - |
+| FR-I07 | W | Satu ulasan per pesanan, tidak dapat diubah setelah 24 jam sejak dikirim. Sistem | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
+| FR-I08 | W | Ulasan hanya dapat dibuat untuk pesanan yang pembayarannya berhasil melalui gateway, sehingga reputasi tidak bisa dipalsukan. Sistem | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
 | FR-J01 | W | Pengajuan sengketa oleh user atau penyedia pada pesanan aktif, dengan alasan kategori dan unggahan bukti. User, Jasa | belum | - | - |
 | FR-J02 | W | Sengketa membekukan dana escrow sampai ada keputusan admin. Sistem | belum | - | - |
 | FR-J03 | W | Admin melihat kronologi pesanan, percakapan, bukti, dan status transaksi gateway, lalu memutuskan pengembalian dana penuh, sebagian, atau pekerjaan dilanjutkan. Admin | belum | - | - |
@@ -202,10 +202,10 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | BR-09 | - | Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan. | selesai | `app/Services/Payment/PayoutService.php` | `tests/Feature/Payment/PayoutTest.php` |
 | BR-10 | - | Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang. | belum | - | - |
 | BR-11 | - | Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
-| BR-12 | - | Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam. | belum | - | - |
+| BR-12 | - | Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam. | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
 | BR-13 | - | Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana. | belum | - | - |
 | BR-14 | - | Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari. | belum | - | - |
-| BR-15 | - | Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran. | belum | - | - |
+| BR-15 | - | Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran. | selesai | `app/Services/Chat/ViolationDetector.php` | `tests/Feature/Chat/ChatTest.php` |
 | BR-16 | - | Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-17 | - | Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan. | belum | - | - |
 | BR-18 | - | Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem. | belum | - | - |

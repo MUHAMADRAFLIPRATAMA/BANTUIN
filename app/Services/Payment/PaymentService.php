@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\Escrow\EscrowService;
 use App\Services\Escrow\LedgerService;
+use App\Services\NotificationService;
 use App\Services\Orders\OrderStateMachine;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -32,6 +33,7 @@ final class PaymentService
         private readonly LedgerService $ledger,
         private readonly OrderStateMachine $state,
         private readonly AuditLogger $audit,
+        private readonly NotificationService $notifications,
     ) {}
 
     /**
@@ -236,6 +238,22 @@ final class PaymentService
     private function onPaid(TransaksiPembayaran $transaksi, Pesanan $pesanan): void
     {
         $this->escrow->hold($transaksi, $pesanan);
+
+        $this->notifications->notify(
+            $pesanan->user,
+            'pembayaran',
+            'Pembayaran Berhasil',
+            'Pembayaran pesanan '.$pesanan->kode.' berhasil. Dana ditahan pada escrow sampai pekerjaan selesai.',
+            ['pesanan_id' => $pesanan->public_id],
+        );
+
+        $this->notifications->notify(
+            $pesanan->penyedia,
+            'pembayaran',
+            'Pesanan Telah Dibayar',
+            'Pembeli telah membayar pesanan '.$pesanan->kode.' Silakan mulai mengerjakan sesuai jadwal.',
+            ['pesanan_id' => $pesanan->public_id],
+        );
 
         $pesanan->forceFill(['status_bayar' => PaymentStatus::Berhasil])->save();
 
