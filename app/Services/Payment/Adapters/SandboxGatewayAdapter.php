@@ -42,6 +42,10 @@ final class SandboxGatewayAdapter implements PaymentGatewayInterface
 
     public function createTransaction(Pesanan $pesanan, PaymentMethod $method, string $idempotencyKey): CreatedTransaction
     {
+        if ((bool) config('kampusjasa.payments.simulate_failure', false)) {
+            throw new BusinessException('Gateway sedang mengalami gangguan (simulasi).', 'GATEWAY_UNAVAILABLE', 502);
+        }
+
         $reference = 'SBX-'.strtoupper((string) Str::ulid());
         $expiresAt = CarbonImmutable::now()->addMinutes((int) config('kampusjasa.orders.payment_window_minutes', 60));
         $mdr = (int) round($pesanan->total * ((float) config('kampusjasa.payments.mdr_percent', 0.7) / 100));

@@ -30,6 +30,30 @@ final class RefundService
         private readonly AuditLogger $audit,
     ) {}
 
+    public function settleShortfall(Refund $refund, ?User $admin, ?string $note): Refund
+    {
+        if ($refund->kekurangan <= 0) {
+            return $refund;
+        }
+
+        return DB::transaction(function () use ($refund, $admin, $note): Refund {
+            $pesanan = $refund->pesanan;
+
+            $this->ledger->unblock(
+                $pesanan->penyedia_id,
+                (int) $refund->kekurangan,
+                $refund->public_id,
+                $note ?? 'Kekurangan refund diselesaikan admin.',
+            );
+
+            $refund->forceFill(['kekurangan' => 0])->save();
+
+            $this->audit->log('refund.tagihan_selesai', 'refund', $refund->id, null, ['catatan' => $note], $admin);
+
+            return $refund;
+        });
+    }
+
     public function refundOrder(
         Pesanan $pesanan,
         RefundType $jenis,

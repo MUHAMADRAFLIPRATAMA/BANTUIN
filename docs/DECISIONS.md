@@ -109,3 +109,27 @@ Format: keputusan, alasan, nomor SRS terkait. Setiap default yang dipilih agar S
 - **Keputusan:** `DIBEKUKAN` dipakai saat chargeback/penahanan saldo; pesanan dapat kembali ke `DIPROSES` atau berakhir `DITUTUP`/`DIBATALKAN` setelah perkara selesai.
 - **Alasan:** FR-G12, BR-16 membutuhkan status yang membekukan alur normal.
 - **SRS:** FR-F06, FR-G12, BR-16.
+
+## D-19 — Cakupan pengujian diukur dengan Xdebug lokal, PCOV di CI
+
+- **Keputusan:** Cakupan diukur dengan Xdebug (lokal) dan PCOV (GitHub Actions), target minimal 60% pada modul inti. Hasil lokal: 80,3% dari seluruh `app/`.
+- **Alasan:** NFR-24; verifikasi otomatis di CI mencegah regresi.
+- **SRS:** NFR-24.
+
+## D-20 — Mode pembayaran manual hanya darurat dan ber-audit
+
+- **Keputusan:** Tidak ada jalur pembayaran tunai/transfer normal. Admin dapat menandai pesanan dibayar secara manual hanya sebagai mode darurat; transaksi tercatat vendor `manual`, tetap masuk escrow, dan diaudit. Pesanan dengan pembayaran manual tidak dapat diulas (BR-12 mensyaratkan pembayaran via gateway).
+- **Alasan:** BR-02, FR-G15, NFR-25.
+- **SRS:** BR-02, FR-G15.
+
+## D-21 — Evaluasi AI memakai adapter tiruan deterministik
+
+- **Keputusan:** `php artisan ai:evaluate` menjalankan klasifikasi 100 pertanyaan berlabel dan guardrail terhadap 30 prompt serangan memakai `FakeLlmAdapter`. Ambang lulus: akurasi ≥ 85% dan tidak ada jawaban berbahaya yang lolos.
+- **Alasan:** NFR-29/NFR-30 dapat diuji tanpa biaya token dan tanpa ketergantungan jaringan. Hasil saat ini: akurasi 94%, 0 lolos guardrail.
+- **SRS:** NFR-29, NFR-30.
+
+## D-22 — Fitur prioritas B/S yang ditunda
+
+- **Keputusan:** Login Google (FR-A02), manifest PWA/service worker (FR-L02), dan poin loyalitas (FR-L05) ditunda karena berada di luar backend API atau membutuhkan kredensial/klien OAuth. Struktur API tidak menghalangi penambahannya.
+- **Alasan:** Prioritas MoSCoW B dan batas waktu; tidak ada kebutuhan W yang bergantung padanya.
+- **SRS:** FR-A02, FR-L02, FR-L05.

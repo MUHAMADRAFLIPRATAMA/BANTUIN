@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 return [
 
+    'whatsapp' => [
+        'driver' => env('WHATSAPP_DRIVER', 'log'),
+        'base_url' => env('WHATSAPP_BASE_URL'),
+        'key' => env('WHATSAPP_API_KEY'),
+    ],
+
     'llm' => [
         'base_url' => env('LLM_BASE_URL'),
         'key' => env('LLM_API_KEY'),

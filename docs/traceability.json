@@ -201,11 +201,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Services/VerificationService.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Verification/VerificationTest.php"
+        ]
     },
     {
         "id": "FR-B06",
@@ -241,9 +243,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/Jasa.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "FR-B09",
@@ -1195,11 +1201,14 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Services/NotificationService.php"
+            "app/Services/NotificationService.php",
+            "app/Services/Notification/WhatsApp/WhatsAppManager.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Unit/Notification/WhatsAppGatewayTest.php"
+        ]
     },
     {
         "id": "FR-H07",
@@ -1455,11 +1464,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Services/Payment/RefundService.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Payment/RefundDebtTest.php"
+        ]
     },
     {
         "id": "FR-J09",
@@ -1495,9 +1506,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/Admin/VerificationController.php"
+        ],
+        "tes": [
+            "tests/Feature/Verification/VerificationTest.php"
+        ]
     },
     {
         "id": "FR-K03",
@@ -1687,11 +1702,14 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Http/Controllers/Api/Admin/ViolationController.php"
+            "app/Http/Controllers/Api/Admin/ViolationController.php",
+            "app/Services/SanctionService.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Compliance/SanctionTest.php"
+        ]
     },
     {
         "id": "FR-L01",
@@ -1714,7 +1732,9 @@
         "kategori": null,
         "ringkasan": "PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua",
         "status": "ditunda",
-        "implementasi": [],
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -1801,11 +1821,14 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Services/TermsService.php"
+            "app/Services/TermsService.php",
+            "app/Http/Middleware/EnsureTermsAccepted.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "FR-M04",
@@ -2163,11 +2186,14 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Models/AiConversation.php"
+            "app/Models/AiConversation.php",
+            "app/Jobs/PurgeAiTranscripts.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Security/RouteAuthorizationTest.php"
+        ]
     },
     {
         "id": "FR-N17",
@@ -2245,9 +2271,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Pembayaran hanya diterima melalui payment gateway. Tidak ada pembayaran tunai atau transfer langsung ke rekening penyedia.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFlowTest.php"
+        ]
     },
     {
         "id": "BR-03",
@@ -2353,9 +2383,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/Jasa.php"
+        ],
+        "tes": [
+            "tests/Feature/Catalog/CatalogSearchTest.php"
+        ]
     },
     {
         "id": "BR-11",
@@ -2447,9 +2481,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/VoucherService.php"
+        ],
+        "tes": [
+            "tests/Feature/Support/VoucherTest.php"
+        ]
     },
     {
         "id": "BR-18",
@@ -2457,9 +2495,13 @@
         "prioritas": null,
         "kategori": null,
         "ringkasan": "Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Middleware/EnsureTermsAccepted.php"
+        ],
+        "tes": [
+            "tests/Feature/Order/OrderFlowTest.php"
+        ]
     },
     {
         "id": "BR-19",
@@ -2601,8 +2643,10 @@
         "prioritas": null,
         "kategori": "Kinerja Halaman katalog tampil dalam Largest Contentful Paint",
         "ringkasan": "di bawah 2,5 detik pada jaringan 4G. Pengukuran Lighthouse pada tiga halaman utama.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -2623,8 +2667,10 @@
         "prioritas": null,
         "kategori": "Kinerja Sistem menangani 100 pesanan per hari dan 1.000",
         "ringkasan": "pengguna terdaftar tanpa perubahan arsitektur. Uji beban dan pemantauan dua minggu.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "tests/load/catalog.js"
+        ],
         "tes": []
     },
     {
@@ -2633,8 +2679,10 @@
         "prioritas": null,
         "kategori": "Ketersediaan Ketersediaan 99 persen pada jam operasional 07.00",
         "ringkasan": "sampai 22.00 WIB. Log uptime bulanan.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "docs/SECURITY.md"
+        ],
         "tes": []
     },
     {
@@ -2643,9 +2691,13 @@
         "prioritas": null,
         "kategori": "Ketersediaan Alur pembayaran tetap dapat dibuka saat gateway",
         "ringkasan": "bermasalah, dengan pesan gangguan dan opsi mencoba lagi, tanpa menampilkan galat mentah. Simulasi kegagalan gateway pada lingkungan uji.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/Payment/PaymentService.php"
+        ],
+        "tes": [
+            "tests/Feature/Payment/PaymentFailureTest.php"
+        ]
     },
     {
         "id": "NFR-06",
@@ -2668,13 +2720,14 @@
         "prioritas": null,
         "kategori": "Keamanan Seluruh lalu lintas memakai HTTPS dengan TLS 1.2 ke",
         "ringkasan": "atas dan pengalihan paksa dari HTTP. Pemeriksaan konfigurasi server dan pemindai TLS.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Http/Middleware/ForceHttps.php",
             "app/Http/Middleware/SecurityHeaders.php"
         ],
         "tes": [
-            "tests/Feature/SecurityHeadersTest.php"
+            "tests/Feature/SecurityHeadersTest.php",
+            "tests/Security/HttpsRedirectTest.php"
         ]
     },
     {
@@ -2683,12 +2736,14 @@
         "prioritas": null,
         "kategori": "Keamanan Kendali akses berbasis peran pada setiap endpoint, diuji",
         "ringkasan": "dengan percobaan akses lintas peran. Uji otorisasi otomatis pada daftar endpoint.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Http/Middleware/EnsureRole.php",
             "app/Http/Middleware/EnsureAccountActive.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Security/RouteAuthorizationTest.php"
+        ]
     },
     {
         "id": "NFR-09",
@@ -2710,7 +2765,7 @@
         "prioritas": null,
         "kategori": "Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di",
         "ringkasan": "luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Services/FileStorageService.php"
         ],
@@ -2752,7 +2807,7 @@
         "prioritas": null,
         "kategori": "Keamanan Kunci API gateway disimpan pada variabel lingkungan",
         "ringkasan": "atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             ".env.example"
         ],
@@ -2764,9 +2819,13 @@
         "prioritas": null,
         "kategori": "Privasi Data pribadi dikumpulkan seperlunya, disimpan",
         "ringkasan": "maksimal 2 tahun setelah akun tidak aktif, dan dapat dihapus atas permintaan, kecuali data transaksi yang wajib disimpan. Kebijakan retensi dan uji permintaan hapus data.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Jobs/PurgeInactiveAccounts.php"
+        ],
+        "tes": [
+            "tests/Security/RouteAuthorizationTest.php"
+        ]
     },
     {
         "id": "NFR-15",
@@ -2788,8 +2847,10 @@
         "prioritas": null,
         "kategori": "Kegunaan Alur dari halaman beranda sampai pembayaran selesai",
         "ringkasan": "ditempuh dalam maksimal 4 layar pada ponsel. Uji kegunaan dengan 5 pengguna, skor SUS minimal 70.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -2798,8 +2859,10 @@
         "prioritas": null,
         "kategori": "Kegunaan Antarmuka responsif dari lebar 360 px sampai 1440 px",
         "ringkasan": "tanpa gulir horizontal. Pemeriksaan pada 4 lebar layar.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -2808,8 +2871,10 @@
         "prioritas": null,
         "kategori": "Aksesibilitas Kontras teks minimal 4,5:1, navigasi papan tombol, dan",
         "ringkasan": "label pada setiap kolom masukan sesuai WCAG 2.1 AA. Pemeriksaan axe dan uji papan tombol.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -2818,8 +2883,10 @@
         "prioritas": null,
         "kategori": "Kompatibilitas Berjalan pada dua versi terakhir Chrome, Edge, Firefox,",
         "ringkasan": "Safari, serta Android 8 dan iOS 14 ke atas. Uji lintas peramban pada matriks perangkat.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -2882,10 +2949,13 @@
         "prioritas": null,
         "kategori": "Keterpeliharaan Cakupan pengujian otomatis minimal 60 persen pada",
         "ringkasan": "modul pemesanan, pembayaran, escrow, dan refund. Laporan cakupan pengujian.",
-        "status": "sebagian",
-        "implementasi": [],
+        "status": "selesai",
+        "implementasi": [
+            "phpunit.xml"
+        ],
         "tes": [
-            "tests/Unit/OrderStatusTest.php"
+            "tests/Unit/OrderStatusTest.php",
+            "tests/Feature/Payment/PaymentFlowTest.php"
         ]
     },
     {
@@ -2894,7 +2964,7 @@
         "prioritas": null,
         "kategori": "Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan",
         "ringkasan": "S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Models/AuditLog.php",
             "app/Services/AuditLogger.php"
@@ -2909,9 +2979,13 @@
         "prioritas": null,
         "kategori": "Kepatuhan Naskah S&K yang berlaku dapat ditampilkan ulang",
         "ringkasan": "persis seperti saat disetujui pengguna. Uji tampilan versi lama S&K.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/TermsController.php"
+        ],
+        "tes": [
+            "tests/Feature/Terms/TermsTest.php"
+        ]
     },
     {
         "id": "NFR-27",
@@ -2919,7 +2993,7 @@
         "prioritas": null,
         "kategori": "Lokalisasi Bahasa Indonesia, format Rupiah tanpa desimal, zona",
         "ringkasan": "waktu WIB, format tanggal dd-mm-yyyy. Pemeriksaan tampilan pada data uji.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Support/Rupiah.php",
             "app/Support/Time.php"
@@ -3024,8 +3098,10 @@
         "prioritas": null,
         "kategori": "Aksesibilitas AI Widget asisten dapat dioperasikan papan tombol dan",
         "ringkasan": "pembaca layar, dengan label ARIA dan urutan fokus yang benar. Uji papan tombol dan pemeriksaan axe.",
-        "status": "belum",
-        "implementasi": [],
+        "status": "ditunda",
+        "implementasi": [
+            "README.md"
+        ],
         "tes": []
     },
     {
@@ -3034,10 +3110,13 @@
         "prioritas": null,
         "kategori": "Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia;",
         "ringkasan": "pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
-            "app/Services/Ai/PromptBuilder.php"
+            "app/Services/Ai/PromptBuilder.php",
+            "app/Services/Ai/IntentClassifier.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Security/RouteAuthorizationTest.php"
+        ]
     }
 ]

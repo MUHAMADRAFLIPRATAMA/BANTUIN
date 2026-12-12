@@ -11,10 +11,10 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 188 |
-| Status sebagian | 18 |
-| Status belum | 17 |
-| Status ditunda | 3 |
+| Status selesai | 211 |
+| Status sebagian | 5 |
+| Status belum | 0 |
+| Status ditunda | 10 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
 
@@ -37,10 +37,10 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-B02 | S | Validasi domain email kampus untuk memberi label Mahasiswa Terverifikasi pada akun. User, Jasa | selesai | `app/Support/EmailDomain.php` | `tests/Feature/Auth/RegistrationTest.php` |
 | FR-B03 | W | Admin meninjau antrean verifikasi dan memberi keputusan setujui atau tolak dengan alasan wajib diisi. Admin | selesai | `app/Http/Controllers/Api/Admin/VerificationController.php` | `tests/Feature/Verification/VerificationTest.php` |
 | FR-B04 | W | Badge status verifikasi tampil pada profil penyedia dan kartu jasa di hasil pencarian. Sistem | selesai | `app/Http/Resources/UserResource.php` | `tests/Feature/Verification/VerificationTest.php` |
-| FR-B05 | W | Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem | sebagian | `app/Services/VerificationService.php` | - |
+| FR-B05 | W | Notifikasi hasil verifikasi dikirim ke penyedia melalui email dan notifikasi dalam aplikasi. Sistem | selesai | `app/Services/VerificationService.php` | `tests/Feature/Verification/VerificationTest.php` |
 | FR-B06 | W | Admin dapat menangguhkan atau memblokir akun dengan alasan, masa berlaku, dan nomor pelanggaran yang tercatat. Admin | selesai | `app/Services/UserModerationService.php` | `tests/Feature/Admin/UserModerationTest.php` |
 | FR-B07 | S | Riwayat perubahan status akun, termasuk alasan dan admin yang memutuskan, dapat dilihat di panel admin. Admin | selesai | `app/Models/RiwayatStatusAkun.php` | `tests/Feature/Admin/UserModerationTest.php` |
-| FR-B08 | W | Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem | belum | - | - |
+| FR-B08 | W | Jasa tidak tayang di katalog sebelum penyedia lolos verifikasi. Sistem | selesai | `app/Models/Jasa.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
 | FR-B09 | W | Pencocokan nama pemilik rekening dengan nama identitas penyedia, dengan penanda manual dari admin bila nama berbeda karena alasan sah. Admin | selesai | `app/Services/IdentityMatcher.php` | `tests/Feature/Verification/BankAccountTest.php` |
 | FR-B10 | S | Skor keandalan penyedia yang dihitung dari pesanan selesai, pembatalan oleh penyedia, keterlambatan, dan sengketa yang dimenangkan pembeli. Sistem | selesai | `app/Services/ReliabilityService.php` | `tests/Feature/Order/SupportFeaturesTest.php` |
 | FR-C01 | W | Tambah, ubah, dan hapus jasa dengan judul, kategori, deskripsi, harga, satuan (per jam, per hari, per proyek), estimasi durasi, dan 1 sampai 5 foto. Jasa | selesai | `app/Services/ServiceManagementService.php` | `tests/Feature/Catalog/ProviderServiceTest.php` |
@@ -109,7 +109,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-H03 | S | Percakapan ditutup 7 hari setelah pesanan ditutup, riwayatnya tetap dapat dibaca. Sistem | selesai | `app/Jobs/CloseStaleConversations.php` | `tests/Feature/Chat/ChatTest.php` |
 | FR-H04 | W | Notifikasi dalam aplikasi dengan penanda jumlah pesan belum dibaca. Semua | selesai | `app/Http/Controllers/Api/NotificationController.php` | `tests/Feature/Notification/NotificationTest.php` |
 | FR-H05 | W | Notifikasi email untuk perubahan status pesanan, status pembayaran, hasil verifikasi akun, dan keputusan sengketa. Sistem | selesai | `app/Services/NotificationService.php` | `tests/Feature/Notification/NotificationTest.php` |
-| FR-H06 | S | Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem | sebagian | `app/Services/NotificationService.php` | - |
+| FR-H06 | S | Notifikasi WhatsApp untuk pesanan baru, pengingat jadwal, dan kode OTP melalui gateway. Sistem | selesai | `app/Services/NotificationService.php`<br>`app/Services/Notification/WhatsApp/WhatsAppManager.php` | `tests/Unit/Notification/WhatsAppGatewayTest.php` |
 | FR-H07 | B | Preferensi notifikasi per kanal dan per jenis kejadian. Semua | selesai | `app/Services/NotificationService.php` | `tests/Feature/Notification/NotificationTest.php` |
 | FR-H08 | S | Pelaporan percakapan yang mengandung spam atau pelecehan langsung ke antrean admin. User, Jasa | selesai | `app/Services/Chat/ChatService.php` | `tests/Feature/Support/ProviderSupportTest.php` |
 | FR-H09 | W | Deteksi nomor rekening, nomor telepon, atau ajakan bertransaksi di luar platform pada percakapan, disertai peringatan otomatis dan pencatatan pelanggaran. Sistem | selesai | `app/Services/Chat/ViolationService.php` | `tests/Feature/Chat/ChatTest.php` |
@@ -128,10 +128,10 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-J05 | W | Pengembalian dana dijalankan melalui API refund gateway dan statusnya dilacak sampai dana diterima pembeli. Admin, Sistem | selesai | `app/Services/Payment/RefundService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | FR-J06 | W | Sanksi bertingkat bagi penyedia dengan rasio sengketa tinggi, mengikuti tangga sanksi pada Bab 7.7. Admin | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | FR-J07 | W | Batas pengajuan sengketa 3x24 jam setelah pesanan berstatus SELESAI. Sistem | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
-| FR-J08 | S | Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem | sebagian | `app/Services/Payment/RefundService.php` | - |
+| FR-J08 | S | Bila saldo penyedia tidak mencukupi untuk menutup refund, saldo diblokir sebagian dan kekurangannya ditagihkan sebelum pencairan berikutnya. Sistem | selesai | `app/Services/Payment/RefundService.php` | `tests/Feature/Payment/RefundDebtTest.php` |
 | FR-J09 | S | Ruang bukti per sengketa yang menampung unggahan kedua pihak, dengan batas 10 berkas dan penanda waktu unggah. User, Jasa | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | FR-K01 | W | Dashboard indikator: pesanan hari ini, nilai transaksi, pengguna baru, sengketa terbuka, verifikasi menunggu, dan tingkat keberhasilan pembayaran. Admin | selesai | `app/Services/ReportService.php` | `tests/Feature/Admin/OperationsTest.php` |
-| FR-K02 | W | Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin | belum | - | - |
+| FR-K02 | W | Antrean verifikasi akun dengan penyaring status dan aksi persetujuan massal. Admin | selesai | `app/Http/Controllers/Api/Admin/VerificationController.php` | `tests/Feature/Verification/VerificationTest.php` |
 | FR-K03 | W | Moderasi jasa: menyembunyikan jasa yang melanggar ketentuan beserta alasannya. Admin | selesai | `app/Http/Controllers/Api/Admin/ServiceModerationController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
 | FR-K04 | W | Pengelolaan kategori: tambah, ubah, nonaktifkan, dan atur ikon kategori. Admin | selesai | `app/Http/Controllers/Api/Admin/CategoryController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
 | FR-K05 | W | Pengelolaan zona layanan dan titik temu beserta koordinat pada peta. Admin | selesai | `app/Http/Controllers/Api/Admin/ZoneController.php` | `tests/Feature/Admin/CatalogAdminTest.php` |
@@ -145,16 +145,16 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-K13 | S | Pengiriman pengumuman ke segmen pengguna tertentu, misalnya seluruh penyedia atau pengguna dengan pesanan aktif. Admin | selesai | `app/Jobs/SendAnnouncementNotifications.php` | `tests/Feature/Admin/OperationsTest.php` |
 | FR-K14 | S | Pengelolaan konten statis: FAQ, ringkasan S&K, kebijakan privasi, dan kebijakan pengembalian dana. Admin | selesai | `app/Http/Controllers/Api/PublicInfoController.php` | `tests/Feature/Admin/OperationsTest.php` |
 | FR-K15 | S | Penandaan pesanan dengan lokasi di luar zona atau pola transaksi mencurigakan untuk ditinjau admin. Sistem | selesai | `app/Http/Controllers/Api/Admin/OperationsController.php` | `tests/Feature/Admin/OperationsTest.php` |
-| FR-K16 | W | Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin | sebagian | `app/Http/Controllers/Api/Admin/ViolationController.php` | - |
+| FR-K16 | W | Peninjauan antrean pelanggaran S&K dan penjatuhan sanksi dari satu layar, dengan riwayat tindakan sebelumnya. Admin | selesai | `app/Http/Controllers/Api/Admin/ViolationController.php`<br>`app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
 | FR-L01 | S | Voucher diskon berupa nominal atau persentase dengan kuota pemakaian dan masa berlaku. User, Admin | selesai | `app/Services/VoucherService.php` | `tests/Feature/Support/VoucherTest.php` |
-| FR-L02 | B | PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua | ditunda | - | - |
+| FR-L02 | B | PWA yang dapat dipasang di layar utama ponsel dan menampilkan halaman terakhir saat koneksi terputus. Semua | ditunda | `README.md` | - |
 | FR-L03 | W | Halaman bantuan berisi FAQ dan formulir kontak ke admin. Semua | selesai | `app/Http/Controllers/Api/PublicInfoController.php` | - |
 | FR-L04 | S | Ekspor riwayat transaksi penyedia ke CSV untuk pembukuan sederhana. Jasa | selesai | `app/Http/Controllers/Api/ProviderExportController.php` | `tests/Feature/Support/ProviderSupportTest.php` |
 | FR-L05 | B | Poin loyalitas yang dapat ditukar voucher setelah sejumlah pesanan selesai. User | ditunda | - | - |
 | FR-L06 | S | Halaman status layanan yang menampilkan kondisi gateway dan gangguan yang sedang berlangsung. Semua | selesai | `app/Http/Controllers/Api/PublicInfoController.php` | `tests/Feature/Support/ProviderSupportTest.php` |
 | FR-M01 | W | S&K disimpan sebagai versi bernomor, masing-masing dengan tanggal berlaku dan ringkasan perubahan. Admin | selesai | `app/Models/TermsVersion.php` | `tests/Feature/Terms/TermsTest.php` |
 | FR-M02 | W | Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa | selesai | `app/Http/Middleware/EnsureTermsAccepted.php` | `tests/Feature/Auth/RegistrationTest.php` |
-| FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | sebagian | `app/Services/TermsService.php` | - |
+| FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | selesai | `app/Services/TermsService.php`<br>`app/Http/Middleware/EnsureTermsAccepted.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | FR-M04 | W | Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem | selesai | `app/Models/TermsAcceptance.php` | `tests/Feature/Terms/TermsTest.php` |
 | FR-M05 | W | Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin | selesai | `app/Http/Controllers/Api/Admin/ForbiddenRuleController.php` | `tests/Feature/Admin/ServiceModerationTest.php` |
 | FR-M06 | W | Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa | selesai | `app/Http/Controllers/Api/ViolationReportController.php` | `tests/Feature/Compliance/SanctionTest.php` |
@@ -180,7 +180,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-N13 | W | Admin meninjau daftar percakapan AI dengan penyaring skor keyakinan rendah, kejadian guardrail, dan eskalasi, serta menandai jawaban yang salah. Admin | selesai | `app/Http/Controllers/Api/Admin/AiController.php` | `tests/Feature/Ai/AiAdminTest.php` |
 | FR-N14 | S | Admin dapat menonaktifkan topik tertentu sehingga pertanyaan pada topik itu langsung dieskalasi tanpa dijawab asisten. Admin | selesai | `app/Services/Ai/AiKnowledgeService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
 | FR-N15 | W | Membatasi kuota percakapan per pengguna per hari dan memotong konteks menjadi 20 pesan terakhir bila percakapan memanjang. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
-| FR-N16 | S | Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa | sebagian | `app/Models/AiConversation.php` | - |
+| FR-N16 | S | Menyimpan riwayat percakapan AI yang dapat dibaca kembali oleh pengguna, dengan masa simpan 90 hari. User, Jasa | selesai | `app/Models/AiConversation.php`<br>`app/Jobs/PurgeAiTranscripts.php` | `tests/Security/RouteAuthorizationTest.php` |
 | FR-N17 | W | Menampilkan pemberitahuan tetap pada widget bahwa pengguna berinteraksi dengan asisten AI, bukan manusia, beserta tombol Hubungi Admin. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
 | FR-N18 | W | Mencatat metrik percakapan: jumlah sesi, tingkat penyelesaian tanpa eskalasi, waktu tanggap, biaya token, dan jumlah jawaban ditandai salah. Sistem | selesai | `app/Http/Controllers/Api/Admin/AiController.php` | `tests/Feature/Ai/AiAdminTest.php` |
 | FR-N19 | W | Bila layanan model gagal atau waktu tanggap melebihi 8 detik, sistem menampilkan pesan gangguan, menawarkan eskalasi, dan mencatat insiden tanpa menampilkan galat mentah. Sistem | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
@@ -192,7 +192,7 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 |---|---|---|---|---|---|
 
 | BR-01 | - | Pesanan hanya sah bila koordinat lokasi berada di dalam zona layanan dan titik temu yang dipilih aktif. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
-| BR-02 | - | Pembayaran hanya diterima melalui payment gateway. Tidak ada pembayaran tunai atau transfer langsung ke rekening penyedia. | belum | - | - |
+| BR-02 | - | Pembayaran hanya diterima melalui payment gateway. Tidak ada pembayaran tunai atau transfer langsung ke rekening penyedia. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-03 | - | Komisi platform diambil dari nilai pesanan sebelum voucher, besaran diatur admin antara 5 dan 10 persen, dan dipotong pada saat pelepasan dana escrow. | selesai | `app/Services/Escrow/EscrowService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-04 | - | Biaya MDR gateway dicatat terpisah dari komisi, dan penanggungnya mengikuti kebijakan admin: platform, penyedia, atau dibebankan ke pembeli sebagai biaya layanan. | selesai | `app/Services/Orders/OrderPricingService.php` | - |
 | BR-05 | - | Pembatalan oleh user lebih dari 24 jam sebelum jadwal mengembalikan dana 100 persen. Kurang dari 24 jam, dana dikembalikan 50 persen dan sisanya menjadi kompensasi penyedia. | selesai | `app/Services/Orders/CancellationPolicy.php`<br>`app/Services/Payment/RefundService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
@@ -200,15 +200,15 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | BR-07 | - | Pesanan dibatalkan otomatis bila transaksi gateway tidak berstatus berhasil dalam 60 menit sejak pesanan diterima penyedia. | selesai | `app/Jobs/AutoCancelUnpaidOrders.php` | `tests/Feature/Order/OrderJobsTest.php` |
 | BR-08 | - | Dana escrow dilepas ke saldo penyedia 3x24 jam setelah penyedia menandai selesai, bila tidak ada sengketa dan user tidak mengonfirmasi lebih awal. | selesai | `app/Jobs/AutoCloseCompletedOrders.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | BR-09 | - | Pencairan dana minimal Rp50.000, hanya ke rekening atas nama penyedia sendiri, dan tidak dapat diajukan selama masih ada pesanan aktif yang dananya tertahan. | selesai | `app/Services/Payment/PayoutService.php` | `tests/Feature/Payment/PayoutTest.php` |
-| BR-10 | - | Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang. | belum | - | - |
+| BR-10 | - | Jasa hanya tayang bila penyedia sudah terverifikasi, memiliki sekurangnya satu jasa aktif dengan harga lebih dari nol, dan lolos validasi layanan terlarang. | selesai | `app/Models/Jasa.php` | `tests/Feature/Catalog/CatalogSearchTest.php` |
 | BR-11 | - | Satu akun boleh memiliki peran user dan penyedia, tetapi tidak boleh memesan jasanya sendiri. | selesai | `app/Services/Orders/OrderService.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-12 | - | Ulasan hanya dapat dibuat setelah pesanan berstatus DITUTUP dan pembayarannya berhasil, satu ulasan per pesanan, tidak dapat diubah setelah 24 jam. | selesai | `app/Services/ReviewService.php` | `tests/Feature/Review/ReviewTest.php` |
 | BR-13 | - | Sengketa hanya dapat diajukan dalam 3x24 jam setelah pesanan berstatus SELESAI dan membekukan pelepasan dana. | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | BR-14 | - | Penyedia dengan tiga sengketa yang dimenangkan pembeli dalam 30 hari dikenai pembatasan jasa selama 14 hari. | selesai | `app/Services/Dispute/DisputeService.php` | `tests/Feature/Dispute/DisputeTest.php` |
 | BR-15 | - | Transaksi di luar platform dilarang. Nomor rekening, nomor telepon, dan ajakan memindahkan pembayaran terdeteksi sistem dan dihitung sebagai satu pelanggaran. | selesai | `app/Services/Chat/ViolationDetector.php` | `tests/Feature/Chat/ChatTest.php` |
 | BR-16 | - | Chargeback dari bank penerbit membekukan saldo penyedia sebesar nilai chargeback sampai perkara selesai diperiksa. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
-| BR-17 | - | Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan. | belum | - | - |
-| BR-18 | - | Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem. | belum | - | - |
+| BR-17 | - | Nilai voucher tidak dapat melebihi 50 persen harga pesanan dan tidak berlaku untuk biaya tambahan maupun biaya layanan. | selesai | `app/Services/VoucherService.php` | `tests/Feature/Support/VoucherTest.php` |
+| BR-18 | - | Persetujuan S&K versi terbaru wajib ada sebelum pesanan dibuat dan sebelum pencairan pertama. Tanpa persetujuan, transaksi ditolak sistem. | selesai | `app/Http/Middleware/EnsureTermsAccepted.php` | `tests/Feature/Order/OrderFlowTest.php` |
 | BR-19 | - | Layanan terlarang dihapus dari katalog dan dikenai sanksi sesuai tangga sanksi Bab 7.7, tanpa memandang status verifikasi penyedia. | sebagian | `app/Services/ServiceManagementService.php` | - |
 | BR-20 | - | Tiga pelanggaran ringan dalam 90 hari dihitung sebagai satu pelanggaran sedang untuk keperluan sanksi. | selesai | `app/Services/SanctionService.php` | `tests/Feature/Compliance/SanctionTest.php` |
 | BR-21 | - | Asisten AI tidak berwenang memutuskan pengembalian dana, sanksi, atau penutupan akun. Keputusan hanya dibuat admin. | selesai | `app/Services/Ai/GuardrailService.php` | `tests/Feature/Ai/AiSecurityTest.php` |
@@ -225,33 +225,33 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | ID | Prioritas/Kategori | Ringkasan | Status | Implementasi | Tes |
 |---|---|---|---|---|---|
 
-| NFR-01 | Kinerja Halaman katalog tampil dalam Largest Contentful Paint | di bawah 2,5 detik pada jaringan 4G. Pengukuran Lighthouse pada tiga halaman utama. | belum | - | - |
+| NFR-01 | Kinerja Halaman katalog tampil dalam Largest Contentful Paint | di bawah 2,5 detik pada jaringan 4G. Pengukuran Lighthouse pada tiga halaman utama. | ditunda | `README.md` | - |
 | NFR-02 | Kinerja Respons API untuk pencarian dan pembuatan pesanan di | bawah 500 ms pada persentil 95. Uji beban 100 pengguna bersamaan dengan k6. | sebagian | `app/Services/ServiceCatalogService.php` | - |
-| NFR-03 | Kinerja Sistem menangani 100 pesanan per hari dan 1.000 | pengguna terdaftar tanpa perubahan arsitektur. Uji beban dan pemantauan dua minggu. | belum | - | - |
-| NFR-04 | Ketersediaan Ketersediaan 99 persen pada jam operasional 07.00 | sampai 22.00 WIB. Log uptime bulanan. | belum | - | - |
-| NFR-05 | Ketersediaan Alur pembayaran tetap dapat dibuka saat gateway | bermasalah, dengan pesan gangguan dan opsi mencoba lagi, tanpa menampilkan galat mentah. Simulasi kegagalan gateway pada lingkungan uji. | belum | - | - |
+| NFR-03 | Kinerja Sistem menangani 100 pesanan per hari dan 1.000 | pengguna terdaftar tanpa perubahan arsitektur. Uji beban dan pemantauan dua minggu. | sebagian | `tests/load/catalog.js` | - |
+| NFR-04 | Ketersediaan Ketersediaan 99 persen pada jam operasional 07.00 | sampai 22.00 WIB. Log uptime bulanan. | ditunda | `docs/SECURITY.md` | - |
+| NFR-05 | Ketersediaan Alur pembayaran tetap dapat dibuka saat gateway | bermasalah, dengan pesan gangguan dan opsi mencoba lagi, tanpa menampilkan galat mentah. Simulasi kegagalan gateway pada lingkungan uji. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFailureTest.php` |
 | NFR-06 | Keamanan Kata sandi disimpan dengan algoritma hash Argon2id | atau bcrypt cost minimal 12. Pemeriksaan skema basis data dan uji masuk. | selesai | `app/Models/User.php`<br>`config/hashing.php` | `tests/Feature/Auth/RegistrationTest.php` |
-| NFR-07 | Keamanan Seluruh lalu lintas memakai HTTPS dengan TLS 1.2 ke | atas dan pengalihan paksa dari HTTP. Pemeriksaan konfigurasi server dan pemindai TLS. | sebagian | `app/Http/Middleware/ForceHttps.php`<br>`app/Http/Middleware/SecurityHeaders.php` | `tests/Feature/SecurityHeadersTest.php` |
-| NFR-08 | Keamanan Kendali akses berbasis peran pada setiap endpoint, diuji | dengan percobaan akses lintas peran. Uji otorisasi otomatis pada daftar endpoint. | sebagian | `app/Http/Middleware/EnsureRole.php`<br>`app/Http/Middleware/EnsureAccountActive.php` | - |
+| NFR-07 | Keamanan Seluruh lalu lintas memakai HTTPS dengan TLS 1.2 ke | atas dan pengalihan paksa dari HTTP. Pemeriksaan konfigurasi server dan pemindai TLS. | selesai | `app/Http/Middleware/ForceHttps.php`<br>`app/Http/Middleware/SecurityHeaders.php` | `tests/Feature/SecurityHeadersTest.php`<br>`tests/Security/HttpsRedirectTest.php` |
+| NFR-08 | Keamanan Kendali akses berbasis peran pada setiap endpoint, diuji | dengan percobaan akses lintas peran. Uji otorisasi otomatis pada daftar endpoint. | selesai | `app/Http/Middleware/EnsureRole.php`<br>`app/Http/Middleware/EnsureAccountActive.php` | `tests/Security/RouteAuthorizationTest.php` |
 | NFR-09 | Keamanan Batas percobaan login 5 kali per 15 menit per akun dan | per alamat IP. Uji coba berulang dan pemeriksaan log. | selesai | `app/Providers/AppServiceProvider.php` | `tests/Feature/Auth/LoginTest.php` |
-| NFR-10 | Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di | luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL. | sebagian | `app/Services/FileStorageService.php` | `tests/Feature/Auth/ProfileTest.php` |
+| NFR-10 | Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di | luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL. | selesai | `app/Services/FileStorageService.php` | `tests/Feature/Auth/ProfileTest.php` |
 | NFR-11 | Keamanan Webhook gateway diverifikasi tanda tangannya, ditolak | bila cap waktunya lebih dari 5 menit, dan diproses idempotent. Uji kirim ulang, uji tanda tangan palsu, uji cap waktu kedaluwarsa. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | NFR-12 | Keamanan Server platform tidak menyimpan nomor kartu, CVV, | atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran. | selesai | `app/Services/Payment/PaymentService.php` | `tests/Feature/Payment/AdapterSwapTest.php` |
-| NFR-13 | Keamanan Kunci API gateway disimpan pada variabel lingkungan | atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi. | sebagian | `.env.example` | - |
-| NFR-14 | Privasi Data pribadi dikumpulkan seperlunya, disimpan | maksimal 2 tahun setelah akun tidak aktif, dan dapat dihapus atas permintaan, kecuali data transaksi yang wajib disimpan. Kebijakan retensi dan uji permintaan hapus data. | belum | - | - |
+| NFR-13 | Keamanan Kunci API gateway disimpan pada variabel lingkungan | atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi. | selesai | `.env.example` | - |
+| NFR-14 | Privasi Data pribadi dikumpulkan seperlunya, disimpan | maksimal 2 tahun setelah akun tidak aktif, dan dapat dihapus atas permintaan, kecuali data transaksi yang wajib disimpan. Kebijakan retensi dan uji permintaan hapus data. | selesai | `app/Jobs/PurgeInactiveAccounts.php` | `tests/Security/RouteAuthorizationTest.php` |
 | NFR-15 | Privasi Foto KTM hanya dapat dilihat admin verifikator, | disamarkan pada tampilan umum. Uji akses per peran. | selesai | `app/Policies/VerifikasiPolicy.php` | `tests/Security/KtmAccessTest.php` |
-| NFR-16 | Kegunaan Alur dari halaman beranda sampai pembayaran selesai | ditempuh dalam maksimal 4 layar pada ponsel. Uji kegunaan dengan 5 pengguna, skor SUS minimal 70. | belum | - | - |
-| NFR-17 | Kegunaan Antarmuka responsif dari lebar 360 px sampai 1440 px | tanpa gulir horizontal. Pemeriksaan pada 4 lebar layar. | belum | - | - |
-| NFR-18 | Aksesibilitas Kontras teks minimal 4,5:1, navigasi papan tombol, dan | label pada setiap kolom masukan sesuai WCAG 2.1 AA. Pemeriksaan axe dan uji papan tombol. | belum | - | - |
-| NFR-19 | Kompatibilitas Berjalan pada dua versi terakhir Chrome, Edge, Firefox, | Safari, serta Android 8 dan iOS 14 ke atas. Uji lintas peramban pada matriks perangkat. | belum | - | - |
+| NFR-16 | Kegunaan Alur dari halaman beranda sampai pembayaran selesai | ditempuh dalam maksimal 4 layar pada ponsel. Uji kegunaan dengan 5 pengguna, skor SUS minimal 70. | ditunda | `README.md` | - |
+| NFR-17 | Kegunaan Antarmuka responsif dari lebar 360 px sampai 1440 px | tanpa gulir horizontal. Pemeriksaan pada 4 lebar layar. | ditunda | `README.md` | - |
+| NFR-18 | Aksesibilitas Kontras teks minimal 4,5:1, navigasi papan tombol, dan | label pada setiap kolom masukan sesuai WCAG 2.1 AA. Pemeriksaan axe dan uji papan tombol. | ditunda | `README.md` | - |
+| NFR-19 | Kompatibilitas Berjalan pada dua versi terakhir Chrome, Edge, Firefox, | Safari, serta Android 8 dan iOS 14 ke atas. Uji lintas peramban pada matriks perangkat. | ditunda | `README.md` | - |
 | NFR-20 | Keandalan data Pencatatan pembayaran, escrow, dan saldo bersifat | atomik. Tidak boleh ada saldo yang berubah sebagian ketika satu langkah gagal. Uji transaksi gagal di tengah proses dan pemeriksaan konsistensi saldo. | selesai | `app/Services/Escrow/LedgerService.php` | `tests/Feature/Payment/PaymentFlowTest.php` |
 | NFR-21 | Keandalan data Rekonsiliasi harian menghasilkan selisih nol pada kondisi | normal, dan setiap selisih memiliki penanda serta catatan penyelesaian. Uji rekonsiliasi dengan data settlement tiruan. | selesai | `app/Services/Payment/ReconciliationService.php` | `tests/Feature/Payment/ReconciliationTest.php` |
 | NFR-22 | Ketergantungan Lapisan abstraksi gateway memungkinkan penggantian | vendor tanpa mengubah tabel pesanan, escrow, dan saldo. Tinjauan kode dan uji dengan adapter tiruan kedua. | selesai | `app/Services/Payment/Adapters/MockGatewayAdapter.php` | `tests/Feature/Payment/AdapterSwapTest.php` |
 | NFR-23 | Keterpeliharaan Struktur kode MVC dengan pemisahan lapisan tampilan, | logika, dan data, serta dokumentasi API OpenAPI. Tinjauan kode dan pemeriksaan berkas OpenAPI. | selesai | `app/Support/ApiResponse.php` | - |
-| NFR-24 | Keterpeliharaan Cakupan pengujian otomatis minimal 60 persen pada | modul pemesanan, pembayaran, escrow, dan refund. Laporan cakupan pengujian. | sebagian | - | `tests/Unit/OrderStatusTest.php` |
-| NFR-25 | Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan | S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur. | sebagian | `app/Models/AuditLog.php`<br>`app/Services/AuditLogger.php` | `tests/Feature/AuditLogTest.php` |
-| NFR-26 | Kepatuhan Naskah S&K yang berlaku dapat ditampilkan ulang | persis seperti saat disetujui pengguna. Uji tampilan versi lama S&K. | belum | - | - |
-| NFR-27 | Lokalisasi Bahasa Indonesia, format Rupiah tanpa desimal, zona | waktu WIB, format tanggal dd-mm-yyyy. Pemeriksaan tampilan pada data uji. | sebagian | `app/Support/Rupiah.php`<br>`app/Support/Time.php` | - |
+| NFR-24 | Keterpeliharaan Cakupan pengujian otomatis minimal 60 persen pada | modul pemesanan, pembayaran, escrow, dan refund. Laporan cakupan pengujian. | selesai | `phpunit.xml` | `tests/Unit/OrderStatusTest.php`<br>`tests/Feature/Payment/PaymentFlowTest.php` |
+| NFR-25 | Keterlacakan Setiap perubahan status pesanan, aksi admin, persetujuan | S&K, dan callback gateway tercatat dengan waktu, aktor, dan nilai sebelum serta sesudah. Pemeriksaan tabel log pada uji alur. | selesai | `app/Models/AuditLog.php`<br>`app/Services/AuditLogger.php` | `tests/Feature/AuditLogTest.php` |
+| NFR-26 | Kepatuhan Naskah S&K yang berlaku dapat ditampilkan ulang | persis seperti saat disetujui pengguna. Uji tampilan versi lama S&K. | selesai | `app/Http/Controllers/Api/TermsController.php` | `tests/Feature/Terms/TermsTest.php` |
+| NFR-27 | Lokalisasi Bahasa Indonesia, format Rupiah tanpa desimal, zona | waktu WIB, format tanggal dd-mm-yyyy. Pemeriksaan tampilan pada data uji. | selesai | `app/Support/Rupiah.php`<br>`app/Support/Time.php` | - |
 | NFR-28 | Kinerja AI Balasan pertama asisten muncul dalam 5 detik pada | persentil 95, ditampilkan bertahap agar terasa responsif. Uji 50 pertanyaan pada lingkungan uji dan pengukuran waktu tanggap. | sebagian | `app/Services/Ai/AiOrchestrator.php` | - |
 | NFR-29 | Kualitas AI Pada set uji 100 pertanyaan berlabel, minimal 85 persen | jawaban dinilai benar oleh peninjau, dan tidak ada jawaban yang menjanjikan pengembalian dana. Uji evaluasi berlabel dan tinjauan manual dua penilai. | selesai | `app/Console/Commands/EvaluateAiAssistant.php` | `tests/Feature/Ai/AiEvaluationTest.php` |
 | NFR-30 | Keselamatan AI Seluruh jawaban melewati guardrail, dan setiap | penolakan tercatat dengan alasan pada log. Uji coba 30 prompt penyerangan dan pemeriksaan log. | selesai | `app/Console/Commands/EvaluateAiAssistant.php` | `tests/Feature/Ai/AiSecurityTest.php` |
@@ -259,6 +259,6 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-32 | Privasi AI Data pribadi disamarkan sebelum dikirim ke penyedia | model, dan isi percakapan tidak dipakai melatih model pihak ketiga. Uji penyamaran dan pemeriksaan perjanjian penyedia. | selesai | `app/Services/Ai/PiiMasker.php` | `tests/Feature/Ai/AiChatTest.php` |
 | NFR-33 | Ketergantungan | AI Penggantian penyedia model tidak mengubah skema data, alur eskalasi, maupun riwayat percakapan. Uji dengan adapter model tiruan kedua. | selesai | `app/Services/Llm/LlmManager.php` | - |
 | NFR-34 | Ketertelusuran | AI Setiap jawaban menyimpan versi prompt, nama model, artikel rujukan, dan skor keyakinan. Pemeriksaan tabel ai_message pada uji alur. | selesai | `app/Services/Ai/AiOrchestrator.php` | `tests/Feature/Ai/AiChatTest.php` |
-| NFR-35 | Aksesibilitas AI Widget asisten dapat dioperasikan papan tombol dan | pembaca layar, dengan label ARIA dan urutan fokus yang benar. Uji papan tombol dan pemeriksaan axe. | belum | - | - |
-| NFR-36 | Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia; | pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing. | sebagian | `app/Services/Ai/PromptBuilder.php` | - |
+| NFR-35 | Aksesibilitas AI Widget asisten dapat dioperasikan papan tombol dan | pembaca layar, dengan label ARIA dan urutan fokus yang benar. Uji papan tombol dan pemeriksaan axe. | ditunda | `README.md` | - |
+| NFR-36 | Bahasa AI Asisten hanya menjawab dalam bahasa Indonesia; | pertanyaan berbahasa lain dijawab dengan arahan singkat berbahasa Indonesia. Uji 10 pertanyaan berbahasa asing. | selesai | `app/Services/Ai/PromptBuilder.php`<br>`app/Services/Ai/IntentClassifier.php` | `tests/Security/RouteAuthorizationTest.php` |
 

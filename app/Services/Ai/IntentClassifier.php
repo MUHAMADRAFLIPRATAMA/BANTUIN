@@ -20,6 +20,8 @@ final class IntentClassifier
         'hukum', 'pasal', 'pengacara', 'gugatan',
         'tugas kuliah', 'matematika', 'fisika', 'kimia', 'esai kuliah',
         'resep', 'ramalan', 'agama', 'kripto', 'saham',
+        'what is', 'how to', 'how do', 'can you', 'i want', 'i need',
+        'please help', 'where is', 'when will', 'price of', 'sign up', 'tell me',
     ];
 
     /** @var array<string, array<int, string>> */

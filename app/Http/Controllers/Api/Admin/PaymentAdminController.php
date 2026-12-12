@@ -13,12 +13,14 @@ use App\Http\Resources\RekonsiliasiResource;
 use App\Http\Resources\TransaksiPembayaranResource;
 use App\Models\GatewayInsiden;
 use App\Models\Pesanan;
+use App\Models\Refund;
 use App\Models\Rekonsiliasi;
 use App\Models\TransaksiPembayaran;
 use App\Models\User;
 use App\Services\Payment\GatewayManager;
 use App\Services\Payment\PaymentService;
 use App\Services\Payment\ReconciliationService;
+use App\Services\Payment\RefundService;
 use App\Support\ApiResponse;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
@@ -31,6 +33,7 @@ class PaymentAdminController extends Controller
         private readonly PaymentService $payments,
         private readonly ReconciliationService $reconciliation,
         private readonly GatewayManager $gateways,
+        private readonly RefundService $refunds,
     ) {}
 
     public function transactions(Request $request): JsonResponse
@@ -113,6 +116,21 @@ class PaymentAdminController extends Controller
             (new TransaksiPembayaranResource($transaksi->load('pesanan')))->resolve(),
             'Pembayaran manual (mode darurat) dicatat dengan jejak audit.',
         );
+    }
+
+    public function settleRefund(Request $request, Refund $refund): JsonResponse
+    {
+        $request->validate(['catatan' => ['nullable', 'string', 'max:1000']]);
+
+        /** @var User $admin */
+        $admin = $request->user();
+
+        $refund = $this->refunds->settleShortfall($refund, $admin, $request->input('catatan'));
+
+        return ApiResponse::success([
+            'id' => $refund->public_id,
+            'kekurangan' => (int) $refund->kekurangan,
+        ], 'Kekurangan refund ditandai selesai.');
     }
 
     public function health(): JsonResponse

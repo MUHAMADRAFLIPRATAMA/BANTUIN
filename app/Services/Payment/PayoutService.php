@@ -10,6 +10,7 @@ use App\Enums\PayoutStatus;
 use App\Exceptions\BusinessException;
 use App\Models\Escrow;
 use App\Models\Payout;
+use App\Models\Refund;
 use App\Models\RekeningPenyedia;
 use App\Models\User;
 use App\Services\AuditLogger;
@@ -54,6 +55,7 @@ final class PayoutService
         }
 
         $this->assertNoActiveEscrow($provider);
+        $this->assertNoOutstandingRefundDebt($provider);
 
         $account = $this->ledger->account($provider->id);
 
@@ -194,6 +196,23 @@ final class PayoutService
         });
 
         return $payout;
+    }
+
+    private function assertNoOutstandingRefundDebt(User $provider): void
+    {
+        $exists = Refund::query()
+            ->join('pesanan', 'pesanan.id', '=', 'refund.pesanan_id')
+            ->where('pesanan.penyedia_id', $provider->id)
+            ->where('refund.kekurangan', '>', 0)
+            ->exists();
+
+        if ($exists) {
+            throw new BusinessException(
+                'Masih ada kekurangan pengembalian dana yang harus diselesaikan sebelum pencairan berikutnya.',
+                'TAGIHAN_REFUND',
+                422,
+            );
+        }
     }
 
     private function assertNoActiveEscrow(User $provider): void

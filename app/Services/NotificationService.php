@@ -8,6 +8,7 @@ use App\Mail\NotificationMail;
 use App\Models\Notifikasi;
 use App\Models\PreferensiNotifikasi;
 use App\Models\User;
+use App\Services\Notification\WhatsApp\WhatsAppManager;
 use Illuminate\Support\Facades\Mail;
 
 /**
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Mail;
  */
 final class NotificationService
 {
+    public function __construct(private readonly WhatsAppManager $whatsapp) {}
+
     /**
      * @param  array<string, mixed>  $data
      */
@@ -42,12 +45,15 @@ final class NotificationService
             Mail::to($user->email)->queue(new NotificationMail($judul, $isi));
         }
 
-        if ($this->enabled($user, 'whatsapp', $tipe)) {
-            // Adapter WhatsApp opsional; bila belum aktif, hanya dicatat.
-            logger()->info('Notifikasi WhatsApp (adapter opsional)', [
-                'user_id' => $user->id,
-                'tipe' => $tipe,
-            ]);
+        if ($this->enabled($user, 'whatsapp', $tipe) && ! empty($user->no_whatsapp)) {
+            try {
+                $this->whatsapp->default()->send((string) $user->no_whatsapp, $judul.': '.$isi);
+            } catch (\Throwable $exception) {
+                logger()->warning('Gagal mengirim WhatsApp', [
+                    'user_id' => $user->id,
+                    'error' => $exception->getMessage(),
+                ]);
+            }
         }
 
         return $notifikasi;

@@ -88,7 +88,29 @@ final class PaymentService
         $attempt = TransaksiPembayaran::query()->where('pesanan_id', $pesanan->id)->count() + 1;
         $idempotencyKey = 'order:'.$pesanan->public_id.':'.$attempt;
 
-        $created = $gateway->createTransaction($pesanan, $method, $idempotencyKey);
+        try {
+            $created = $gateway->createTransaction($pesanan, $method, $idempotencyKey);
+        } catch (BusinessException $exception) {
+            if ($exception->errorCode() === 'GATEWAY_UNAVAILABLE') {
+                $this->recordIncident($gateway->name(), 'create_transaction_gagal', $exception->getMessage());
+            }
+
+            throw $exception;
+        } catch (\Throwable $exception) {
+            $this->recordIncident($gateway->name(), 'create_transaction_gagal', $exception->getMessage());
+
+            throw new BusinessException(
+                'Gateway pembayaran sedang mengalami gangguan. Silakan coba lagi atau gunakan metode lain.',
+                'GATEWAY_UNAVAILABLE',
+                502,
+                meta: [
+                    'metode_alternatif' => array_map(
+                        static fn (PaymentMethod $item): string => $item->value,
+                        $this->enabledMethods(),
+                    ),
+                ],
+            );
+        }
 
         $transaksi = TransaksiPembayaran::create([
             'pesanan_id' => $pesanan->id,

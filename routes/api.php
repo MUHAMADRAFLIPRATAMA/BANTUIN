@@ -258,7 +258,7 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         Route::get('/payouts', [PayoutController::class, 'index'])->name('payouts.index');
         Route::get('/orders/export', [ProviderExportController::class, 'transactions'])->name('orders.export');
         Route::post('/payouts', [PayoutController::class, 'store'])
-            ->middleware(['idempotent', 'no.restriction'])
+            ->middleware(['idempotent', 'no.restriction', 'terms.accepted'])
             ->name('payouts.store');
 
         Route::post('/reviews/{ulasan}/reply', [ReviewController::class, 'reply'])->name('reviews.reply');
@@ -328,6 +328,7 @@ Route::middleware(['auth:sanctum', 'auth.idle', 'role:admin'])
         Route::post('/reconciliation/{rekonsiliasi}/resolve', [PaymentAdminController::class, 'resolveReconciliation'])->name('reconciliation.resolve');
         Route::get('/gateway/health', [PaymentAdminController::class, 'health'])->name('gateway.health');
         Route::post('/orders/{pesanan}/manual-payment', [PaymentAdminController::class, 'manualPayment'])->name('orders.manual-payment');
+        Route::post('/refunds/{refund}/settle-shortfall', [PaymentAdminController::class, 'settleRefund'])->name('refunds.settle-shortfall');
 
         Route::get('/payouts', [AdminPayoutController::class, 'index'])->name('payouts.index');
         Route::post('/payouts/{payout}/approve', [AdminPayoutController::class, 'approve'])->name('payouts.approve');
