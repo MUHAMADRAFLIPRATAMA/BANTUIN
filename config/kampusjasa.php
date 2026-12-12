@@ -16,6 +16,8 @@ declare(strict_types=1);
 return [
     'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta'),
 
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+
     'auth' => [
         'access_token_ttl_minutes' => (int) env('SANCTUM_ACCESS_TOKEN_TTL', 30),
         'refresh_token_ttl_days' => (int) env('SANCTUM_REFRESH_TOKEN_TTL_DAYS', 30),

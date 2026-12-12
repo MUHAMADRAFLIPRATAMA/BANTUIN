@@ -11,9 +11,9 @@ Sumber: SRS-KJ-003 v1.2.
 | FR prioritas Wajib (W) | 117 |
 | Aturan bisnis (BR) | 28 |
 | Kebutuhan non-fungsional (NFR) | 36 |
-| Status selesai | 0 |
-| Status sebagian | 8 |
-| Status belum | 218 |
+| Status selesai | 13 |
+| Status sebagian | 9 |
+| Status belum | 204 |
 | Status ditunda | 0 |
 
 Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel Bab 3: 162 FR dengan 117 wajib. Tidak ada selisih.
@@ -23,15 +23,15 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | ID | Prioritas/Kategori | Ringkasan | Status | Implementasi | Tes |
 |---|---|---|---|---|---|
 
-| FR-A01 | W | Registrasi akun dengan nama, email, nomor WhatsApp, dan kata sandi, dilanjutkan verifikasi kode OTP enam digit yang berlaku 5 menit. User, Jasa | belum | - | - |
+| FR-A01 | W | Registrasi akun dengan nama, email, nomor WhatsApp, dan kata sandi, dilanjutkan verifikasi kode OTP enam digit yang berlaku 5 menit. User, Jasa | selesai | `app/Services/AuthService.php`<br>`app/Services/OtpService.php` | `tests/Feature/Auth/RegistrationTest.php` |
 | FR-A02 | B | Login dengan akun Google sebagai alternatif registrasi manual. User, Jasa | belum | - | - |
-| FR-A03 | W | Login dan logout dengan sesi yang berakhir otomatis setelah 30 menit tidak aktif. Semua | belum | - | - |
-| FR-A04 | W | Pemulihan kata sandi lewat tautan email atau OTP WhatsApp, tautan berlaku 30 menit dan hanya bisa dipakai sekali. Semua | belum | - | - |
-| FR-A05 | W | Satu akun dapat mengaktifkan peran penyedia jasa tanpa membuat akun baru, dengan status peran yang tampil di profil. User | belum | - | - |
-| FR-A06 | W | Ubah profil berupa nama, foto, bio singkat, dan nomor WhatsApp. Perubahan email harus lewat verifikasi ulang. Semua | belum | - | - |
-| FR-A07 | W | Ubah kata sandi dengan konfirmasi kata sandi lama dan penguncian sementara setelah 5 percobaan gagal. Semua | belum | - | - |
-| FR-A08 | S | Hapus akun dengan penonaktifan permanen. Riwayat transaksi tetap disimpan dalam bentuk anonim untuk keperluan audit dan kewajiban hukum. Semua | belum | - | - |
-| FR-A09 | B | Daftar perangkat yang sedang aktif beserta tombol keluar dari semua perangkat. Semua | belum | - | - |
+| FR-A03 | W | Login dan logout dengan sesi yang berakhir otomatis setelah 30 menit tidak aktif. Semua | selesai | `app/Services/TokenService.php`<br>`app/Http/Middleware/EnforceIdleTimeout.php` | `tests/Feature/Auth/IdleTimeoutTest.php` |
+| FR-A04 | W | Pemulihan kata sandi lewat tautan email atau OTP WhatsApp, tautan berlaku 30 menit dan hanya bisa dipakai sekali. Semua | selesai | `app/Services/PasswordResetService.php` | `tests/Feature/Auth/PasswordResetTest.php` |
+| FR-A05 | W | Satu akun dapat mengaktifkan peran penyedia jasa tanpa membuat akun baru, dengan status peran yang tampil di profil. User | selesai | `app/Services/AuthService.php` | `tests/Feature/Auth/LoginTest.php` |
+| FR-A06 | W | Ubah profil berupa nama, foto, bio singkat, dan nomor WhatsApp. Perubahan email harus lewat verifikasi ulang. Semua | selesai | `app/Http/Controllers/Api/ProfileController.php` | `tests/Feature/Auth/ProfileTest.php` |
+| FR-A07 | W | Ubah kata sandi dengan konfirmasi kata sandi lama dan penguncian sementara setelah 5 percobaan gagal. Semua | selesai | `app/Providers/AppServiceProvider.php` | `tests/Feature/Auth/LoginTest.php` |
+| FR-A08 | S | Hapus akun dengan penonaktifan permanen. Riwayat transaksi tetap disimpan dalam bentuk anonim untuk keperluan audit dan kewajiban hukum. Semua | selesai | `app/Services/AccountAnonymizer.php` | `tests/Feature/Auth/AccountDeletionTest.php` |
+| FR-A09 | B | Daftar perangkat yang sedang aktif beserta tombol keluar dari semua perangkat. Semua | selesai | `app/Http/Controllers/Api/DeviceController.php` | `tests/Feature/Auth/DevicesTest.php` |
 | FR-A10 | W | Verifikasi ulang identitas sebelum mengubah nomor rekening pencairan, berupa OTP ke nomor terdaftar dan konfirmasi admin. Jasa | belum | - | - |
 | FR-B01 | W | Unggah foto KTM dan selfie untuk pengajuan verifikasi penyedia, dengan panduan pengambilan foto. Jasa | belum | - | - |
 | FR-B02 | S | Validasi domain email kampus untuk memberi label Mahasiswa Terverifikasi pada akun. User, Jasa | belum | - | - |
@@ -152,10 +152,10 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | FR-L04 | S | Ekspor riwayat transaksi penyedia ke CSV untuk pembukuan sederhana. Jasa | belum | - | - |
 | FR-L05 | B | Poin loyalitas yang dapat ditukar voucher setelah sejumlah pesanan selesai. User | belum | - | - |
 | FR-L06 | S | Halaman status layanan yang menampilkan kondisi gateway dan gangguan yang sedang berlangsung. Semua | belum | - | - |
-| FR-M01 | W | S&K disimpan sebagai versi bernomor, masing-masing dengan tanggal berlaku dan ringkasan perubahan. Admin | belum | - | - |
-| FR-M02 | W | Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa | belum | - | - |
-| FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | belum | - | - |
-| FR-M04 | W | Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem | belum | - | - |
+| FR-M01 | W | S&K disimpan sebagai versi bernomor, masing-masing dengan tanggal berlaku dan ringkasan perubahan. Admin | selesai | `app/Models/TermsVersion.php` | `tests/Feature/Terms/TermsTest.php` |
+| FR-M02 | W | Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa | selesai | `app/Http/Middleware/EnsureTermsAccepted.php` | `tests/Feature/Auth/RegistrationTest.php` |
+| FR-M03 | W | Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem | sebagian | `app/Services/TermsService.php` | - |
+| FR-M04 | W | Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem | selesai | `app/Models/TermsAcceptance.php` | `tests/Feature/Terms/TermsTest.php` |
 | FR-M05 | W | Admin mengelola daftar layanan terlarang beserta kata kunci dan kategori yang diblokir. Admin | belum | - | - |
 | FR-M06 | W | Pelaporan pelanggaran oleh pengguna dengan kategori, uraian, dan bukti. User, Jasa | belum | - | - |
 | FR-M07 | W | Sanksi bertingkat otomatis maupun manual: peringatan, pembatasan fitur, penangguhan sementara, dan blokir permanen, dengan masa berlaku dan alasan. Admin, Sistem | belum | - | - |
@@ -230,11 +230,11 @@ Catatan: SRS menyatakan 162 FR dengan 117 wajib. Hasil hitung ulang dari tabel B
 | NFR-03 | Kinerja Sistem menangani 100 pesanan per hari dan 1.000 | pengguna terdaftar tanpa perubahan arsitektur. Uji beban dan pemantauan dua minggu. | belum | - | - |
 | NFR-04 | Ketersediaan Ketersediaan 99 persen pada jam operasional 07.00 | sampai 22.00 WIB. Log uptime bulanan. | belum | - | - |
 | NFR-05 | Ketersediaan Alur pembayaran tetap dapat dibuka saat gateway | bermasalah, dengan pesan gangguan dan opsi mencoba lagi, tanpa menampilkan galat mentah. Simulasi kegagalan gateway pada lingkungan uji. | belum | - | - |
-| NFR-06 | Keamanan Kata sandi disimpan dengan algoritma hash Argon2id | atau bcrypt cost minimal 12. Pemeriksaan skema basis data dan uji masuk. | sebagian | `app/Models/User.php`<br>`config/hashing.php` | - |
+| NFR-06 | Keamanan Kata sandi disimpan dengan algoritma hash Argon2id | atau bcrypt cost minimal 12. Pemeriksaan skema basis data dan uji masuk. | selesai | `app/Models/User.php`<br>`config/hashing.php` | `tests/Feature/Auth/RegistrationTest.php` |
 | NFR-07 | Keamanan Seluruh lalu lintas memakai HTTPS dengan TLS 1.2 ke | atas dan pengalihan paksa dari HTTP. Pemeriksaan konfigurasi server dan pemindai TLS. | sebagian | `app/Http/Middleware/ForceHttps.php`<br>`app/Http/Middleware/SecurityHeaders.php` | `tests/Feature/SecurityHeadersTest.php` |
 | NFR-08 | Keamanan Kendali akses berbasis peran pada setiap endpoint, diuji | dengan percobaan akses lintas peran. Uji otorisasi otomatis pada daftar endpoint. | sebagian | `app/Http/Middleware/EnsureRole.php`<br>`app/Http/Middleware/EnsureAccountActive.php` | - |
-| NFR-09 | Keamanan Batas percobaan login 5 kali per 15 menit per akun dan | per alamat IP. Uji coba berulang dan pemeriksaan log. | belum | - | - |
-| NFR-10 | Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di | luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL. | belum | - | - |
+| NFR-09 | Keamanan Batas percobaan login 5 kali per 15 menit per akun dan | per alamat IP. Uji coba berulang dan pemeriksaan log. | selesai | `app/Providers/AppServiceProvider.php` | `tests/Feature/Auth/LoginTest.php` |
+| NFR-10 | Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di | luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL. | sebagian | `app/Services/FileStorageService.php` | `tests/Feature/Auth/ProfileTest.php` |
 | NFR-11 | Keamanan Webhook gateway diverifikasi tanda tangannya, ditolak | bila cap waktunya lebih dari 5 menit, dan diproses idempotent. Uji kirim ulang, uji tanda tangan palsu, uji cap waktu kedaluwarsa. | belum | - | - |
 | NFR-12 | Keamanan Server platform tidak menyimpan nomor kartu, CVV, | atau data sensitif pembayaran, sesuai cakupan PCI DSS SAQ A. Pemeriksaan basis data dan tinjauan alur pembayaran. | belum | - | - |
 | NFR-13 | Keamanan Kunci API gateway disimpan pada variabel lingkungan | atau secret manager, tidak pernah masuk repositori. Pemeriksaan riwayat repositori dan konfigurasi. | sebagian | `.env.example` | - |

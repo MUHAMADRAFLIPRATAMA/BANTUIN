@@ -27,7 +27,6 @@ class AppServiceProvider extends ServiceProvider
     private function configureModels(): void
     {
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
-        Model::preventAccessingMissingAttributes(! $this->app->isProduction());
     }
 
     private function configureRateLimiting(): void

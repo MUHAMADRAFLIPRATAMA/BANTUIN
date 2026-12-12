@@ -5,9 +5,14 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Registrasi akun dengan nama, email, nomor WhatsApp, dan kata sandi, dilanjutkan verifikasi kode OTP enam digit yang berlaku 5 menit. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/AuthService.php",
+            "app/Services/OtpService.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/RegistrationTest.php"
+        ]
     },
     {
         "id": "FR-A02",
@@ -25,9 +30,14 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Login dan logout dengan sesi yang berakhir otomatis setelah 30 menit tidak aktif. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/TokenService.php",
+            "app/Http/Middleware/EnforceIdleTimeout.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/IdleTimeoutTest.php"
+        ]
     },
     {
         "id": "FR-A04",
@@ -35,9 +45,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pemulihan kata sandi lewat tautan email atau OTP WhatsApp, tautan berlaku 30 menit dan hanya bisa dipakai sekali. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/PasswordResetService.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/PasswordResetTest.php"
+        ]
     },
     {
         "id": "FR-A05",
@@ -45,9 +59,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Satu akun dapat mengaktifkan peran penyedia jasa tanpa membuat akun baru, dengan status peran yang tampil di profil. User",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/AuthService.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/LoginTest.php"
+        ]
     },
     {
         "id": "FR-A06",
@@ -55,9 +73,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Ubah profil berupa nama, foto, bio singkat, dan nomor WhatsApp. Perubahan email harus lewat verifikasi ulang. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/ProfileController.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/ProfileTest.php"
+        ]
     },
     {
         "id": "FR-A07",
@@ -65,9 +87,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Ubah kata sandi dengan konfirmasi kata sandi lama dan penguncian sementara setelah 5 percobaan gagal. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Providers/AppServiceProvider.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/LoginTest.php"
+        ]
     },
     {
         "id": "FR-A08",
@@ -75,9 +101,13 @@
         "prioritas": "S",
         "kategori": null,
         "ringkasan": "Hapus akun dengan penonaktifan permanen. Riwayat transaksi tetap disimpan dalam bentuk anonim untuk keperluan audit dan kewajiban hukum. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Services/AccountAnonymizer.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/AccountDeletionTest.php"
+        ]
     },
     {
         "id": "FR-A09",
@@ -85,9 +115,13 @@
         "prioritas": "B",
         "kategori": null,
         "ringkasan": "Daftar perangkat yang sedang aktif beserta tombol keluar dari semua perangkat. Semua",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Controllers/Api/DeviceController.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/DevicesTest.php"
+        ]
     },
     {
         "id": "FR-A10",
@@ -1295,9 +1329,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "S&K disimpan sebagai versi bernomor, masing-masing dengan tanggal berlaku dan ringkasan perubahan. Admin",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/TermsVersion.php"
+        ],
+        "tes": [
+            "tests/Feature/Terms/TermsTest.php"
+        ]
     },
     {
         "id": "FR-M02",
@@ -1305,9 +1343,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Pengguna wajib menyetujui S&K versi terbaru saat registrasi, sebelum pesanan pertama, dan sebelum pencairan pertama. User, Jasa",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Http/Middleware/EnsureTermsAccepted.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/RegistrationTest.php"
+        ]
     },
     {
         "id": "FR-M03",
@@ -1315,8 +1357,10 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Bila S&K diperbarui, pengguna harus menyetujui ulang sebelum transaksi berikutnya, sedangkan transaksi berjalan tetap memakai versi yang berlaku saat pesanan dibuat. Sistem",
-        "status": "belum",
-        "implementasi": [],
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/TermsService.php"
+        ],
         "tes": []
     },
     {
@@ -1325,9 +1369,13 @@
         "prioritas": "W",
         "kategori": null,
         "ringkasan": "Log persetujuan menyimpan pengguna, versi S&K, waktu, alamat IP, dan peramban, bersifat tetap dan dapat diekspor untuk keperluan audit atau hukum. Sistem",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Models/TermsAcceptance.php"
+        ],
+        "tes": [
+            "tests/Feature/Terms/TermsTest.php"
+        ]
     },
     {
         "id": "FR-M05",
@@ -1955,12 +2003,14 @@
         "prioritas": null,
         "kategori": "Keamanan Kata sandi disimpan dengan algoritma hash Argon2id",
         "ringkasan": "atau bcrypt cost minimal 12. Pemeriksaan skema basis data dan uji masuk.",
-        "status": "sebagian",
+        "status": "selesai",
         "implementasi": [
             "app/Models/User.php",
             "config/hashing.php"
         ],
-        "tes": []
+        "tes": [
+            "tests/Feature/Auth/RegistrationTest.php"
+        ]
     },
     {
         "id": "NFR-07",
@@ -1996,9 +2046,13 @@
         "prioritas": null,
         "kategori": "Keamanan Batas percobaan login 5 kali per 15 menit per akun dan",
         "ringkasan": "per alamat IP. Uji coba berulang dan pemeriksaan log.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "selesai",
+        "implementasi": [
+            "app/Providers/AppServiceProvider.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/LoginTest.php"
+        ]
     },
     {
         "id": "NFR-10",
@@ -2006,9 +2060,13 @@
         "prioritas": null,
         "kategori": "Keamanan Berkas unggahan divalidasi tipe dan ukuran, disimpan di",
         "ringkasan": "luar direktori publik, dan diakses melalui tautan bertanda tangan. Uji unggah berkas palsu dan pemeriksaan URL.",
-        "status": "belum",
-        "implementasi": [],
-        "tes": []
+        "status": "sebagian",
+        "implementasi": [
+            "app/Services/FileStorageService.php"
+        ],
+        "tes": [
+            "tests/Feature/Auth/ProfileTest.php"
+        ]
     },
     {
         "id": "NFR-11",

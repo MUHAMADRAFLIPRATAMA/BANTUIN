@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Enums\Role;
+use App\Enums\UserStatus;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
@@ -14,34 +15,46 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
-
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'nama' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+            'no_whatsapp' => '08'.fake()->numerify('##########'),
+            'password_hash' => 'password',
+            'role_aktif' => Role::User,
+            'status' => UserStatus::Aktif,
+            'punya_peran_penyedia' => false,
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+        return $this->state(fn (): array => ['email_verified_at' => null]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (): array => ['role_aktif' => Role::Admin]);
+    }
+
+    public function provider(): static
+    {
+        return $this->state(fn (): array => [
+            'role_aktif' => Role::Jasa,
+            'punya_peran_penyedia' => true,
         ]);
+    }
+
+    public function suspended(): static
+    {
+        return $this->state(fn (): array => ['status' => UserStatus::Ditangguhkan]);
+    }
+
+    public function banned(): static
+    {
+        return $this->state(fn (): array => ['status' => UserStatus::Diblokir]);
     }
 }

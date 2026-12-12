@@ -8,6 +8,7 @@ use App\Enums\Role;
 use App\Enums\UserStatus;
 use App\Enums\VerificationStatus;
 use App\Support\HasPublicId;
+use App\Support\PhoneNumber;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -22,6 +23,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $nama
  * @property string $email
  * @property string|null $no_whatsapp
+ * @property string|null $no_whatsapp_hash
  * @property string $password_hash
  * @property Role $role_aktif
  * @property UserStatus $status
@@ -71,6 +73,32 @@ class User extends Authenticatable
         return $this->password_hash;
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (User $user): void {
+            if ($user->isDirty('no_whatsapp')) {
+                $user->setAttribute('no_whatsapp_hash', PhoneNumber::hash($user->no_whatsapp));
+            }
+        });
+    }
+
+    public static function findByIdentifier(string $identifier): ?self
+    {
+        $identifier = trim($identifier);
+
+        if (str_contains($identifier, '@')) {
+            return self::query()->where('email', mb_strtolower($identifier))->first();
+        }
+
+        $hash = PhoneNumber::hash($identifier);
+
+        if ($hash === null) {
+            return null;
+        }
+
+        return self::query()->where('no_whatsapp_hash', $hash)->first();
+    }
+
     /**
      * @return HasOne<PenyediaProfil, $this>
      */
@@ -92,5 +120,25 @@ class User extends Authenticatable
     public function isVerifiedProvider(): bool
     {
         return $this->penyediaProfil?->status_verifikasi === VerificationStatus::Terverifikasi;
+    }
+
+    public function currentTokenId(): ?int
+    {
+        $token = $this->currentAccessToken();
+
+        if ($token === null || ! method_exists($token, 'getKey')) {
+            return null;
+        }
+
+        return (int) $token->getKey();
+    }
+
+    public function revokeCurrentToken(): void
+    {
+        $token = $this->currentAccessToken();
+
+        if ($token !== null && method_exists($token, 'delete')) {
+            $token->delete();
+        }
     }
 }

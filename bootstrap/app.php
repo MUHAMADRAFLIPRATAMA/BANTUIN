@@ -6,6 +6,7 @@ use App\Exceptions\BusinessException;
 use App\Http\Middleware\EnforceIdleTimeout;
 use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\EnsureTermsAccepted;
 use App\Http\Middleware\ForceHttps;
 use App\Http\Middleware\Idempotency;
 use App\Http\Middleware\SecurityHeaders;
@@ -39,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'active.account' => EnsureAccountActive::class,
             'auth.idle' => EnforceIdleTimeout::class,
             'idempotent' => Idempotency::class,
+            'terms.accepted' => EnsureTermsAccepted::class,
         ]);
 
         $proxies = env('TRUSTED_PROXIES');

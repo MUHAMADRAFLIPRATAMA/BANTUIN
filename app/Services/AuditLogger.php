@@ -76,11 +76,15 @@ final class AuditLogger
     }
 
     /**
-     * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
+     * @param  array<string, mixed>|null  $data
+     * @return array<string, mixed>|null
      */
-    private function mask(array $data): array
+    private function mask(?array $data): ?array
     {
+        if ($data === null) {
+            return null;
+        }
+
         foreach ($data as $key => $value) {
             $lower = strtolower((string) $key);
 
