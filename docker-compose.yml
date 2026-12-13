@@ -4,6 +4,7 @@ name: kampusjasa
 services:
   app:
     build: .
+    command: ["php-fpm"]
     env_file: .env
     environment:
       DB_HOST: postgres
