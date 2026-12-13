@@ -16,6 +16,14 @@ return [
         'model' => env('LLM_MODEL'),
     ],
 
+    'geocoding' => [
+        'search_url' => env('GEOCODING_SEARCH_URL', 'https://nominatim.openstreetmap.org/search'),
+        'reverse_url' => env('GEOCODING_REVERSE_URL', 'https://nominatim.openstreetmap.org/reverse'),
+        'user_agent' => env('GEOCODING_USER_AGENT', 'KampusJasa/1.0'),
+        'connect_timeout' => (int) env('GEOCODING_CONNECT_TIMEOUT', 3),
+        'timeout' => (int) env('GEOCODING_TIMEOUT', 5),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

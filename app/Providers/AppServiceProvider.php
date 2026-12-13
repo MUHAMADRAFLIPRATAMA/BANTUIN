@@ -42,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(120)->by($request->user()?->getAuthIdentifier() ?: $request->ip());
         });
 
+        RateLimiter::for('geocoding', function (Request $request) {
+            return Limit::perMinute(30)->by('geocoding:'.$request->ip());
+        });
+
         // 5 percobaan per 15 menit per akun dan per IP (FR-A07, NFR-09).
         RateLimiter::for('login', function (Request $request) {
             $email = Str::lower((string) $request->input('email'));

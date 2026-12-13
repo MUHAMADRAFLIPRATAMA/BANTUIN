@@ -29,6 +29,7 @@ use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\DisputeController;
 use App\Http\Controllers\Api\FavoritesController;
+use App\Http\Controllers\Api\GeocodingController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
@@ -81,6 +82,12 @@ Route::get('/terms/{nomorVersi}', [TermsController::class, 'show'])->name('api.t
 Route::get('/categories', [CatalogController::class, 'categories'])->name('api.categories');
 Route::get('/zones', [CatalogController::class, 'zones'])->name('api.zones');
 Route::get('/meeting-points', [CatalogController::class, 'meetingPoints'])->name('api.meeting-points');
+Route::get('/geocoding/search', [GeocodingController::class, 'search'])
+    ->middleware('throttle:geocoding')
+    ->name('api.geocoding.search');
+Route::get('/geocoding/reverse', [GeocodingController::class, 'reverse'])
+    ->middleware('throttle:geocoding')
+    ->name('api.geocoding.reverse');
 
 // --- Publik: katalog jasa ---
 Route::get('/services', [PublicCatalogController::class, 'index'])->name('api.services.index');
