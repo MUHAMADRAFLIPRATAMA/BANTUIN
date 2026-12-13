@@ -57,6 +57,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/health', HealthController::class)->name('api.health');
+Route::get('/v1/health', HealthController::class)->name('api.v1.health');
 
 // --- Publik: autentikasi ---
 Route::prefix('auth')->name('api.auth.')->group(function (): void {
