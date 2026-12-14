@@ -60,7 +60,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('api.health');
 
-Route::prefix('v1/auth')->name('api.v1.auth.')->group(function (): void {
+Route::prefix('auth')->name('api.auth.')->group(function (): void {
     Route::get('/google/redirect', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
     Route::get('/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
 });
