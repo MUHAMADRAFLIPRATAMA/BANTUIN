@@ -17,7 +17,7 @@ final class GeocodingService
     {
         $key = 'geocoding:search:'.sha1(mb_strtolower(trim($query)));
 
-        return Cache::remember($key, now()->addDay(), fn (): array => $this->request([
+        return Cache::remember($key, now()->addDay(), fn (): array => $this->requestList([
             'q' => trim($query),
             'limit' => 5,
             'addressdetails' => 1,
@@ -40,7 +40,21 @@ final class GeocodingService
 
     /**
      * @param  array<string, int|float|string>  $query
-     * @return array<string, mixed>
+     * @return array<int, array<string, mixed>>
+     */
+    private function requestList(array $query): array
+    {
+        $payload = $this->request($query, false);
+
+        return array_values(array_map(
+            fn (array $location): array => $this->normalize($location),
+            array_filter($payload, 'is_array'),
+        ));
+    }
+
+    /**
+     * @param  array<string, int|float|string>  $query
+     * @return array<string, mixed>|array<int, array<string, mixed>>
      */
     private function request(array $query, bool $single = false): array
     {
@@ -72,10 +86,7 @@ final class GeocodingService
             throw new RuntimeException('Respons geocoding tidak valid.');
         }
 
-        return array_values(array_map(
-            fn (array $location): array => $this->normalize($location),
-            array_filter($payload, 'is_array'),
-        ));
+        return array_values(array_filter($payload, 'is_array'));
     }
 
     /**

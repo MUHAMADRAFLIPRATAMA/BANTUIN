@@ -159,7 +159,7 @@ return [
         'hsts_max_age' => (int) env('HSTS_MAX_AGE', 31536000),
         'allowed_origins' => array_values(array_filter(array_map(
             'trim',
-            explode(',', (string) env('CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://localhost:3000')),
+            explode(',', (string) env('CORS_ALLOWED_ORIGINS', 'https://frontend.serverrafli.my.id,http://localhost:5173,http://localhost:3000')),
         ))),
     ],
 ];

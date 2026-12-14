@@ -25,7 +25,9 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $email
  * @property string|null $no_whatsapp
  * @property string|null $no_whatsapp_hash
- * @property string $password_hash
+ * @property string|null $google_id
+ * @property string|null $avatar
+ * @property string|null $password_hash
  * @property Role $role_aktif
  * @property UserStatus $status
  * @property bool $punya_peran_penyedia
@@ -48,6 +50,8 @@ class User extends Authenticatable
         'email',
         'no_whatsapp',
         'password_hash',
+        'google_id',
+        'avatar',
         'foto',
         'bio',
     ];
