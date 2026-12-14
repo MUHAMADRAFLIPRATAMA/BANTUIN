@@ -23,7 +23,7 @@ class RegisterRequest extends FormRequest
             'nama' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'string', 'email:rfc', 'max:190'],
             'no_whatsapp' => ['required', 'string', 'regex:/^(\+?62|0)8[1-9][0-9]{6,11}$/'],
-            'password' => ['required', 'string', 'confirmed', Password::min(10)->uncompromised()],
+            'password' => ['required', 'string', 'confirmed', 'regex:/[A-Z]/', Password::min(8)],
             'terms_version_id' => ['required', 'string', 'exists:terms_version,public_id'],
             'setuju' => ['required', 'accepted'],
         ];
