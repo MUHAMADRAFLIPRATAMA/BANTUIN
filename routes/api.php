@@ -63,6 +63,7 @@ Route::get('/health', HealthController::class)->name('api.health');
 Route::prefix('auth')->name('api.auth.')->group(function (): void {
     Route::get('/google/redirect', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
     Route::get('/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
+    Route::post('/google/register', [GoogleAuthController::class, 'register'])->name('google.register');
 });
 
 // --- Publik: autentikasi ---
