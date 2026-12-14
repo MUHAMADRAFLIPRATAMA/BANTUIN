@@ -1,0 +1,29 @@
+name: db-monitor
+
+services:
+  adminer:
+    image: adminer:4
+    environment:
+      ADMINER_DEFAULT_SERVER: ${DB_HOST}
+      ADMINER_DEFAULT_DB_DRIVER: pgsql
+    networks:
+      - monitor
+      - backend
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    environment:
+      CLOUDFLARE_TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - adminer
+    networks:
+      - monitor
+    restart: unless-stopped
+
+networks:
+  monitor:
+  backend:
+    external: true
+    name: ${BACKEND_NETWORK}
