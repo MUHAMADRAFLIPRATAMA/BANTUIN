@@ -16,7 +16,7 @@ declare(strict_types=1);
 return [
     'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta'),
 
-    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+    'frontend_url' => env('FRONTEND_URL', 'https://beresinser.my.id'),
 
     'kampus' => [
         'nama' => env('KAMPUS_NAMA', 'Kampus Jasa'),
