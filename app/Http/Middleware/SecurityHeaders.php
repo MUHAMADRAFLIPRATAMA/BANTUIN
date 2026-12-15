@@ -23,7 +23,10 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'geolocation=(self), camera=(), microphone=(), payment=()');
         $response->headers->set('X-Permitted-Cross-Domain-Policies', 'none');
-        $response->headers->set('Cross-Origin-Resource-Policy', 'same-site');
+        $response->headers->set(
+            'Cross-Origin-Resource-Policy',
+            $request->is('storage/*') ? 'cross-origin' : 'same-site',
+        );
 
         if ($request->is('api/*')) {
             $response->headers->set(
