@@ -117,8 +117,11 @@ Route::post('/webhooks/payments/{vendor}', [PaymentController::class, 'webhook']
     ->name('api.webhooks.payments');
 
 // --- Simulasi pembayaran sandbox (non-produksi) ---
-Route::post('/sandbox/payments/{reference}/pay', [PaymentController::class, 'sandboxPay'])
-    ->name('api.sandbox.pay');
+if (! app()->environment('production')) {
+    Route::post('/sandbox/payments/{reference}/pay', [PaymentController::class, 'sandboxPay'])
+        ->middleware('throttle:webhook')
+        ->name('api.sandbox.pay');
+}
 
 // --- Terautentikasi ---
 Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {

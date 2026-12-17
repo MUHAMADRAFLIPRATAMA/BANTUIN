@@ -44,7 +44,7 @@ class StoreServiceRequest extends FormRequest
             'titik_temu_ids' => ['nullable', 'array', 'max:50'],
             'titik_temu_ids.*' => ['string', 'exists:titik_temu,public_id'],
             'foto' => ['nullable', 'array', 'max:'.$photosMax],
-            'foto.*' => ['file', 'max:'.$photoMaxKb],
+            'foto.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.$photoMaxKb],
         ];
     }
 

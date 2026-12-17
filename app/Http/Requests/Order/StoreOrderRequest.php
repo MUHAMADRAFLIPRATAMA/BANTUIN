@@ -28,7 +28,7 @@ class StoreOrderRequest extends FormRequest
             'voucher_code' => ['nullable', 'string', 'max:40', 'exists:voucher,kode'],
             'alamat' => ['nullable', 'string', 'max:255'],
             'foto' => ['nullable', 'array', 'max:5'],
-            'foto.*' => ['file', 'max:'.(int) config('kampusjasa.uploads.service_photo_max_kb', 5120)],
+            'foto.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.(int) config('kampusjasa.uploads.service_photo_max_kb', 5120)],
         ];
     }
 }

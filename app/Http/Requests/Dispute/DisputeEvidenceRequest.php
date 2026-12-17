@@ -19,7 +19,7 @@ class DisputeEvidenceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'bukti' => ['required', 'file', 'max:'.(int) config('kampusjasa.uploads.dispute_file_max_kb', 10240)],
+            'bukti' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:'.(int) config('kampusjasa.uploads.dispute_file_max_kb', 10240)],
             'keterangan' => ['nullable', 'string', 'max:255'],
         ];
     }

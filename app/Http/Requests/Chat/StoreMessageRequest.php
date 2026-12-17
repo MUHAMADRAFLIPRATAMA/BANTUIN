@@ -22,7 +22,7 @@ class StoreMessageRequest extends FormRequest
 
         return [
             'isi' => ['nullable', 'string', 'max:5000', 'required_without:lampiran'],
-            'lampiran' => ['nullable', 'file', 'max:'.$maxKb, 'required_without:isi'],
+            'lampiran' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:'.$maxKb, 'required_without:isi'],
         ];
     }
 }

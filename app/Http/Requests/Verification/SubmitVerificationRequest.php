@@ -21,8 +21,8 @@ class SubmitVerificationRequest extends FormRequest
         $maxKb = (int) config('kampusjasa.uploads.ktm_max_kb', 5120);
 
         return [
-            'foto_ktm' => ['required', 'file', 'max:'.$maxKb],
-            'foto_selfie' => ['required', 'file', 'max:'.$maxKb],
+            'foto_ktm' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.$maxKb],
+            'foto_selfie' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.$maxKb],
         ];
     }
 
