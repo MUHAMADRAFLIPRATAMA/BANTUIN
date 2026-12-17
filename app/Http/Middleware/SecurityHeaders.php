@@ -18,6 +18,8 @@ class SecurityHeaders
         /** @var Response $response */
         $response = $next($request);
 
+        $response->headers->remove('X-Powered-By');
+        $response->headers->remove('X-Frame-Options');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -27,6 +29,8 @@ class SecurityHeaders
             'Cross-Origin-Resource-Policy',
             $request->is('storage/*') ? 'cross-origin' : 'same-site',
         );
+        $response->headers->set('Cross-Origin-Embedder-Policy', 'credentialless');
+        $response->headers->set('Cache-Control', 'no-store, private');
 
         if ($request->is('api/*')) {
             $response->headers->set(
@@ -36,7 +40,7 @@ class SecurityHeaders
             $response->headers->set('Cache-Control', 'no-store, private');
         }
 
-        if ($request->secure()) {
+        if ($request->secure() || app()->environment('production')) {
             $response->headers->set(
                 'Strict-Transport-Security',
                 'max-age='.config('kampusjasa.security.hsts_max_age', 31536000).'; includeSubDomains',
