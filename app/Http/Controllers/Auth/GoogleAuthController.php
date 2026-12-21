@@ -25,6 +25,7 @@ class GoogleAuthController extends Controller
 
     public function redirect(): RedirectResponse
     {
+        Log::info('Google OAuth redirect issued', ['redirect_uri' => (string) config('services.google.redirect'), 'client_id_suffix' => substr((string) config('services.google.client_id'), -20)]);
         /** @var AbstractProvider $provider */
         $provider = Socialite::driver('google');
 
@@ -73,8 +74,11 @@ class GoogleAuthController extends Controller
         ], 'Registrasi Google berhasil.');
     }
 
-    public function callback(): RedirectResponse
+    public function callback(Request $request): RedirectResponse
     {
+        $code = (string) $request->query('code', '');
+        Log::info('Google OAuth callback received', ['code_length' => strlen($code), 'code_prefix' => substr($code, 0, 4), 'has_percent' => str_contains($code, '%'), 'has_space' => str_contains($code, ' '), 'has_error' => $request->filled('error')]);
+        if ($request->filled("error") || $code === "") { return redirect()->away(rtrim((string) config("kampusjasa.frontend_url"), "/")."/auth?error=google_cancel"); }
         try {
             /** @var AbstractProvider $provider */
             $provider = Socialite::driver('google');
@@ -111,12 +115,14 @@ class GoogleAuthController extends Controller
 
             return $this->loginRedirect($user);
         } catch (Throwable $exception) {
-            Log::error('Google OAuth callback gagal.', [
-                'exception' => $exception,
+            Log::error('google_callback_failed', [
+                'exception' => get_class($exception),
+                'message' => substr($exception->getMessage(), 0, 300),
+                'phase' => $exception instanceof \GuzzleHttp\Exception\ClientException ? 'google_token_exchange' : 'post_exchange_or_callback',
             ]);
 
             return redirect()->away(
-                rtrim((string) config('kampusjasa.frontend_url'), '/').'/login?error=google',
+                rtrim((string) config('kampusjasa.frontend_url'), '/').'/auth?error=google_exchange',
             );
         }
     }
@@ -126,7 +132,7 @@ class GoogleAuthController extends Controller
         $token = $this->tokens->issueAccessToken($user, 'google-web')['token'];
 
         return redirect()->away(
-            rtrim((string) config('kampusjasa.frontend_url'), '/').'/auth/callback?token='.urlencode($token),
+            rtrim((string) config('kampusjasa.frontend_url'), '/').'/auth/callback#access_token='.rawurlencode($token),
         );
     }
 }

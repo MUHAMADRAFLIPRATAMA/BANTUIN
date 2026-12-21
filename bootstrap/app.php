@@ -62,6 +62,14 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (AuthenticationException $e, Request $request) {
+            if ($request->is('api/v1/me')) {
+                $bearer = (string) $request->bearerToken();
+                logger()->warning('auth_me_unauthenticated', [
+                    'has_bearer' => $bearer !== '',
+                    'bearer_length' => strlen($bearer),
+                    'bearer_hash' => $bearer !== '' ? substr(hash('sha256', $bearer), 0, 12) : null,
+                ]);
+            }
             if (! $request->is('api/*') && ! $request->expectsJson()) {
                 return null;
             }
