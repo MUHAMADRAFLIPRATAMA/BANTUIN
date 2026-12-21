@@ -46,6 +46,12 @@ class JasaResource extends JsonResource
                 ->filter()
                 ->values()
                 ->all()),
+            'foto_utama' => $this->whenLoaded('foto', fn () => $files->signedUrl($this->foto->first()?->path)),
+            'fotos' => $this->whenLoaded('foto', fn () => $this->foto
+                ->map(fn ($foto): array => ['url' => $files->signedUrl($foto->path)])
+                ->filter(fn (array $foto): bool => $foto['url'] !== null)
+                ->values()
+                ->all()),
             'penyedia' => $this->whenLoaded('penyedia', fn () => $this->providerPayload()),
             'dibuat_pada' => Time::toApi($this->created_at),
         ];

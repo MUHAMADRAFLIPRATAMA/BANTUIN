@@ -4,7 +4,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 
 it('mengirim header keamanan pada respons API', function (): void {
-    $response = $this->getJson('/api/health');
+    $response = $this->getJson('/api/v1/health');
 
     $response->assertOk()
         ->assertHeader('X-Content-Type-Options', 'nosniff')

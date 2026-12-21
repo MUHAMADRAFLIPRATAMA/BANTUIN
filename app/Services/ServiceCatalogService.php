@@ -39,6 +39,7 @@ final class ServiceCatalogService
 
         $query = Jasa::query()
             ->tampilPublik()
+            ->with(['kategori', 'foto', 'penyedia.penyediaProfil'])
             ->join('kategori', 'kategori.id', '=', 'jasa.kategori_id')
             ->join('users', 'users.id', '=', 'jasa.penyedia_id')
             ->leftJoin('penyedia_profil', 'penyedia_profil.user_id', '=', 'users.id')

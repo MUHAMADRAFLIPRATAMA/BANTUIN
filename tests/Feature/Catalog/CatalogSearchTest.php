@@ -6,6 +6,7 @@ use App\Enums\ServiceStatus;
 use App\Models\Jasa;
 use App\Models\PenyediaProfil;
 use App\Models\TitikTemu;
+use App\Services\FileStorageService;
 
 it('menampilkan hanya jasa aktif dari penyedia terverifikasi', function (): void {
     $provider = makeProvider();
@@ -131,4 +132,33 @@ it('tidak menampilkan jasa yang belum aktif pada detail', function (): void {
     $jasa = makeService($provider, ['status' => ServiceStatus::Draf]);
 
     $this->getJson('/api/services/'.$jasa->public_id)->assertStatus(404);
+});
+
+it('menyertakan foto utama dan galeri pada list dan detail jasa', function (): void {
+    // Signed URL bergantung pada driver storage produksi; stub agar deterministik di test.
+    $this->app->instance(FileStorageService::class, new class
+    {
+        public function signedUrl(?string $path, ?int $ttlMinutes = null): ?string
+        {
+            return $path === null || $path === '' ? null : 'https://example.test/'.$path;
+        }
+    });
+
+    $provider = makeProvider();
+    $jasa = makeService($provider);
+    $expectedUrl = 'https://example.test/services/'.$jasa->public_id.'/foto.jpg';
+
+    $list = $this->getJson('/api/v1/services')->assertOk();
+
+    expect($list->json('data.0.foto_utama'))->toBe($expectedUrl)
+        ->and($list->json('data.0.foto_urls'))->toBe([$expectedUrl])
+        ->and($list->json('data.0.fotos.0.url'))->toBe($expectedUrl)
+        ->and($list->json('data.0.penyedia.nama'))->not->toBeNull()
+        ->and($list->json('data.0.kategori.nama'))->not->toBeNull();
+
+    $detail = $this->getJson('/api/v1/services/'.$jasa->public_id)->assertOk();
+
+    expect($detail->json('data.foto_utama'))->toBe($expectedUrl)
+        ->and($detail->json('data.fotos'))->toHaveCount(1)
+        ->and($detail->json('data.fotos.0.url'))->toBe($expectedUrl);
 });
