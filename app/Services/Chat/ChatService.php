@@ -102,7 +102,7 @@ final class ChatService
     /**
      * @return Collection<int, Pesan>
      */
-    public function messages(Pesanan $pesanan, User $user, ?int $afterId = null): Collection
+    public function messages(Pesanan $pesanan, User $user, ?int $afterId = null, int $limit = 100): Collection
     {
         $this->assertParticipant($pesanan, $user);
 
@@ -118,6 +118,7 @@ final class ChatService
             ->where('percakapan_id', $conversation->id)
             ->when($afterId !== null, fn ($query) => $query->where('id', '>', $afterId))
             ->orderBy('id')
+            ->limit($limit)
             ->get();
     }
 

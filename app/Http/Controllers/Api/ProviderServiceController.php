@@ -36,13 +36,17 @@ class ProviderServiceController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = Jasa::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = Jasa::query()
             ->where('penyedia_id', $user->id)
             ->with(['kategori', 'foto', 'penyedia.penyediaProfil'])
             ->orderByDesc('created_at')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(JasaResource::collection($items)->resolve(), 'Daftar jasa saya.');
+        return ApiResponse::paginatedCollection($paginator, JasaResource::class, 'Daftar jasa saya.');
     }
 
     public function show(Request $request, Jasa $jasa): JsonResponse
@@ -72,7 +76,7 @@ class ProviderServiceController extends Controller
             $request->file('foto', []),
         );
 
-        $jasa->load(['kategori', 'foto', 'penyedia.penyediaProfil']);
+        $jasa->load(['kategori', 'foto', 'area.zona', 'area.titikTemu', 'penyedia.penyediaProfil']);
 
         return ApiResponse::created((new JasaDetailResource($jasa))->resolve(), 'Jasa dibuat sebagai draf.');
     }
@@ -172,12 +176,16 @@ class ProviderServiceController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = Portofolio::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = Portofolio::query()
             ->where('penyedia_id', $user->id)
             ->orderBy('urutan')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(PortofolioResource::collection($items)->resolve(), 'Portofolio saya.');
+        return ApiResponse::paginatedCollection($paginator, PortofolioResource::class, 'Portofolio saya.');
     }
 
     public function portfolioStore(PortfolioRequest $request): JsonResponse

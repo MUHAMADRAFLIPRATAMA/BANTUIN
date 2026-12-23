@@ -163,7 +163,10 @@ final class PaymentService
             return $log;
         }
 
-        $transaksi = TransaksiPembayaran::query()->where('referensi_gateway', $event->reference)->first();
+        $transaksi = TransaksiPembayaran::query()
+            ->where('referensi_gateway', $event->reference)
+            ->where('vendor', $vendor)
+            ->first();
 
         if ($transaksi === null) {
             $log->forceFill(['hasil' => 'transaksi_tidak_ditemukan', 'diproses_pada' => now()])->save();

@@ -177,6 +177,24 @@ it('melanjutkan percakapan yang sama dan memotong konteks', function (): void {
         ->and(AiMessage::query()->count())->toBe(4);
 });
 
+it('menggunakan pengaturan admin untuk batas konteks percakapan', function (): void {
+    Settings::set('ai.context_messages', 1);
+    $user = makeUser();
+    makeArticle();
+
+    $this->actingAs($user, 'sanctum');
+
+    $first = $this->postJson('/api/ai/chat', ['pesan' => 'Bagaimana cara memesan jasa?'])
+        ->assertOk();
+
+    $this->postJson('/api/ai/chat', [
+        'pesan' => 'Apakah saya bisa memilih jadwal?',
+        'conversation_id' => $first->json('data.conversation_id'),
+    ])->assertOk();
+
+    expect(app(FakeLlmAdapter::class)->lastMessages)->toHaveCount(3);
+});
+
 it('menerapkan kuota percakapan harian', function (): void {
     $user = makeUser();
     Settings::set('ai.daily_conversation_quota', 1);
@@ -188,6 +206,54 @@ it('menerapkan kuota percakapan harian', function (): void {
     $this->postJson('/api/ai/chat', ['pesan' => 'Bagaimana cara membayar?'])
         ->assertStatus(429)
         ->assertJsonPath('code', 'AI_QUOTA_EXCEEDED');
+});
+
+it('menegakkan batas biaya pada percakapan yang sudah ada', function (): void {
+    $user = makeUser();
+    Settings::set('ai.max_conversation_cost_idr', 1);
+
+    $this->actingAs($user, 'sanctum');
+
+    $first = $this->postJson('/api/ai/chat', ['pesan' => 'Bagaimana cara memesan jasa?'])
+        ->assertOk();
+
+    $this->postJson('/api/ai/chat', [
+        'pesan' => 'Bagaimana cara membayar?',
+        'conversation_id' => $first->json('data.conversation_id'),
+    ])->assertStatus(429)
+        ->assertJsonPath('code', 'AI_CONVERSATION_COST_EXCEEDED');
+});
+
+it('menegakkan anggaran token harian pada percakapan yang sudah ada', function (): void {
+    $user = makeUser();
+    Settings::set('ai.daily_token_budget', 1);
+
+    $this->actingAs($user, 'sanctum');
+
+    $first = $this->postJson('/api/ai/chat', ['pesan' => 'Bagaimana cara memesan jasa?'])
+        ->assertOk();
+
+    $this->postJson('/api/ai/chat', [
+        'pesan' => 'Bagaimana cara membayar?',
+        'conversation_id' => $first->json('data.conversation_id'),
+    ])->assertStatus(429)
+        ->assertJsonPath('code', 'AI_DAILY_TOKEN_BUDGET_EXCEEDED');
+});
+
+it('menegakkan anggaran biaya bulanan pada percakapan yang sudah ada', function (): void {
+    $user = makeUser();
+    Settings::set('ai.monthly_budget_idr', 1);
+
+    $this->actingAs($user, 'sanctum');
+
+    $first = $this->postJson('/api/ai/chat', ['pesan' => 'Bagaimana cara memesan jasa?'])
+        ->assertOk();
+
+    $this->postJson('/api/ai/chat', [
+        'pesan' => 'Bagaimana cara membayar?',
+        'conversation_id' => $first->json('data.conversation_id'),
+    ])->assertStatus(429)
+        ->assertJsonPath('code', 'AI_MONTHLY_BUDGET_EXCEEDED');
 });
 
 it('menolak percakapan yang sudah ditutup', function (): void {

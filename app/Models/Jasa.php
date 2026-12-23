@@ -6,6 +6,8 @@ namespace App\Models;
 
 use App\Enums\SatuanHarga;
 use App\Enums\ServiceStatus;
+use App\Enums\UserStatus;
+use App\Enums\VerificationStatus;
 use App\Support\HasPublicId;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -118,6 +120,20 @@ class Jasa extends Model
         return $this->hasMany(Favorit::class, 'jasa_id');
     }
 
+    public function isPubliclyVisible(): bool
+    {
+        $owner = $this->penyedia;
+        $profile = $owner?->penyediaProfil;
+
+        return $owner !== null
+            && $owner->status === UserStatus::Aktif
+            && $owner->dihapus_pada === null
+            && $this->status->isPubliclyVisible()
+            && $profile !== null
+            && $profile->status_verifikasi === VerificationStatus::Terverifikasi
+            && ! $profile->mode_libur;
+    }
+
     /**
      * @param  Builder<Jasa>  $query
      * @return Builder<Jasa>
@@ -126,8 +142,12 @@ class Jasa extends Model
     {
         return $query
             ->where('jasa.status', ServiceStatus::Aktif->value)
-            ->whereHas('penyedia.penyediaProfil', function (Builder $profile): void {
-                $profile->where('status_verifikasi', 'terverifikasi')->where('mode_libur', false);
+            ->whereHas('penyedia', function (Builder $provider): void {
+                $provider->where('status', UserStatus::Aktif->value)
+                    ->whereNull('dihapus_pada')
+                    ->whereHas('penyediaProfil', function (Builder $profile): void {
+                        $profile->where('status_verifikasi', 'terverifikasi')->where('mode_libur', false);
+                    });
             });
     }
 }

@@ -20,7 +20,8 @@ class ChangePasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'current_password' => ['required', 'string', 'max:255'],
+            'current_password' => ['nullable', 'string', 'max:255', 'required_without:confirmation_kode'],
+            'confirmation_kode' => ['nullable', 'digits:6', 'required_without:current_password'],
             'password' => ['required', 'string', 'confirmed', Password::min(10)->uncompromised()],
         ];
     }

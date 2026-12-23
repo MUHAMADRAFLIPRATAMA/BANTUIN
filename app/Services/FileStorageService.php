@@ -34,7 +34,20 @@ final class FileStorageService
 
     public function disk(): string
     {
-        return (string) config('kampusjasa.uploads.disk', 'local');
+        $disk = (string) config('kampusjasa.uploads.disk', 'local');
+        $config = (array) config('filesystems.disks.'.$disk, []);
+        $isPrivate = $disk === 'local'
+            || ($disk === 's3' && ($config['visibility'] ?? 'private') !== 'public' && empty($config['url']));
+
+        if (! $isPrivate) {
+            throw new BusinessException(
+                'Disk unggahan harus bersifat privat.',
+                'UPLOAD_DISK_PRIVATE_REQUIRED',
+                500,
+            );
+        }
+
+        return $disk;
     }
 
     public function storeImage(UploadedFile $file, string $folder, int $maxKb, int $maxDimension = 1600): string

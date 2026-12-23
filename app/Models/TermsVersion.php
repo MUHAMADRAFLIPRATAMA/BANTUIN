@@ -63,7 +63,9 @@ class TermsVersion extends Model
      */
     public function scopeBerlaku(Builder $query): Builder
     {
-        return $query->where('berlaku_dari', '<=', now())->orderByDesc('berlaku_dari');
+        return $query->where('berlaku_dari', '<=', now())
+            ->orderByDesc('berlaku_dari')
+            ->orderByDesc('id');
     }
 
     public static function terbaru(): ?self

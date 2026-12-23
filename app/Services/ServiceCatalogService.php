@@ -12,6 +12,7 @@ use App\Support\Time;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Pencarian dan penemuan jasa (Modul D). Pencarian hanya menampilkan jasa
@@ -49,11 +50,11 @@ final class ServiceCatalogService
             $term = '%'.trim((string) $filters['q']).'%';
 
             $query->where(function ($builder) use ($term): void {
-                $builder->where('jasa.judul', 'ilike', $term)
-                    ->orWhere('jasa.deskripsi', 'ilike', $term)
-                    ->orWhere('kategori.nama', 'ilike', $term)
-                    ->orWhere('users.nama', 'ilike', $term)
-                    ->orWhere('penyedia_profil.nama_tampilan', 'ilike', $term);
+                $builder->whereLike('jasa.judul', $term)
+                    ->orWhereLike('jasa.deskripsi', $term)
+                    ->orWhereLike('kategori.nama', $term)
+                    ->orWhereLike('users.nama', $term)
+                    ->orWhereLike('penyedia_profil.nama_tampilan', $term);
             });
         }
 
@@ -95,7 +96,7 @@ final class ServiceCatalogService
                         ->leftJoin('titik_temu', 'titik_temu.id', '=', 'jasa_area.titik_temu_id')
                         ->leftJoin('zona_layanan', 'zona_layanan.id', '=', 'jasa_area.zona_id')
                         ->whereColumn('jasa_area.jasa_id', 'jasa.id')
-                        ->whereRaw($radiusSql.' <= ?', [...$distanceBindings, (float) $filters['jarak_max']]);
+                        ->whereRaw($radiusSql.' <= CAST(? AS REAL)', [...$distanceBindings, (float) $filters['jarak_max']]);
                 });
             }
         }
@@ -127,7 +128,7 @@ final class ServiceCatalogService
 
         $titles = Jasa::query()
             ->tampilPublik()
-            ->where('judul', 'ilike', $like)
+            ->whereLike('judul', $like)
             ->distinct()
             ->orderBy('judul')
             ->limit(8)
@@ -136,7 +137,7 @@ final class ServiceCatalogService
 
         $categories = Kategori::query()
             ->where('aktif', true)
-            ->where('nama', 'ilike', $like)
+            ->whereLike('nama', $like)
             ->orderBy('nama')
             ->limit(4)
             ->pluck('nama')
@@ -184,7 +185,9 @@ final class ServiceCatalogService
 
     private function distanceExpressionSql(): string
     {
-        return '6371 * 2 * asin(LEAST(1.0, sqrt('
+        $least = DB::getDriverName() === 'sqlite' ? 'MIN' : 'LEAST';
+
+        return '6371 * 2 * asin('.$least.'(1.0, sqrt('
             .'power(sin(radians(COALESCE(titik_temu.lat, zona_layanan.pusat_lat) - ?) / 2), 2)'
             .' + cos(radians(?)) * cos(radians(COALESCE(titik_temu.lat, zona_layanan.pusat_lat)))'
             .' * power(sin(radians(COALESCE(titik_temu.lng, zona_layanan.pusat_lng) - ?) / 2), 2)'

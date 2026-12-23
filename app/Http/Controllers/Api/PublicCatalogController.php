@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\JasaDetailResource;
 use App\Http\Resources\JasaResource;
@@ -48,15 +49,10 @@ class PublicCatalogController extends Controller
 
     public function show(Jasa $jasa): JsonResponse
     {
-        $profile = $jasa->penyedia->penyediaProfil;
+        $visibilityError = $this->publicVisibilityError($jasa);
 
-        if (
-            ! $jasa->status->isPubliclyVisible()
-            || $profile === null
-            || $profile->status_verifikasi->value !== 'terverifikasi'
-            || $profile->mode_libur
-        ) {
-            return ApiResponse::error('Jasa tidak ditemukan.', 404, 'NOT_FOUND');
+        if ($visibilityError !== null) {
+            return $visibilityError;
         }
 
         $jasa = $this->catalog->detail($jasa);
@@ -78,6 +74,12 @@ class PublicCatalogController extends Controller
 
     public function availability(Request $request, Jasa $jasa): JsonResponse
     {
+        $visibilityError = $this->publicVisibilityError($jasa);
+
+        if ($visibilityError !== null) {
+            return $visibilityError;
+        }
+
         $validated = $request->validate([
             'tanggal' => ['nullable', 'date_format:Y-m-d'],
         ]);
@@ -94,7 +96,7 @@ class PublicCatalogController extends Controller
 
     public function provider(User $user): JsonResponse
     {
-        if (! $user->punya_peran_penyedia || $user->penyediaProfil === null) {
+        if ($user->status !== UserStatus::Aktif || $user->dihapus_pada !== null || ! $user->punya_peran_penyedia || $user->penyediaProfil === null) {
             return ApiResponse::error('Penyedia tidak ditemukan.', 404, 'NOT_FOUND');
         }
 
@@ -114,5 +116,14 @@ class PublicCatalogController extends Controller
         $payload['portofolio'] = PortofolioResource::collection($portofolio)->resolve();
 
         return ApiResponse::success($payload, 'Profil publik penyedia.');
+    }
+
+    private function publicVisibilityError(Jasa $jasa): ?JsonResponse
+    {
+        if (! $jasa->isPubliclyVisible()) {
+            return ApiResponse::error('Jasa tidak ditemukan.', 404, 'NOT_FOUND');
+        }
+
+        return null;
     }
 }

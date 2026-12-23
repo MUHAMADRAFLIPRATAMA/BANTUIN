@@ -34,8 +34,12 @@ class ServiceRequestController extends Controller
         /** @var User $user */
         $user = $request->user();
 
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
         return ApiResponse::paginatedCollection(
-            $this->requests->mine($user),
+            $this->requests->mine($user, (int) ($filters['per_page'] ?? 20)),
             PermintaanResource::class,
             'Permintaan jasa saya.',
         );
@@ -89,9 +93,15 @@ class ServiceRequestController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = $this->offers->forRequest($permintaan, $user);
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
 
-        return ApiResponse::success(PenawaranResource::collection($items)->resolve(), 'Daftar penawaran.');
+        return ApiResponse::paginatedCollection(
+            $this->offers->forRequest($permintaan, $user, (int) ($filters['per_page'] ?? 20)),
+            PenawaranResource::class,
+            'Daftar penawaran.',
+        );
     }
 
     public function accept(AcceptOfferRequest $request, PermintaanJasa $permintaan, Penawaran $penawaran): JsonResponse
@@ -108,7 +118,19 @@ class ServiceRequestController extends Controller
             'catatan' => $request->input('catatan'),
         ]);
 
-        $pesanan->load(['jasa', 'penyedia.penyediaProfil', 'user', 'titikTemu', 'opsi', 'foto', 'log']);
+        $pesanan->load([
+            'jasa',
+            'penyedia.penyediaProfil',
+            'user',
+            'titikTemu',
+            'opsi',
+            'foto',
+            'log',
+            'perubahanJadwals.pengaju',
+            'ulasan.penulis',
+            'sengketa.pengaju',
+            'sengketa.bukti',
+        ]);
 
         return ApiResponse::created((new PesananDetailResource($pesanan))->resolve(), 'Penawaran diterima dan pesanan dibuat.');
     }

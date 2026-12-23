@@ -16,6 +16,7 @@ use App\Services\Payment\PayoutService;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class PayoutController extends Controller
 {
@@ -30,15 +31,23 @@ class PayoutController extends Controller
         $user = $request->user();
 
         $account = $this->ledger->account($user->id);
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
 
-        $mutasi = $account->mutasi()->limit(50)->get();
+        $paginator = $account->mutasi()->paginate((int) ($filters['per_page'] ?? 20));
 
         return ApiResponse::success([
             'saldo_tersedia' => $account->saldo_tersedia,
             'saldo_tertahan' => $account->saldo_tertahan,
             'saldo_diblokir' => $account->saldo_diblokir,
-            'mutasi' => MutasiSaldoResource::collection($mutasi)->resolve(),
-        ], 'Saldo dan mutasi penyedia.');
+            'mutasi' => MutasiSaldoResource::collection($paginator->items())->resolve(),
+        ], 'Saldo dan mutasi penyedia.', Response::HTTP_OK, [
+            'current_page' => $paginator->currentPage(),
+            'per_page' => $paginator->perPage(),
+            'total' => $paginator->total(),
+            'last_page' => $paginator->lastPage(),
+        ]);
     }
 
     public function index(Request $request): JsonResponse
@@ -46,13 +55,17 @@ class PayoutController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = Payout::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = Payout::query()
             ->with('rekening')
             ->where('penyedia_id', $user->id)
             ->orderByDesc('id')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(PayoutResource::collection($items)->resolve(), 'Riwayat pencairan dana.');
+        return ApiResponse::paginatedCollection($paginator, PayoutResource::class, 'Riwayat pencairan dana.');
     }
 
     public function store(StorePayoutRequest $request): JsonResponse

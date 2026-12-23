@@ -29,6 +29,7 @@ use App\Services\NotificationService;
 use App\Services\ReportService;
 use App\Services\UserModerationService;
 use App\Support\ApiResponse;
+use App\Support\Csv;
 use App\Support\Settings;
 use App\Support\Time;
 use Carbon\CarbonImmutable;
@@ -49,6 +50,9 @@ class OperationsController extends Controller
         'platform.suspicious_amount',
         'payments.enabled_methods',
         'ai.daily_conversation_quota',
+        'ai.daily_token_budget',
+        'ai.monthly_budget_idr',
+        'ai.max_conversation_cost_idr',
         'ai.context_messages',
         'retention.ai_transcript_days',
         'retention.inactive_account_days',
@@ -119,7 +123,7 @@ class OperationsController extends Controller
         $query = AuditLog::query()->with('aktor')->orderByDesc('id');
 
         if (! empty($filters['aksi'])) {
-            $query->where('aksi', 'ilike', '%'.$filters['aksi'].'%');
+            $query->whereLike('aksi', '%'.$filters['aksi'].'%');
         }
 
         if (! empty($filters['entitas'])) {
@@ -348,23 +352,23 @@ class OperationsController extends Controller
             $query->where('terms_version_id', $version->id);
         }
 
-        $items = $query->orderBy('id')->get();
-
-        return response()->streamDownload(function () use ($items): void {
+        return response()->streamDownload(function () use ($query): void {
             $handle = fopen('php://output', 'wb');
-            fputcsv($handle, ['user_id', 'nama', 'nomor_versi', 'konteks', 'diterima_pada', 'ip', 'user_agent']);
+            fputcsv($handle, Csv::row(['user_id', 'nama', 'nomor_versi', 'konteks', 'diterima_pada', 'ip', 'user_agent']));
 
-            foreach ($items as $acceptance) {
-                fputcsv($handle, [
-                    $acceptance->user?->public_id,
-                    $acceptance->user?->nama,
-                    $acceptance->versi?->nomor_versi,
-                    $acceptance->konteks->value,
-                    $acceptance->diterima_pada?->toIso8601String(),
-                    $acceptance->ip,
-                    $acceptance->user_agent,
-                ]);
-            }
+            $query->chunkById(500, function ($acceptances) use ($handle): void {
+                foreach ($acceptances as $acceptance) {
+                    fputcsv($handle, Csv::row([
+                        $acceptance->user?->public_id,
+                        $acceptance->user?->nama,
+                        $acceptance->versi?->nomor_versi,
+                        $acceptance->konteks->value,
+                        $acceptance->diterima_pada?->toIso8601String(),
+                        $acceptance->ip,
+                        $acceptance->user_agent,
+                    ]));
+                }
+            });
 
             fclose($handle);
         }, 'bukti-persetujuan-snk.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
@@ -411,6 +415,9 @@ class OperationsController extends Controller
             'platform.suspicious_amount' => is_numeric($value) && (int) $value >= 0,
             'payments.enabled_methods' => is_array($value) && array_diff($value, ['va', 'qris', 'ewallet', 'card']) === [],
             'ai.daily_conversation_quota' => is_numeric($value) && (int) $value >= 1 && (int) $value <= 1000,
+            'ai.daily_token_budget' => is_numeric($value) && (int) $value >= 0,
+            'ai.monthly_budget_idr' => is_numeric($value) && (int) $value >= 0,
+            'ai.max_conversation_cost_idr' => is_numeric($value) && (int) $value >= 0,
             'ai.context_messages' => is_numeric($value) && (int) $value >= 4 && (int) $value <= 100,
             'retention.ai_transcript_days' => is_numeric($value) && (int) $value >= 7 && (int) $value <= 365,
             'retention.inactive_account_days' => is_numeric($value) && (int) $value >= 30 && (int) $value <= 3650,

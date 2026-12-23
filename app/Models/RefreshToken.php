@@ -11,6 +11,7 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property int $user_id
+ * @property int|null $access_token_id
  * @property string $family_id
  * @property string $token_hash
  * @property Carbon $expires_at
@@ -25,6 +26,7 @@ class RefreshToken extends Model
 
     protected $fillable = [
         'user_id',
+        'access_token_id',
         'family_id',
         'token_hash',
         'expires_at',

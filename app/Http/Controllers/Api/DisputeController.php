@@ -26,16 +26,20 @@ class DisputeController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = Sengketa::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = Sengketa::query()
             ->with(['pesanan', 'pengaju', 'bukti'])
             ->where(function ($query) use ($user): void {
                 $query->where('pengaju_id', $user->id)
                     ->orWhereHas('pesanan', fn ($pesanan) => $pesanan->where('user_id', $user->id)->orWhere('penyedia_id', $user->id));
             })
             ->orderByDesc('id')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(SengketaResource::collection($items)->resolve(), 'Daftar sengketa saya.');
+        return ApiResponse::paginatedCollection($paginator, SengketaResource::class, 'Daftar sengketa saya.');
     }
 
     public function store(StoreDisputeRequest $request, Pesanan $pesanan): JsonResponse

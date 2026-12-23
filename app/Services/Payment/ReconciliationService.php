@@ -6,6 +6,7 @@ namespace App\Services\Payment;
 
 use App\Enums\PaymentStatus;
 use App\Enums\ReconciliationStatus;
+use App\Exceptions\BusinessException;
 use App\Models\Rekonsiliasi;
 use App\Models\RekonsiliasiSelisih;
 use App\Models\TransaksiPembayaran;
@@ -29,6 +30,10 @@ final class ReconciliationService
     {
         $vendor ??= (string) config('kampusjasa.payments.default_gateway', 'sandbox');
         $gateway = $this->gateways->for($vendor);
+        $timezone = (string) config('kampusjasa.display_timezone', 'Asia/Jakarta');
+        $date = $date->copy()->setTimezone($timezone)->startOfDay();
+        $internalStart = $date->copy()->setTimezone('UTC');
+        $internalEnd = $date->copy()->endOfDay()->setTimezone('UTC');
 
         $entries = $gateway->settlementReport($date);
 
@@ -44,34 +49,67 @@ final class ReconciliationService
             ->where('vendor', $vendor)
             ->where('status', PaymentStatus::Berhasil->value)
             ->whereNotNull('dibayar_pada')
-            ->whereBetween('dibayar_pada', [
-                $date->copy()->startOfDay(),
-                $date->copy()->endOfDay(),
-            ])
+            ->whereBetween('dibayar_pada', [$internalStart, $internalEnd])
             ->get(['referensi_gateway', 'nominal']);
 
         $internalByRef = $internal->pluck('nominal', 'referensi_gateway')->all();
         $internalTotal = (int) $internal->sum('nominal');
 
         $selisih = $gatewayTotal - $internalTotal;
+        $hasDiscrepancies = false;
 
-        return DB::transaction(function () use ($date, $vendor, $gatewayByRef, $internalByRef, $gatewayTotal, $internalTotal, $selisih): Rekonsiliasi {
+        foreach ($gatewayByRef as $reference => $amount) {
+            if (! array_key_exists($reference, $internalByRef) || (int) $internalByRef[$reference] !== (int) $amount) {
+                $hasDiscrepancies = true;
+                break;
+            }
+        }
+
+        if (! $hasDiscrepancies) {
+            foreach ($internalByRef as $reference => $amount) {
+                if (! array_key_exists($reference, $gatewayByRef)) {
+                    $hasDiscrepancies = true;
+                    break;
+                }
+            }
+        }
+
+        $status = ! $hasDiscrepancies && $selisih === 0
+            ? ReconciliationStatus::Cocok
+            : ReconciliationStatus::Selisih;
+
+        return DB::transaction(function () use ($date, $vendor, $gatewayByRef, $internalByRef, $gatewayTotal, $internalTotal, $selisih, $status): Rekonsiliasi {
+            $existing = Rekonsiliasi::query()
+                ->where('tanggal', $date->copy()->startOfDay())
+                ->where('vendor', $vendor)
+                ->lockForUpdate()
+                ->first();
+
+            if ($existing?->status === ReconciliationStatus::Selesai) {
+                throw new BusinessException(
+                    'Rekonsiliasi yang sudah selesai tidak dapat dijalankan ulang.',
+                    'RECONCILIATION_RESOLVED',
+                    409,
+                );
+            }
+
             $rekonsiliasi = Rekonsiliasi::query()->updateOrCreate(
-                ['tanggal' => $date->toDateString(), 'vendor' => $vendor],
+                ['tanggal' => $date->copy()->startOfDay(), 'vendor' => $vendor],
                 [
                     'total_gateway' => $gatewayTotal,
                     'total_internal' => $internalTotal,
                     'selisih' => $selisih,
-                    'status' => $selisih === 0 ? ReconciliationStatus::Cocok : ReconciliationStatus::Selisih,
+                    'status' => $status,
                 ],
             );
 
             RekonsiliasiSelisih::query()->where('rekonsiliasi_id', $rekonsiliasi->id)->delete();
 
             foreach ($gatewayByRef as $reference => $amount) {
-                $internalAmount = (int) ($internalByRef[$reference] ?? 0);
+                $hasInternal = array_key_exists($reference, $internalByRef);
+                $internalAmount = $hasInternal ? (int) $internalByRef[$reference] : 0;
 
-                if ($internalAmount === 0) {
+                if (! $hasInternal) {
                     RekonsiliasiSelisih::create([
                         'rekonsiliasi_id' => $rekonsiliasi->id,
                         'referensi_gateway' => (string) $reference,

@@ -14,6 +14,8 @@ use App\Models\RefreshToken;
 use App\Models\TermsVersion;
 use App\Models\User;
 use App\Support\EmailDomain;
+use App\Support\PhoneNumber;
+use App\Support\UniqueViolation;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -38,15 +40,19 @@ final class AuthService
     public function register(array $data): array
     {
         $email = mb_strtolower(trim($data['email']));
+        $version = $this->resolveTermsVersion($data['terms_version_id']);
 
         $existing = User::query()->where('email', $email)->first();
 
         if ($existing !== null) {
-            // Hindari enumerasi akun: respons sama dengan pendaftaran baru.
-            return ['user' => null, 'registered' => false];
+            return $this->duplicateRegistration($email);
         }
 
-        $version = $this->resolveTermsVersion($data['terms_version_id']);
+        $phoneHash = PhoneNumber::hash($data['no_whatsapp']);
+
+        if ($phoneHash !== null && User::query()->where('no_whatsapp_hash', $phoneHash)->exists()) {
+            return $this->duplicateRegistration($email);
+        }
 
         try {
             $user = DB::transaction(function () use ($data, $email, $version): User {
@@ -77,8 +83,8 @@ final class AuthService
                 return $user;
             });
         } catch (QueryException $exception) {
-            if (($exception->errorInfo[0] ?? null) === '23505') {
-                return ['user' => null, 'registered' => false];
+            if (UniqueViolation::is($exception)) {
+                return $this->duplicateRegistration($email);
             }
 
             throw $exception;
@@ -95,14 +101,23 @@ final class AuthService
     public function verifyRegistration(string $email, string $kode, string $deviceName): array
     {
         $email = mb_strtolower(trim($email));
-        $user = User::query()->where('email', $email)->first();
 
-        if ($user === null) {
-            throw new BusinessException('Kode verifikasi tidak valid.', 'OTP_INVALID', 422);
+        if ($this->otp->consumeDecoyCode($email, $kode)) {
+            throw new BusinessException(
+                'Kode verifikasi tidak valid atau sudah digunakan.',
+                'OTP_INVALID',
+                422,
+            );
         }
 
-        if ($user->email_verified_at !== null) {
-            throw new BusinessException('Email sudah terverifikasi. Silakan masuk.', 'EMAIL_ALREADY_VERIFIED', 422);
+        $user = User::query()->where('email', $email)->first();
+
+        if ($user === null || $user->email_verified_at !== null) {
+            throw new BusinessException(
+                'Kode verifikasi tidak valid atau sudah digunakan.',
+                'OTP_INVALID',
+                422,
+            );
         }
 
         $this->otp->verify($user, OtpPurpose::Registrasi, $email, $kode);
@@ -132,16 +147,12 @@ final class AuthService
     {
         $user = User::query()->where('email', mb_strtolower(trim($email)))->first();
 
-        if ($user === null || ! Hash::check($password, $user->password_hash)) {
+        if ($user === null || $user->password_hash === null || ! Hash::check($password, $user->password_hash)) {
             throw new BusinessException('Email atau kata sandi salah.', 'INVALID_CREDENTIALS', 401);
         }
 
         if ($user->email_verified_at === null) {
-            throw new BusinessException(
-                'Email belum diverifikasi. Periksa kode verifikasi yang dikirim.',
-                'EMAIL_NOT_VERIFIED',
-                403,
-            );
+            throw new BusinessException('Email atau kata sandi salah.', 'INVALID_CREDENTIALS', 401);
         }
 
         if (! $user->status->canTransact()) {
@@ -163,15 +174,20 @@ final class AuthService
     {
         $this->tokens->revokeCurrentAccessToken($user);
 
+        $model = null;
+
         if (is_string($plainRefreshToken) && $plainRefreshToken !== '') {
             $model = RefreshToken::query()
                 ->where('token_hash', hash('sha256', $plainRefreshToken))
                 ->where('user_id', $user->id)
                 ->first();
+        }
 
-            if ($model !== null) {
-                $this->tokens->revokeFamily($model->family_id);
-            }
+        if ($model !== null) {
+            $this->tokens->revokeFamily($model->family_id);
+        } else {
+            // Fail closed: a missing/invalid refresh token must not leave a renewable session.
+            $this->tokens->revokeAllForUser($user);
         }
 
         $this->audit->log('akun.logout', 'users', $user->id, null, null, $user);
@@ -205,7 +221,7 @@ final class AuthService
             return $user;
         }
 
-        $before = $user->role_aktif;
+        $before = $user->role_aktif ?? Role::User;
 
         $user->forceFill(['role_aktif' => $role])->save();
 
@@ -217,10 +233,10 @@ final class AuthService
     /**
      * @return array{user: User, access_token: string, access_expires_at: Carbon, refresh_token: string}
      */
-    private function issueSession(User $user, string $deviceName): array
+    public function issueSession(User $user, string $deviceName): array
     {
         $access = $this->tokens->issueAccessToken($user, $deviceName);
-        $refresh = $this->tokens->issueRefreshToken($user);
+        $refresh = $this->tokens->issueRefreshToken($user, null, $access['access_token_id']);
 
         return [
             'user' => $user,
@@ -230,11 +246,24 @@ final class AuthService
         ];
     }
 
+    /**
+     * @return array{user: null, registered: false}
+     */
+    private function duplicateRegistration(string $email): array
+    {
+        // Send a decoy OTP without linking it to a user. It cannot create a
+        // session, while the response and mail side effect stay uniform.
+        $this->otp->issueAndSend(null, OtpPurpose::Registrasi, $email, OtpChannel::Email);
+
+        return ['user' => null, 'registered' => false];
+    }
+
     private function resolveTermsVersion(string $publicId): TermsVersion
     {
         $version = TermsVersion::query()->where('public_id', $publicId)->first();
+        $current = $this->terms->current();
 
-        if ($version === null || $version->berlaku_dari->isFuture()) {
+        if ($version === null || $current === null || $version->id !== $current->id) {
             throw new BusinessException(
                 'Anda harus menyetujui Syarat dan Ketentuan versi terbaru.',
                 'TERMS_NOT_ACCEPTED',

@@ -43,8 +43,9 @@ it('menolak akun yang belum memverifikasi email', function (): void {
     $this->postJson('/api/auth/login', [
         'email' => 'budi@kampus.ac.id',
         'password' => 'PasswordKuat123!',
-    ])->assertStatus(403)
-        ->assertJsonPath('code', 'EMAIL_NOT_VERIFIED');
+    ])->assertStatus(401)
+        ->assertJsonPath('code', 'INVALID_CREDENTIALS')
+        ->assertJsonPath('message', 'Email atau kata sandi salah.');
 });
 
 it('menolak akun yang ditangguhkan', function (): void {

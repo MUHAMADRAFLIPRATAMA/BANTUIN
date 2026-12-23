@@ -52,6 +52,8 @@ final class AiOrchestrator
             throw new BusinessException('Pesan tidak valid (1-2000 karakter).', 'AI_MESSAGE_INVALID', 422);
         }
 
+        $this->assertGlobalBudget();
+
         $conversation = $this->resolveConversation($user, $data);
         $pesanan = $this->resolveOrderContext($user, $conversation, $data['pesanan_id'] ?? null);
 
@@ -113,6 +115,8 @@ final class AiOrchestrator
             $history,
             $maskedText,
         );
+
+        $this->assertConversationBudget($conversation);
 
         $started = microtime(true);
         $flag = null;
@@ -261,27 +265,95 @@ final class AiOrchestrator
         $start = now()->startOfDay();
         $end = now()->endOfDay();
 
-        $used = AiConversation::query()
-            ->where('user_id', $user->id)
-            ->whereBetween('mulai_pada', [$start, $end])
-            ->count();
+        return DB::transaction(function () use ($user, $data, $quota, $start, $end): AiConversation {
+            User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
 
-        if ($used >= $quota) {
+            $used = AiConversation::query()
+                ->where('user_id', $user->id)
+                ->whereBetween('mulai_pada', [$start, $end])
+                ->count();
+
+            if ($used >= $quota) {
+                throw new BusinessException(
+                    'Kuota percakapan asisten untuk hari ini sudah habis. Silakan hubungi admin melalui formulir bantuan.',
+                    'AI_QUOTA_EXCEEDED',
+                    429,
+                );
+            }
+
+            return AiConversation::create([
+                'user_id' => $user->id,
+                'kanal' => (string) ($data['kanal'] ?? 'web'),
+                'status' => AiConversationStatus::Aktif,
+                'prompt_version_id' => AiPromptVersion::aktif()?->id,
+                'mulai_pada' => now(),
+                'terakhir_pada' => now(),
+            ]);
+        });
+    }
+
+    private function assertConversationBudget(AiConversation $conversation): void
+    {
+        $maxConversationCost = (int) Settings::get('ai.max_conversation_cost_idr', 150);
+
+        if ($maxConversationCost <= 0) {
+            return;
+        }
+
+        $conversationCost = (int) AiMessage::query()
+            ->where('conversation_id', $conversation->id)
+            ->where('peran', AiRole::Assistant)
+            ->sum('biaya_idr');
+
+        if ($conversationCost >= $maxConversationCost) {
             throw new BusinessException(
-                'Kuota percakapan asisten untuk hari ini sudah habis. Silakan hubungi admin melalui formulir bantuan.',
-                'AI_QUOTA_EXCEEDED',
+                'Batas biaya percakapan asisten telah tercapai. Silakan buat percakapan baru atau hubungi admin.',
+                'AI_CONVERSATION_COST_EXCEEDED',
                 429,
             );
         }
+    }
 
-        return AiConversation::create([
-            'user_id' => $user->id,
-            'kanal' => (string) ($data['kanal'] ?? 'web'),
-            'status' => AiConversationStatus::Aktif,
-            'prompt_version_id' => AiPromptVersion::aktif()?->id,
-            'mulai_pada' => now(),
-            'terakhir_pada' => now(),
-        ]);
+    private function assertGlobalBudget(): void
+    {
+        $dailyTokenBudget = (int) Settings::get('ai.daily_token_budget', 2000000);
+
+        if ($dailyTokenBudget > 0) {
+            $start = now()->startOfDay();
+            $end = now()->endOfDay();
+            $tokensIn = (int) AiMessage::query()
+                ->whereBetween('dibuat_pada', [$start, $end])
+                ->sum('token_masuk');
+            $tokensOut = (int) AiMessage::query()
+                ->whereBetween('dibuat_pada', [$start, $end])
+                ->sum('token_keluar');
+
+            if ($tokensIn + $tokensOut >= $dailyTokenBudget) {
+                throw new BusinessException(
+                    'Anggaran token harian asisten telah tercapai. Silakan coba lagi besok.',
+                    'AI_DAILY_TOKEN_BUDGET_EXCEEDED',
+                    429,
+                );
+            }
+        }
+
+        $monthlyBudget = (int) Settings::get('ai.monthly_budget_idr', 500000);
+
+        if ($monthlyBudget <= 0) {
+            return;
+        }
+
+        $spent = (int) AiMessage::query()
+            ->whereBetween('dibuat_pada', [now()->startOfMonth(), now()->endOfMonth()])
+            ->sum('biaya_idr');
+
+        if ($spent >= $monthlyBudget) {
+            throw new BusinessException(
+                'Anggaran biaya bulanan asisten telah tercapai. Silakan hubungi admin.',
+                'AI_MONTHLY_BUDGET_EXCEEDED',
+                429,
+            );
+        }
     }
 
     private function resolveOrderContext(User $user, AiConversation $conversation, ?string $requestedOrder): ?Pesanan
@@ -326,7 +398,7 @@ final class AiOrchestrator
      */
     private function history(AiConversation $conversation): array
     {
-        $limit = (int) config('kampusjasa.ai.context_messages', 20);
+        $limit = max(1, Settings::int('ai.context_messages', 20));
 
         return AiMessage::query()
             ->where('conversation_id', $conversation->id)

@@ -13,7 +13,7 @@ use App\Models\PermintaanJasa;
 use App\Models\User;
 use App\Services\AuditLogger;
 use App\Services\ForbiddenContentChecker;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -81,9 +81,9 @@ final class OfferService
     }
 
     /**
-     * @return Collection<int, Penawaran>
+     * @return LengthAwarePaginator<int, Penawaran>
      */
-    public function forRequest(PermintaanJasa $permintaan, User $user): Collection
+    public function forRequest(PermintaanJasa $permintaan, User $user, int $perPage = 20): LengthAwarePaginator
     {
         if ($permintaan->user_id !== $user->id && ! $user->isAdmin()) {
             throw BusinessException::forbidden('Anda tidak berhak melihat penawaran permintaan ini.');
@@ -93,18 +93,18 @@ final class OfferService
             ->with('penyedia.penyediaProfil')
             ->where('permintaan_id', $permintaan->id)
             ->orderByDesc('harga')
-            ->get();
+            ->paginate($perPage);
     }
 
     /**
-     * @return Collection<int, Penawaran>
+     * @return LengthAwarePaginator<int, Penawaran>
      */
-    public function mine(User $provider): Collection
+    public function mine(User $provider, int $perPage = 20): LengthAwarePaginator
     {
         return Penawaran::query()
             ->with(['permintaan.kategori', 'permintaan.titikTemu'])
             ->where('penyedia_id', $provider->id)
             ->orderByDesc('created_at')
-            ->get();
+            ->paginate($perPage);
     }
 }

@@ -106,7 +106,15 @@ final class ServiceManagementService
             }
 
             if (array_key_exists('zona_ids', $data) || array_key_exists('titik_temu_ids', $data)) {
-                $this->syncArea($jasa, $data['zona_ids'] ?? [], $data['titik_temu_ids'] ?? []);
+                $currentArea = $jasa->area()->with(['zona', 'titikTemu'])->get();
+                $zonaIds = array_key_exists('zona_ids', $data)
+                    ? ($data['zona_ids'] ?? [])
+                    : $currentArea->map(fn ($area): ?string => $area->zona?->public_id)->filter()->values()->all();
+                $titikIds = array_key_exists('titik_temu_ids', $data)
+                    ? ($data['titik_temu_ids'] ?? [])
+                    : $currentArea->map(fn ($area): ?string => $area->titikTemu?->public_id)->filter()->values()->all();
+
+                $this->syncArea($jasa, $zonaIds, $titikIds);
             }
 
             $this->addPhotos($jasa, $photos);

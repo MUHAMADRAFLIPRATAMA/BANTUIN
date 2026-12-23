@@ -32,6 +32,27 @@ it('menerapkan perubahan jadwal setelah kedua pihak setuju', function (): void {
     );
 });
 
+it('menyertakan riwayat dan relasi pendukung pada detail pesanan', function (): void {
+    $user = makeUser();
+    $provider = makeProvider();
+    $jasa = makeService($provider);
+    $pesanan = makePaidOrder($user, $jasa);
+
+    $this->actingAs($user, 'sanctum');
+    $rescheduleId = $this->postJson('/api/orders/'.$pesanan->public_id.'/reschedule', [
+        'jadwal_baru' => now()->addDays(2)->toIso8601String(),
+        'alasan' => 'Perlu menyesuaikan jadwal pengerjaan.',
+    ])->assertCreated()->json('data.id');
+
+    $response = $this->getJson('/api/orders/'.$pesanan->public_id)->assertOk();
+
+    expect($response->json('data.perubahan_jadwals.0.id'))->toBe($rescheduleId)
+        ->and($response->json('data.perubahan_jadwals.0.pengaju_id'))->toBe($user->public_id)
+        ->and($response->json('data'))->toHaveKeys(['ulasan', 'sengketa'])
+        ->and($response->json('data.ulasan'))->toBeNull()
+        ->and($response->json('data.sengketa'))->toBeNull();
+});
+
 it('menolak pengajuan perubahan jadwal ganda', function (): void {
     $user = makeUser();
     $provider = makeProvider();

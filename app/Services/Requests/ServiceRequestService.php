@@ -176,13 +176,13 @@ final class ServiceRequestService
     /**
      * @return LengthAwarePaginator<int, PermintaanJasa>
      */
-    public function mine(User $user): LengthAwarePaginator
+    public function mine(User $user, int $perPage = 20): LengthAwarePaginator
     {
         return PermintaanJasa::query()
             ->with(['kategori', 'titikTemu'])
             ->withCount('penawaran')
             ->where('user_id', $user->id)
             ->orderByDesc('created_at')
-            ->paginate(20);
+            ->paginate($perPage);
     }
 }

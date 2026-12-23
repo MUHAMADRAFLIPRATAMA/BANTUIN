@@ -48,10 +48,10 @@ class AppServiceProvider extends ServiceProvider
 
         // 5 percobaan per 15 menit per akun dan per IP (FR-A07, NFR-09).
         RateLimiter::for('login', function (Request $request) {
-            $email = Str::lower((string) $request->input('email'));
+            $email = Str::lower(trim((string) $request->input('email')));
 
             return [
-                Limit::perMinutes(15, 5)->by('login-account:'.sha1($email.'|'.$request->ip())),
+                Limit::perMinutes(15, 5)->by('login-account:'.sha1($email)),
                 Limit::perMinutes(15, 5)->by('login-ip:'.$request->ip()),
             ];
         });

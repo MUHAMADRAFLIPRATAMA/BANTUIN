@@ -70,6 +70,10 @@ class ReviewController extends Controller
 
     public function forJasa(Jasa $jasa): JsonResponse
     {
+        if (! $jasa->isPubliclyVisible()) {
+            return ApiResponse::error('Jasa tidak ditemukan.', 404, 'NOT_FOUND');
+        }
+
         $items = $this->reviews->forJasa($jasa);
 
         return ApiResponse::success(UlasanResource::collection($items)->resolve(), 'Ulasan jasa.');

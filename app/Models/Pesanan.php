@@ -223,6 +223,22 @@ class Pesanan extends Model
         return $this->hasOne(Ulasan::class, 'pesanan_id');
     }
 
+    /**
+     * @return HasMany<PerubahanJadwal, $this>
+     */
+    public function perubahanJadwals(): HasMany
+    {
+        return $this->hasMany(PerubahanJadwal::class, 'pesanan_id')->orderByDesc('id');
+    }
+
+    /**
+     * @return HasOne<Sengketa, $this>
+     */
+    public function sengketa(): HasOne
+    {
+        return $this->hasOne(Sengketa::class, 'pesanan_id');
+    }
+
     public function isParticipant(int $userId): bool
     {
         return $this->user_id === $userId || $this->penyedia_id === $userId;

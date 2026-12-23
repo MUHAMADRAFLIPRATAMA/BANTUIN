@@ -19,7 +19,8 @@ class DeleteAccountRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'password' => ['required', 'string', 'max:255'],
+            'password' => ['nullable', 'string', 'max:255'],
+            'kode' => ['nullable', 'digits:6'],
         ];
     }
 }

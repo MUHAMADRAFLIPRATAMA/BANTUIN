@@ -97,7 +97,19 @@ class OrderController extends Controller
             'alamat' => $request->input('alamat'),
         ], $request->file('foto', []));
 
-        $pesanan->load(['jasa', 'penyedia.penyediaProfil', 'user', 'titikTemu', 'opsi', 'foto', 'log']);
+        $pesanan->load([
+            'jasa',
+            'penyedia.penyediaProfil',
+            'user',
+            'titikTemu',
+            'opsi',
+            'foto',
+            'log',
+            'perubahanJadwals.pengaju',
+            'ulasan.penulis',
+            'sengketa.pengaju',
+            'sengketa.bukti',
+        ]);
 
         return ApiResponse::created((new PesananDetailResource($pesanan))->resolve(), 'Pesanan dibuat dan menunggu konfirmasi penyedia.');
     }
@@ -106,7 +118,19 @@ class OrderController extends Controller
     {
         $this->authorize('view', $pesanan);
 
-        $pesanan->load(['jasa', 'penyedia.penyediaProfil', 'user', 'titikTemu', 'opsi', 'foto', 'log']);
+        $pesanan->load([
+            'jasa',
+            'penyedia.penyediaProfil',
+            'user',
+            'titikTemu',
+            'opsi',
+            'foto',
+            'log',
+            'perubahanJadwals.pengaju',
+            'ulasan.penulis',
+            'sengketa.pengaju',
+            'sengketa.bukti',
+        ]);
 
         return ApiResponse::success((new PesananDetailResource($pesanan))->resolve(), 'Detail pesanan.');
     }
@@ -249,7 +273,19 @@ class OrderController extends Controller
 
     private function detailResponse(Pesanan $pesanan, string $message): JsonResponse
     {
-        $pesanan->load(['jasa', 'penyedia.penyediaProfil', 'user', 'titikTemu', 'opsi', 'foto', 'log']);
+        $pesanan->load([
+            'jasa',
+            'penyedia.penyediaProfil',
+            'user',
+            'titikTemu',
+            'opsi',
+            'foto',
+            'log',
+            'perubahanJadwals.pengaju',
+            'ulasan.penulis',
+            'sengketa.pengaju',
+            'sengketa.bukti',
+        ]);
 
         return ApiResponse::success((new PesananDetailResource($pesanan))->resolve(), $message);
     }

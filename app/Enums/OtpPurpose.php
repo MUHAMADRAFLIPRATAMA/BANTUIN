@@ -10,6 +10,8 @@ enum OtpPurpose: string
     case ResetSandi = 'reset_sandi';
     case UbahEmail = 'ubah_email';
     case UbahRekening = 'ubah_rekening';
+    case HapusAkun = 'hapus_akun';
+    case KonfirmasiProfil = 'konfirmasi_profil';
 
     public function label(): string
     {
@@ -18,6 +20,8 @@ enum OtpPurpose: string
             self::ResetSandi => 'Pemulihan Kata Sandi',
             self::UbahEmail => 'Perubahan Email',
             self::UbahRekening => 'Perubahan Rekening',
+            self::HapusAkun => 'Hapus Akun',
+            self::KonfirmasiProfil => 'Konfirmasi Profil',
         };
     }
 
@@ -28,6 +32,8 @@ enum OtpPurpose: string
             self::UbahEmail => 5,
             self::UbahRekening => 5,
             self::ResetSandi => 30,
+            self::HapusAkun => 5,
+            self::KonfirmasiProfil => 5,
         };
     }
 }

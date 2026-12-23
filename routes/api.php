@@ -61,9 +61,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', HealthController::class)->name('api.health');
 
 Route::prefix('auth')->name('api.auth.')->group(function (): void {
-    Route::get('/google/redirect', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
-    Route::get('/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
-    Route::post('/google/register', [GoogleAuthController::class, 'register'])->name('google.register');
+    Route::get('/google/redirect', [GoogleAuthController::class, 'redirect'])->middleware('throttle:api')->name('google.redirect');
+    Route::get('/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:api')->name('google.callback');
+    Route::post('/google/register', [GoogleAuthController::class, 'register'])->middleware('throttle:api')->name('google.register');
+    Route::post('/google/exchange', [GoogleAuthController::class, 'exchange'])->middleware('throttle:api')->name('google.exchange');
 });
 
 // --- Publik: autentikasi ---
@@ -124,7 +125,7 @@ if (! app()->environment('production')) {
 }
 
 // --- Terautentikasi ---
-Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
+Route::middleware(['auth:sanctum', 'auth.idle', 'active.account'])->group(function (): void {
     Route::get('/me', [AuthController::class, 'me'])->name('api.me');
 
     Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.auth.logout');
@@ -135,12 +136,18 @@ Route::middleware(['auth:sanctum', 'auth.idle'])->group(function (): void {
         Route::get('/', [ProfileController::class, 'show'])->name('show');
         Route::patch('/', [ProfileController::class, 'update'])->name('update');
         Route::post('/avatar', [ProfileController::class, 'avatar'])->middleware('throttle:upload')->name('avatar');
+        Route::post('/confirmation-otp', [ProfileController::class, 'requestConfirmationOtp'])->middleware('throttle:otp')->name('confirmation-otp');
         Route::post('/email', [ProfileController::class, 'requestEmailChange'])->middleware('throttle:otp')->name('email.request');
         Route::post('/email/verify', [ProfileController::class, 'verifyEmailChange'])->middleware('throttle:otp')->name('email.verify');
         Route::post('/password', [ProfileController::class, 'changePassword'])->middleware('throttle:password-reset')->name('password');
     });
 
-    Route::delete('/account', [AccountController::class, 'destroy'])->name('api.account.destroy');
+    Route::post('/account/otp', [AccountController::class, 'sendOtp'])
+        ->middleware('throttle:otp')
+        ->name('api.account.otp');
+    Route::delete('/account', [AccountController::class, 'destroy'])
+        ->middleware('throttle:password-reset')
+        ->name('api.account.destroy');
 
     Route::get('/devices', [DeviceController::class, 'index'])->name('api.devices.index');
     Route::delete('/devices/{tokenId}', [DeviceController::class, 'destroy'])->whereNumber('tokenId')->name('api.devices.destroy');

@@ -25,6 +25,7 @@ class PerubahanJadwalResource extends JsonResource
             'jadwal_baru' => Time::toApi($this->jadwal_baru),
             'alasan' => $this->alasan,
             'status' => $this->status,
+            'pengaju_id' => $this->whenLoaded('pengaju', fn () => $this->pengaju->public_id),
             'disetujui_pembeli_pada' => Time::toApi($this->disetujui_pembeli_pada),
             'disetujui_penyedia_pada' => Time::toApi($this->disetujui_penyedia_pada),
             'dibuat_pada' => Time::toApi($this->created_at),

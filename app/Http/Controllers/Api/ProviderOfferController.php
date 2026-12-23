@@ -61,8 +61,13 @@ class ProviderOfferController extends Controller
         /** @var User $provider */
         $provider = $request->user();
 
-        return ApiResponse::success(
-            PenawaranResource::collection($this->offers->mine($provider))->resolve(),
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        return ApiResponse::paginatedCollection(
+            $this->offers->mine($provider, (int) ($filters['per_page'] ?? 20)),
+            PenawaranResource::class,
             'Penawaran saya.',
         );
     }

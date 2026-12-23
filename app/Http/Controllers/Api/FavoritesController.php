@@ -20,17 +20,18 @@ class FavoritesController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $services = Jasa::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = Jasa::query()
             ->tampilPublik()
             ->whereIn('jasa.id', Favorit::query()->select('jasa_id')->where('user_id', $user->id))
             ->with(['kategori', 'foto', 'penyedia.penyediaProfil'])
             ->orderByDesc('jasa.created_at')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(
-            JasaResource::collection($services)->resolve(),
-            'Daftar jasa favorit.',
-        );
+        return ApiResponse::paginatedCollection($paginator, JasaResource::class, 'Daftar jasa favorit.');
     }
 
     public function store(Request $request, Jasa $jasa): JsonResponse

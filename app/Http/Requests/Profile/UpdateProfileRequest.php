@@ -22,6 +22,8 @@ class UpdateProfileRequest extends FormRequest
             'nama' => ['sometimes', 'string', 'min:2', 'max:120'],
             'bio' => ['sometimes', 'nullable', 'string', 'max:500'],
             'no_whatsapp' => ['sometimes', 'nullable', 'string', 'regex:/^(\+?62|0)8[1-9][0-9]{6,11}$/'],
+            'current_password' => ['sometimes', 'string', 'max:255'],
+            'confirmation_kode' => ['sometimes', 'digits:6'],
         ];
     }
 

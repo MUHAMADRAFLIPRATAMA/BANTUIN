@@ -25,9 +25,16 @@ class AppealController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = Sanksi::query()->where('user_id', $user->id)->orderByDesc('id')->get();
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
 
-        return ApiResponse::success(SanksiResource::collection($items)->resolve(), 'Sanksi saya.');
+        $paginator = Sanksi::query()
+            ->where('user_id', $user->id)
+            ->orderByDesc('id')
+            ->paginate((int) ($filters['per_page'] ?? 20));
+
+        return ApiResponse::paginatedCollection($paginator, SanksiResource::class, 'Sanksi saya.');
     }
 
     public function store(StoreAppealRequest $request): JsonResponse
@@ -50,12 +57,16 @@ class AppealController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = Banding::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = Banding::query()
             ->with('sanksi')
             ->where('user_id', $user->id)
             ->orderByDesc('id')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(BandingResource::collection($items)->resolve(), 'Banding saya.');
+        return ApiResponse::paginatedCollection($paginator, BandingResource::class, 'Banding saya.');
     }
 }

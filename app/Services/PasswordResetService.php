@@ -8,6 +8,7 @@ use App\Enums\OtpChannel;
 use App\Enums\OtpPurpose;
 use App\Exceptions\BusinessException;
 use App\Mail\PasswordResetMail;
+use App\Models\OtpCode;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,17 @@ final class PasswordResetService
         private readonly TokenService $tokens,
         private readonly AuditLogger $audit,
     ) {}
+
+    public function invalidateForUser(User $user): void
+    {
+        DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+
+        OtpCode::query()
+            ->where('user_id', $user->id)
+            ->where('jenis', OtpPurpose::ResetSandi->value)
+            ->whereNull('dipakai_pada')
+            ->update(['dipakai_pada' => now()]);
+    }
 
     public function sendLink(string $email): void
     {
@@ -50,31 +62,32 @@ final class PasswordResetService
     {
         $email = mb_strtolower(trim($email));
 
-        $row = DB::table('password_reset_tokens')->where('email', $email)->first();
+        DB::transaction(function () use ($email, $token, $password): void {
+            $row = DB::table('password_reset_tokens')
+                ->where('email', $email)
+                ->lockForUpdate()
+                ->first();
 
-        if ($row === null || ! hash_equals((string) $row->token, hash('sha256', $token))) {
-            throw new BusinessException('Tautan reset tidak valid atau sudah digunakan.', 'RESET_TOKEN_INVALID', 422);
-        }
+            if ($row === null || ! hash_equals((string) $row->token, hash('sha256', $token))) {
+                throw new BusinessException('Tautan reset tidak valid atau sudah digunakan.', 'RESET_TOKEN_INVALID', 422);
+            }
 
-        $createdAt = Carbon::parse((string) $row->created_at);
-        $ttl = (int) config('kampusjasa.auth.password_reset_ttl_minutes', 30);
+            $createdAt = Carbon::parse((string) $row->created_at);
+            $ttl = (int) config('kampusjasa.auth.password_reset_ttl_minutes', 30);
 
-        if ($createdAt->addMinutes($ttl)->isPast()) {
-            DB::table('password_reset_tokens')->where('email', $email)->delete();
+            if ($createdAt->addMinutes($ttl)->isPast()) {
+                throw new BusinessException('Tautan reset sudah kedaluwarsa. Minta tautan baru.', 'RESET_TOKEN_EXPIRED', 422);
+            }
 
-            throw new BusinessException('Tautan reset sudah kedaluwarsa. Minta tautan baru.', 'RESET_TOKEN_EXPIRED', 422);
-        }
+            $user = User::query()->where('email', $email)->lockForUpdate()->first();
 
-        $user = User::query()->where('email', $email)->first();
+            if ($user === null) {
+                throw new BusinessException('Tautan reset tidak valid atau sudah digunakan.', 'RESET_TOKEN_INVALID', 422);
+            }
 
-        if ($user === null) {
-            throw new BusinessException('Tautan reset tidak valid atau sudah digunakan.', 'RESET_TOKEN_INVALID', 422);
-        }
-
-        DB::transaction(function () use ($user, $email, $password): void {
             $user->forceFill(['password_hash' => $password])->save();
 
-            DB::table('password_reset_tokens')->where('email', $email)->delete();
+            $this->invalidateForUser($user);
 
             $this->tokens->revokeAllForUser($user);
 
@@ -84,13 +97,14 @@ final class PasswordResetService
 
     public function sendOtp(string $identifier): void
     {
+        $channel = str_contains($identifier, '@') ? OtpChannel::Email : OtpChannel::WhatsApp;
+        $this->otp->assertChannelAvailable($channel);
+
         $user = User::findByIdentifier($identifier);
 
         if ($user === null) {
             return;
         }
-
-        $channel = str_contains($identifier, '@') ? OtpChannel::Email : OtpChannel::WhatsApp;
 
         $this->otp->issueAndSend($user, OtpPurpose::ResetSandi, $identifier, $channel);
     }
@@ -100,17 +114,26 @@ final class PasswordResetService
         $user = User::findByIdentifier($identifier);
 
         if ($user === null) {
-            throw new BusinessException('Kode verifikasi tidak valid.', 'OTP_INVALID', 422);
+            throw new BusinessException(
+                'Kode verifikasi tidak valid atau sudah digunakan.',
+                'OTP_INVALID',
+                422,
+            );
         }
 
-        $this->otp->verify($user, OtpPurpose::ResetSandi, $identifier, $kode);
+        $this->otp->verify(
+            $user,
+            OtpPurpose::ResetSandi,
+            $identifier,
+            $kode,
+            function () use ($user, $password): void {
+                $user->forceFill(['password_hash' => $password])->save();
 
-        DB::transaction(function () use ($user, $password): void {
-            $user->forceFill(['password_hash' => $password])->save();
+                $this->invalidateForUser($user);
+                $this->tokens->revokeAllForUser($user);
 
-            $this->tokens->revokeAllForUser($user);
-
-            $this->audit->log('akun.reset_sandi', 'users', $user->id, null, null, $user);
-        });
+                $this->audit->log('akun.reset_sandi', 'users', $user->id, null, null, $user);
+            },
+        );
     }
 }

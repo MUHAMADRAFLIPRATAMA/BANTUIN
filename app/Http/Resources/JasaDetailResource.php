@@ -44,6 +44,18 @@ class JasaDetailResource extends JasaResource
                     'lng' => (float) $area->titikTemu->lng,
                 ],
             ])->all()),
+            'zona_ids' => $this->whenLoaded('area', fn () => $this->area
+                ->map(fn ($area): ?string => $area->zona?->public_id)
+                ->filter()
+                ->unique()
+                ->values()
+                ->all()),
+            'titik_temu_ids' => $this->whenLoaded('area', fn () => $this->area
+                ->map(fn ($area): ?string => $area->titikTemu?->public_id)
+                ->filter()
+                ->unique()
+                ->values()
+                ->all()),
         ];
     }
 }

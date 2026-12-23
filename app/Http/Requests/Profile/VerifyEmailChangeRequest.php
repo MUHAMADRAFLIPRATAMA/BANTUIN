@@ -21,6 +21,8 @@ class VerifyEmailChangeRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email:rfc', 'max:190'],
             'kode' => ['required', 'digits:6'],
+            'current_password' => ['nullable', 'string', 'max:255', 'required_without:confirmation_kode'],
+            'confirmation_kode' => ['nullable', 'digits:6', 'required_without:current_password'],
         ];
     }
 }

@@ -82,14 +82,19 @@ class TermsController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $items = TermsAcceptance::query()
+        $filters = $request->validate([
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+
+        $paginator = TermsAcceptance::query()
             ->with('versi')
             ->where('user_id', $user->id)
             ->orderByDesc('diterima_pada')
-            ->get();
+            ->paginate((int) ($filters['per_page'] ?? 20));
 
-        return ApiResponse::success(
-            TermsAcceptanceResource::collection($items)->resolve(),
+        return ApiResponse::paginatedCollection(
+            $paginator,
+            TermsAcceptanceResource::class,
             'Riwayat persetujuan Syarat dan Ketentuan.',
         );
     }

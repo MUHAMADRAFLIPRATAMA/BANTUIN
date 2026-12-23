@@ -63,18 +63,30 @@ class ChatController extends Controller
     {
         $this->authorize('view', $pesanan);
 
-        $request->validate([
+        $validated = $request->validate([
             'after_id' => ['nullable', 'integer', 'min:1'],
+            'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
         /** @var User $user */
         $user = $request->user();
 
         $afterId = $request->integer('after_id') ?: null;
+        $limit = (int) ($validated['limit'] ?? 100);
 
-        $items = $this->chat->messages($pesanan, $user, $afterId)->load('pengirim');
+        $items = $this->chat->messages($pesanan, $user, $afterId, $limit + 1);
+        $hasMore = $items->count() > $limit;
+        $items = $items->take($limit)->values()->load('pengirim');
 
-        return ApiResponse::success(PesanResource::collection($items)->resolve(), 'Pesan percakapan.');
+        return ApiResponse::success(
+            PesanResource::collection($items)->resolve(),
+            'Pesan percakapan.',
+            200,
+            [
+                'has_more' => $hasMore,
+                'next_after_id' => $items->last()?->id,
+            ],
+        );
     }
 
     public function store(StoreMessageRequest $request, Pesanan $pesanan): JsonResponse

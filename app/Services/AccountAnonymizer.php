@@ -34,13 +34,30 @@ final class AccountAnonymizer
                 'nama' => 'Pengguna Dihapus',
                 'email' => 'dihapus-'.$user->id.'-'.Str::lower(Str::random(6)).'@anon.kampusjasa.invalid',
                 'no_whatsapp' => null,
+                'no_whatsapp_hash' => null,
                 'bio' => null,
                 'foto' => null,
+                'google_id' => null,
+                'avatar' => null,
+                'email_verified_at' => null,
+                'email_kampus' => false,
+                'email_kampus_domain' => null,
+                'remember_token' => null,
                 'password_hash' => Str::random(64),
                 'status' => UserStatus::Nonaktif,
                 'dihapus_pada' => now(),
                 'anonimisasi_pada' => now(),
             ])->save();
+
+            $providerProfile = $user->penyediaProfil;
+
+            if ($providerProfile !== null) {
+                $providerProfile->forceFill([
+                    'nama_tampilan' => 'Penyedia Dihapus',
+                    'bio' => null,
+                    'foto' => null,
+                ])->save();
+            }
 
             $this->audit->log(
                 aksi: 'akun.anonimisasi',

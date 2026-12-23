@@ -29,9 +29,9 @@ final class ArticleRetriever
             ->terbitDitinjau()
             ->where(function ($builder) use ($keywords): void {
                 foreach ($keywords as $keyword) {
-                    $builder->orWhere('judul', 'ilike', '%'.$keyword.'%')
-                        ->orWhere('isi_markdown', 'ilike', '%'.$keyword.'%')
-                        ->orWhere('kategori', 'ilike', '%'.$keyword.'%');
+                    $builder->orWhereLike('judul', '%'.$keyword.'%')
+                        ->orWhereLike('isi_markdown', '%'.$keyword.'%')
+                        ->orWhereLike('kategori', '%'.$keyword.'%');
                 }
             })
             ->limit(50)

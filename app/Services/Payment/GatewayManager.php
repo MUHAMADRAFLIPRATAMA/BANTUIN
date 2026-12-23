@@ -24,7 +24,7 @@ final class GatewayManager
             default => throw new BusinessException(
                 'Vendor payment gateway tidak dikenal.',
                 'GATEWAY_UNKNOWN',
-                500,
+                404,
             ),
         };
     }

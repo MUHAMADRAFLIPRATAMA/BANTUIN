@@ -34,6 +34,30 @@ it('membuat jasa sebagai draf yang belum tayang', function (): void {
     $this->getJson('/api/services')->assertOk()->assertJsonCount(0, 'data');
 });
 
+it('mempertahankan area saat update parsial dan mengembalikan ID area pada create', function (): void {
+    Storage::fake('local');
+    $provider = makeProvider();
+    $reference = makeService($provider);
+    $area = $reference->area()->with(['zona', 'titikTemu'])->firstOrFail();
+    $kategori = Kategori::query()->firstOrFail();
+
+    $this->actingAs($provider, 'sanctum');
+    $response = $this->postJson('/api/provider/services', servicePayload($kategori, [
+        'zona_ids' => [$area->zona->public_id],
+        'titik_temu_ids' => [$area->titikTemu->public_id],
+    ]));
+
+    $response->assertCreated()
+        ->assertJsonPath('data.zona_ids.0', $area->zona->public_id)
+        ->assertJsonPath('data.titik_temu_ids.0', $area->titikTemu->public_id);
+    $id = $response->json('data.id');
+
+    $this->patchJson('/api/provider/services/'.$id, ['judul' => 'Judul Jasa Baru'])
+        ->assertOk()
+        ->assertJsonPath('data.zona_ids.0', $area->zona->public_id)
+        ->assertJsonPath('data.titik_temu_ids.0', $area->titikTemu->public_id);
+});
+
 it('menolak publikasi sebelum penyedia terverifikasi', function (): void {
     Storage::fake('local');
     $provider = makeProvider();

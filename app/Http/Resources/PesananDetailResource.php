@@ -23,6 +23,16 @@ class PesananDetailResource extends PesananResource
         $files = app(FileStorageService::class);
 
         return $base + [
+            'perubahan_jadwals' => $this->whenLoaded(
+                'perubahanJadwals',
+                fn () => PerubahanJadwalResource::collection($this->perubahanJadwals)->resolve(),
+            ),
+            'ulasan' => $this->whenLoaded('ulasan', fn () => $this->ulasan === null
+                ? null
+                : (new UlasanResource($this->ulasan))->resolve()),
+            'sengketa' => $this->whenLoaded('sengketa', fn () => $this->sengketa === null
+                ? null
+                : (new SengketaResource($this->sengketa))->resolve()),
             'opsi' => $this->whenLoaded('opsi', fn () => $this->opsi->map(fn ($opsi): array => [
                 'id' => $opsi->id,
                 'nama' => $opsi->nama,

@@ -48,6 +48,35 @@ it('menolak registrasi dengan versi S&K yang belum berlaku', function (): void {
         ->assertJsonPath('code', 'TERMS_NOT_ACCEPTED');
 });
 
+it('memvalidasi S&K secara konsisten untuk email dan WhatsApp duplikat', function (): void {
+    Mail::fake();
+    $version = makeTermsVersion(['berlaku_dari' => now()->addDays(3)]);
+    makeUser([
+        'email' => 'rina@kampus.ac.id',
+        'no_whatsapp' => '081222222222',
+    ]);
+    makeUser([
+        'email' => 'other@kampus.ac.id',
+        'no_whatsapp' => '081234567890',
+    ]);
+
+    $payload = validRegistrationPayload($version);
+    $payload['no_whatsapp'] = '081277778888';
+
+    $this->postJson('/api/auth/register', $payload)
+        ->assertStatus(422)
+        ->assertJsonPath('code', 'TERMS_NOT_ACCEPTED');
+
+    $payload['email'] = 'new@kampus.ac.id';
+    $payload['no_whatsapp'] = '081234567890';
+
+    $this->postJson('/api/auth/register', $payload)
+        ->assertStatus(422)
+        ->assertJsonPath('code', 'TERMS_NOT_ACCEPTED');
+
+    Mail::assertNothingSent();
+});
+
 it('tidak membocorkan email yang sudah terdaftar', function (): void {
     Mail::fake();
     $version = makeTermsVersion();
@@ -56,7 +85,9 @@ it('tidak membocorkan email yang sudah terdaftar', function (): void {
     $response = $this->postJson('/api/auth/register', validRegistrationPayload($version));
 
     $response->assertCreated();
-    expect(User::query()->where('email', 'rina@kampus.ac.id')->count())->toBe(1);
+    expect(User::query()->where('email', 'rina@kampus.ac.id')->count())->toBe(1)
+        ->and(OtpCode::query()->firstOrFail()->user_id)->toBeNull();
+    Mail::assertSent(OtpMail::class);
 });
 
 it('memverifikasi OTP dan memberi sesi', function (): void {
@@ -108,7 +139,8 @@ it('menolak OTP yang kedaluwarsa', function (): void {
         'email' => 'rina@kampus.ac.id',
         'kode' => $code,
     ])->assertStatus(422)
-        ->assertJsonPath('code', 'OTP_EXPIRED');
+        ->assertJsonPath('code', 'OTP_INVALID')
+        ->assertJsonPath('message', 'Kode verifikasi tidak valid atau sudah digunakan.');
 });
 
 it('membatalkan kode lama ketika kirim ulang OTP', function (): void {
@@ -143,4 +175,131 @@ it('memberi label email kampus untuk domain yang terdaftar', function (): void {
 
     expect($user->email_kampus)->toBeTrue()
         ->and($user->email_kampus_domain)->toBe('kampus.ac.id');
+});
+
+it('menolak versi S&K lama meskipun masih berlaku', function (): void {
+    Mail::fake();
+    $oldVersion = makeTermsVersion([
+        'nomor_versi' => '1.0',
+        'berlaku_dari' => now()->subDays(2),
+    ]);
+    makeTermsVersion([
+        'nomor_versi' => '2.0',
+        'berlaku_dari' => now()->subDay(),
+    ]);
+
+    $this->postJson('/api/auth/register', validRegistrationPayload($oldVersion))
+        ->assertUnprocessable()
+        ->assertJsonPath('code', 'TERMS_NOT_ACCEPTED');
+
+    expect(User::query()->count())->toBe(0);
+    Mail::assertNothingSent();
+});
+
+it('menyamar sebagai registrasi duplikat ketika unique email terpicu saat race', function (): void {
+    Mail::fake();
+    $version = makeTermsVersion();
+    $raced = false;
+
+    User::saving(function (User $user) use (&$raced): void {
+        if ($raced || $user->email !== 'rina@kampus.ac.id') {
+            return;
+        }
+
+        $raced = true;
+
+        User::create([
+            'nama' => 'Competing User',
+            'email' => 'rina@kampus.ac.id',
+            'password_hash' => 'PasswordLain123!',
+            'no_whatsapp' => '081277778888',
+        ]);
+    });
+
+    $this->postJson('/api/auth/register', validRegistrationPayload($version))
+        ->assertCreated()
+        ->assertJsonPath('success', true);
+
+    $otp = OtpCode::query()->firstOrFail();
+
+    expect($raced)->toBeTrue()
+        ->and(User::query()->where('email', 'rina@kampus.ac.id')->exists())->toBeFalse()
+        ->and($otp->user_id)->toBeNull();
+
+    Mail::assertSent(OtpMail::class);
+});
+
+it('tidak menambah percobaan OTP real saat kode decoy dipakai', function (): void {
+    Mail::fake();
+    $version = makeTermsVersion();
+
+    $this->postJson('/api/auth/register', validRegistrationPayload($version))->assertCreated();
+
+    $realCode = Mail::sent(OtpMail::class)->first()->kode;
+    $realOtp = OtpCode::query()->whereNotNull('user_id')->firstOrFail();
+
+    $this->postJson('/api/auth/register', validRegistrationPayload($version))->assertCreated();
+
+    $decoyCode = Mail::sent(OtpMail::class)->last()->kode;
+
+    for ($attempt = 0; $attempt < 2; $attempt++) {
+        $this->postJson('/api/auth/verify-otp', [
+            'email' => 'rina@kampus.ac.id',
+            'kode' => $decoyCode,
+        ])->assertUnprocessable()
+            ->assertJsonPath('code', 'OTP_INVALID');
+    }
+
+    expect($realOtp->fresh()->percobaan)->toBe(0)
+        ->and($realOtp->fresh()->dipakai_pada)->toBeNull();
+
+    $this->postJson('/api/auth/verify-otp', [
+        'email' => 'rina@kampus.ac.id',
+        'kode' => $realCode,
+    ])->assertOk();
+});
+
+it('tidak membatalkan decoy untuk email lain', function (): void {
+    Mail::fake();
+    $version = makeTermsVersion();
+    makeUser(['email' => 'first@kampus.ac.id']);
+    makeUser(['email' => 'second@kampus.ac.id']);
+
+    $firstPayload = validRegistrationPayload($version);
+    $firstPayload['email'] = 'first@kampus.ac.id';
+    $firstPayload['no_whatsapp'] = '081111111111';
+    $this->postJson('/api/auth/register', $firstPayload)->assertCreated();
+
+    $secondPayload = validRegistrationPayload($version);
+    $secondPayload['email'] = 'second@kampus.ac.id';
+    $secondPayload['no_whatsapp'] = '081222222222';
+    $this->postJson('/api/auth/register', $secondPayload)->assertCreated();
+
+    $decoys = OtpCode::query()->whereNull('user_id')->orderBy('id')->get();
+
+    expect($decoys)->toHaveCount(2)
+        ->and($decoys[0]->dipakai_pada)->toBeNull()
+        ->and($decoys[1]->dipakai_pada)->toBeNull();
+});
+
+it('memilih versi S&K terbaru secara deterministik saat timestamp sama', function (): void {
+    Mail::fake();
+    $timestamp = now();
+    $oldVersion = makeTermsVersion([
+        'nomor_versi' => '1.0',
+        'berlaku_dari' => $timestamp,
+    ]);
+    $currentVersion = makeTermsVersion([
+        'nomor_versi' => '2.0',
+        'berlaku_dari' => $timestamp,
+    ]);
+
+    $this->postJson('/api/auth/register', validRegistrationPayload($oldVersion))
+        ->assertUnprocessable()
+        ->assertJsonPath('code', 'TERMS_NOT_ACCEPTED');
+
+    $this->postJson('/api/auth/register', validRegistrationPayload($currentVersion))
+        ->assertCreated();
+
+    Mail::assertSent(OtpMail::class);
 });

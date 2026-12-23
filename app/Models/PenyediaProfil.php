@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property float $rating_rata
  * @property int $jumlah_selesai
  * @property int $skor_keandalan
+ * @property bool $mode_libur
  * @property VerificationStatus $status_verifikasi
  */
 class PenyediaProfil extends Model
@@ -40,6 +41,7 @@ class PenyediaProfil extends Model
             'rating_rata' => 'float',
             'jumlah_selesai' => 'integer',
             'skor_keandalan' => 'integer',
+            'mode_libur' => 'boolean',
             'status_verifikasi' => VerificationStatus::class,
         ];
     }

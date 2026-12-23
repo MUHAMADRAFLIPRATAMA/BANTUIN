@@ -9,13 +9,14 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 it('memperbarui nama, bio, dan nomor WhatsApp', function (): void {
-    $user = makeUser();
+    $user = makeUser(['password_hash' => 'PasswordLama123!']);
     $this->actingAs($user, 'sanctum');
 
     $this->patchJson('/api/profile', [
         'nama' => 'Nama Baru',
         'bio' => 'Mahasiswa teknik informatika',
         'no_whatsapp' => '081298765432',
+        'current_password' => 'PasswordLama123!',
     ])->assertOk()
         ->assertJsonPath('data.nama', 'Nama Baru');
 
@@ -59,15 +60,19 @@ it('mengubah kata sandi dengan konfirmasi kata sandi lama', function (): void {
 
 it('mengubah email hanya setelah verifikasi OTP', function (): void {
     Mail::fake();
-    $user = makeUser(['email' => 'lama@kampus.ac.id']);
+    $user = makeUser(['email' => 'lama@kampus.ac.id', 'password_hash' => 'PasswordLama123!']);
     $this->actingAs($user, 'sanctum');
 
-    $this->postJson('/api/profile/email', ['email' => 'baru@kampus.ac.id'])->assertOk();
+    $this->postJson('/api/profile/email', [
+        'email' => 'baru@kampus.ac.id',
+        'current_password' => 'PasswordLama123!',
+    ])->assertOk();
     $code = Mail::sent(OtpMail::class)->first()->kode;
 
     $this->postJson('/api/profile/email/verify', [
         'email' => 'baru@kampus.ac.id',
         'kode' => $code,
+        'current_password' => 'PasswordLama123!',
     ])->assertOk()
         ->assertJsonPath('data.email', 'baru@kampus.ac.id');
 });

@@ -14,6 +14,7 @@ use App\Models\Sengketa;
 use App\Models\TransaksiPembayaran;
 use App\Models\User;
 use App\Models\Verifikasi;
+use App\Support\Csv;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonInterface;
 use Symfony\Component\HttpFoundation\Response;
@@ -128,20 +129,20 @@ final class ReportService
 
         return response()->streamDownload(function () use ($summary): void {
             $handle = fopen('php://output', 'wb');
-            fputcsv($handle, ['Metrik', 'Nilai']);
+            fputcsv($handle, Csv::row(['Metrik', 'Nilai']));
 
             foreach ($summary as $key => $value) {
                 if (is_array($value)) {
                     continue;
                 }
-                fputcsv($handle, [$key, $value]);
+                fputcsv($handle, Csv::row([$key, $value]));
             }
 
             fputcsv($handle, []);
-            fputcsv($handle, ['Penyedia Teratas', 'Jumlah Pesanan Selesai']);
+            fputcsv($handle, Csv::row(['Penyedia Teratas', 'Jumlah Pesanan Selesai']));
 
             foreach ($summary['penyedia_teratas'] as $provider) {
-                fputcsv($handle, [$provider['nama'], $provider['pesanan_selesai']]);
+                fputcsv($handle, Csv::row([$provider['nama'], $provider['pesanan_selesai']]));
             }
 
             fclose($handle);

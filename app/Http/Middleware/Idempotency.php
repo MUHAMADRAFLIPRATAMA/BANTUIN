@@ -40,7 +40,10 @@ class Idempotency
         }
 
         $userId = $request->user()?->getAuthIdentifier() ?? 'guest';
-        $cacheKey = 'idem:'.$userId.':'.hash('sha256', $request->method().'|'.$request->path().'|'.$clientKey);
+        $routeName = $request->route()?->getName();
+        $operation = is_string($routeName) && $routeName !== '' ? $routeName : $request->path();
+        $operation = (string) preg_replace('/^legacy\./', '', $operation);
+        $cacheKey = 'idem:'.$userId.':'.hash('sha256', $request->method().'|'.$operation.'|'.$clientKey);
         $ttl = now()->addHours((int) config('kampusjasa.payments.idempotency_ttl_hours', 24));
 
         $stored = Cache::get($cacheKey);

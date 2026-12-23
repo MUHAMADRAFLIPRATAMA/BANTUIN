@@ -76,7 +76,7 @@ class User extends Authenticatable
         ];
     }
 
-    public function getAuthPassword(): string
+    public function getAuthPassword(): ?string
     {
         return $this->password_hash;
     }

@@ -73,7 +73,6 @@ class PublicInfoController extends Controller
             ],
             'gangguan_aktif' => $incidents->map(fn (GatewayInsiden $incident): array => [
                 'tipe' => $incident->tipe,
-                'pesan' => $incident->pesan,
                 'terjadi_pada' => Time::toApi($incident->terjadi_pada),
             ])->all(),
             'waktu' => now()->toIso8601String(),

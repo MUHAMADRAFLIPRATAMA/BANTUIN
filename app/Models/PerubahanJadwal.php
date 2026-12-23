@@ -55,4 +55,12 @@ class PerubahanJadwal extends Model
     {
         return $this->belongsTo(Pesanan::class, 'pesanan_id');
     }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function pengaju(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'pengaju_id');
+    }
 }
