@@ -304,7 +304,7 @@ class GoogleAuthController extends Controller
             'token' => [
                 'access_token' => $session['access_token'],
                 'token_type' => 'Bearer',
-                'expires_at' => Time::toApi($session['access_expires_at']),
+                'expires_at' => Time::toApi(\Illuminate\Support\Carbon::parse($session['access_expires_at'])),
                 'refresh_token' => $session['refresh_token'],
                 'refresh_expires_at' => Time::toApi(now()->addDays((int) config('kampusjasa.auth.refresh_token_ttl_days', 30))),
             ],
@@ -328,7 +328,7 @@ class GoogleAuthController extends Controller
             'user_id' => $user->id,
             'session' => [
                 'access_token' => $session['access_token'],
-                'access_expires_at' => $session['access_expires_at'],
+                'access_expires_at' => \Illuminate\Support\Carbon::parse($session['access_expires_at'])->toIso8601String(),
                 'refresh_token' => $session['refresh_token'],
             ],
         ], now()->addMinutes(5));
