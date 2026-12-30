@@ -1,0 +1,20 @@
+name: Deploy BANTUIN
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Trigger deploy di Dokploy
+        env:
+          API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+        run: |
+          curl --fail-with-body -sS -X POST http://localhost:3000/api/compose.deploy \
+            -H "x-api-key: $API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"composeId\":\"$COMPOSE_ID\"}"
